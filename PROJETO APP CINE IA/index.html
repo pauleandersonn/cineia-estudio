@@ -354,6 +354,21 @@
               </div>
             </div>
 
+            <!-- Briefing do autor: o filme nas palavras de quem escreve.
+                 Vale como intenção principal de tudo que a IA gerar. -->
+            <div class="bg-[#0d121c] border border-amber-500/30 rounded-xl p-3.5">
+              <label for="authorBrief" class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-1.5">
+                Briefing do Autor — o filme que você quer, com suas palavras
+              </label>
+              <textarea id="authorBrief" rows="4" maxlength="1500"
+                oninput="refreshAll()"
+                placeholder="Escreva do seu jeito: o que você quer ver na tela, quem aparece, onde acontece, como você quer que o público se sinta no final. Pode colar aqui ideias que você trouxe de outra IA (ChatGPT, Gemini...) ou de uma conversa — a IA do Studio lê este texto como a sua intenção principal."
+                class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none leading-relaxed"></textarea>
+              <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">
+                O 🪄 Preencher Toda a História, as cenas e as sugestões seguem este briefing. Em branco = a IA decide pela ideia inicial.
+              </p>
+            </div>
+
             <!-- Estilo Visual e Controle de Luz -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
@@ -2982,7 +2997,7 @@ Maintain spatial and temporal continuity. ${envRules}`;
     const PROJECT_STORE_KEY = 'cineia_studio_project_v1';
 
     const PROJECT_FIELD_IDS = [
-      'sbTitle', 'sbStyle', 'filmMinutes', 'lightingMode', 'customLightRule',
+      'sbTitle', 'authorBrief', 'sbStyle', 'filmMinutes', 'lightingMode', 'customLightRule',
       'storyEmotion', 'storyStructure',
       'qWhoDesire', 'qObstacle', 'qAction', 'qChange',
       'act1Summary', 'act2Summary', 'act3Summary', 'centralTheme',
@@ -3467,6 +3482,8 @@ Maintain spatial and temporal continuity. ${envRules}`;
       return [
         'PROJETO ATUAL',
         'Título/ideia: ' + (v('sbTitle') || '(vazio)'),
+        'BRIEFING DO AUTOR (intenção principal — o que ele quer ver na tela, nas palavras dele): ' +
+          (v('authorBrief') || '(vazio — siga só a ideia inicial)'),
         'Estilo visual: ' + style,
         'Emoção-alvo escolhida pelo autor: ' + (v('storyEmotion') || 'automática (decida pela premissa)'),
         'Arquitetura narrativa escolhida pelo autor: ' + (v('storyStructure') || 'automática (a que servir à ideia)'),
@@ -3819,8 +3836,16 @@ Maintain spatial and temporal continuity. ${envRules}`;
         const emotionChoice = (document.getElementById('storyEmotion') || {}).value || '';
         const structureChoice = (document.getElementById('storyStructure') || {}).value || '';
         const plan = filmPlan();
+        const brief = (document.getElementById('authorBrief') || {}).value || '';
+        const briefText = brief.trim();
         const user = [
           'IDEIA INICIAL: ' + seedText,
+          briefText
+            ? 'BRIEFING DO AUTOR (o filme que ele quer, nas palavras dele — esta é a intenção principal, pode ter vindo de outra IA):\n' + briefText
+            : '',
+          briefText
+            ? 'O briefing acima manda mais que qualquer convenção: se ele pede um lugar, um tom, um final ou um detalhe concreto, isso precisa aparecer na história e nas cenas. Não reescreva nem resuma o briefing em outro campo — ele continua sendo o texto do autor.'
+            : '',
           'ESTILO VISUAL: ' + style,
           'EMOÇÃO-ALVO DEFINIDA PELO AUTOR: ' + (emotionChoice || 'em aberto — escolha a que nascer da premissa'),
           'ARQUITETURA NARRATIVA DEFINIDA PELO AUTOR: ' + (structureChoice || 'em aberto — escolha a que servir à ideia'),
