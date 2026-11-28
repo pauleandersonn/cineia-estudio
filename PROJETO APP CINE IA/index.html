@@ -2241,6 +2241,13 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
       return 'main';
     }
 
+    // Selo de origem do lugar, reutilizado na tabela de continuidade e nos
+    // dossiês exportados (TXT / PDF).
+    function scenePlaceLabel(sc) {
+      const src = scenePlaceSource(sc);
+      return src === 'own' ? '📍 Próprio' : src === 'derived' ? '↺ Da ação' : '🌍 Mundo-base';
+    }
+
     // Verbo de deslocamento: se a ação tira o personagem do lugar, o cenário
     // da cena seguinte não pode continuar idêntico.
     const PLACE_MOVE_RE = /\b(sai|saiu|deixa|deixou|abandona|abandonou|parte|partiu|segue para|vai para|vai até|vai pra|caminha até|corre para|atravessa|atravessam|volta para|retorna|retornou|sobe para|desce para|muda de lugar|entra em casa|entra na casa|mergulha)\b/i;
@@ -2668,6 +2675,7 @@ Maintain spatial and temporal continuity. ${envRules}`;
 
       scenes.forEach(sc => {
         lines.push(`\n--- ${sc.title} (${sc.act} · ${sc.time}) [${sc.locked ? 'APROVADA' : 'PENDENTE'}] ---`);
+        lines.push(`LUGAR DA CENA (${scenePlaceLabel(sc)}): ${scenePlacePrompt(sc)}`);
         lines.push(buildScenePrompt(sc));
       });
 
@@ -2742,7 +2750,8 @@ Maintain spatial and temporal continuity. ${envRules}`;
           .filter(Boolean).map(escapeHtml).join(' · ');
         const action = sc.action ? `<p><strong>Ação:</strong> ${text(sc.action)}</p>` : '';
         const dialogue = sc.dialogue ? `<p><strong>Fala:</strong> ${text(sc.dialogue)}</p>` : '';
-        return `<article class="d-scene"><div class="d-scene-head"><h3>${heading} <span class="d-tag">${meta}</span></h3>${action}${dialogue}</div><pre>${escapeHtml(buildScenePrompt(sc))}</pre></article>`;
+        const place = `<p><strong>Lugar da cena</strong> <span class="d-tag">${escapeHtml(scenePlaceLabel(sc))}</span><br>${text(scenePlacePrompt(sc))}</p>`;
+        return `<article class="d-scene"><div class="d-scene-head"><h3>${heading} <span class="d-tag">${meta}</span></h3>${place}${action}${dialogue}</div><pre>${escapeHtml(buildScenePrompt(sc))}</pre></article>`;
       }).join('');
 
       return `
