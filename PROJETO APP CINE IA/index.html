@@ -2346,9 +2346,29 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
         // Pedidos pequenos: um pedido único com o roteiro inteiro estoura o teto
         // de 21s da Function (504 do provedor). 4 cenas por pedido, e uma
         // segunda passada só nas cenas que ficaram sem resposta.
+        // Os blocos correm em paralelo (3 por vez): sequencial custava ~10s por
+        // bloco e um filme de 15 cenas levava mais de um minuto. Cada bloco tem
+        // sua própria invocação da Function, então o teto de 21s não muda.
         const BLOCK = 4;
+        const PARALLEL = 2;
         let applied = 0;
         let lastError = '';
+
+        // Executa tarefas assíncronas com no máximo `limit` em andamento,
+        // entregando cada resultado assim que ele chega (a ordem não importa:
+        // cada item carrega o número da cena).
+        const runPool = async (items, worker, onResult) => {
+          let next = 0;
+          const lanes = Math.min(PARALLEL, items.length);
+          const lane = async () => {
+            while (next < items.length) {
+              const item = items[next++];
+              const result = await worker(item);
+              onResult(result);
+            }
+          };
+          await Promise.all(Array.from({ length: lanes }, () => lane()));
+        };
 
         const chunksOf = idxs => {
           const out = [];
@@ -2399,21 +2419,27 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
         };
 
         const firstPass = chunksOf(scenes.map((_, i) => i));
-        for (let b = 0; b < firstPass.length; b++) {
-          setBusy(btn, true, '⏳ Lugares ' + (b + 1) + '/' + firstPass.length + '...');
-          applyPlaces(await askPlaces(firstPass[b]), false);
+        let doneFirst = 0;
+        setBusy(btn, true, '⏳ Lugares 0/' + firstPass.length + '...');
+        await runPool(firstPass, chunk => askPlaces(chunk), arr => {
+          applyPlaces(arr, false);
+          doneFirst++;
+          setBusy(btn, true, '⏳ Lugares ' + doneFirst + '/' + firstPass.length + '...');
           // Mostra o contador subindo enquanto os outros blocos não voltaram.
           refreshAll();
-        }
+        });
 
         const missingNow = () => scenes.map((_, i) => i).filter(i => !String(scenes[i].place || '').trim());
         let missing = missingNow();
         if (applied && missing.length) {
           const secondPass = chunksOf(missing);
-          for (let b = 0; b < secondPass.length; b++) {
-            setBusy(btn, true, '⏳ Completando ' + (b + 1) + '/' + secondPass.length + '...');
-            applyPlaces(await askPlaces(secondPass[b]), true);
-          }
+          let doneSecond = 0;
+          await runPool(secondPass, chunk => askPlaces(chunk), arr => {
+            applyPlaces(arr, true);
+            doneSecond++;
+            setBusy(btn, true, '⏳ Completando ' + doneSecond + '/' + secondPass.length + '...');
+            refreshAll();
+          });
           missing = missingNow();
         }
 
