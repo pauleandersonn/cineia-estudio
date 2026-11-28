@@ -1728,7 +1728,7 @@
           .filter(Boolean)
           .slice(0, 2);
         issues.push({
-          level: 'warn', kind: 'place',
+          level: 'warn', kind: 'place', fixable: true,
           message: (placeStuck.length === 1
             ? 'A cena ' + list + ' desloca o personagem'
             : placeStuck.length + ' cenas deslocam o personagem') +
@@ -1783,12 +1783,17 @@
       // Ação repetida: reescreve a cena mais adiante do par.
       // Gesto batido: mantém a 1ª ocorrência (vira motivo) e reescreve até 3 repetições.
       // Virada sem virada: reescreve emoção + ação da própria cena de virada.
+      // Cenário travado: reescreve o LUGAR de cada cena que desloca o personagem
+      // (é o campo que a imagem usa, não a ação — mexer na ação mudaria a história).
       const isTurn = issue.kind === 'turn';
+      const isPlace = issue.kind === 'place';
       const targets = isTurn
         ? issue.scenes.slice(0, 4)
-        : issue.kind === 'gesture'
-          ? issue.scenes.slice(1).slice(0, 3)
-          : [issue.scenes[issue.scenes.length - 1]];
+        : isPlace
+          ? issue.scenes.slice(0, 4)
+          : issue.kind === 'gesture'
+            ? issue.scenes.slice(1).slice(0, 3)
+            : [issue.scenes[issue.scenes.length - 1]];
 
       setBusy(btn, true, '⏳ Corrigindo...');
       const before = scenes.map(sc => sc.action);
@@ -1803,12 +1808,21 @@
           if (targets.length > 1) setBusy(btn, true, '⏳ Corrigindo ' + (n + 1) + '/' + targets.length + '...');
 
           const prevEmotion = idx > 0 ? String(scenes[idx - 1].emotion || '').trim() : '';
+          const placeNow = isPlace ? String(scenePlacePrompt(sc) || '').trim() : '';
+          const placePrev = isPlace && idx > 0 ? String(scenePlacePrompt(scenes[idx - 1]) || '').trim() : '';
+          const moveMatch = isPlace ? String(sc.action || '').match(PLACE_MOVE_RE) : null;
           const motivo = isTurn
             ? 'PROBLEMA: esta cena é a virada do ato e repete a emoção da cena anterior' +
               (prevEmotion ? ' ("' + prevEmotion + '")' : '') + ', então a virada não acontece.'
-            : issue.kind === 'gesture'
-              ? 'PROBLEMA: a ação desta cena usa o gesto "' + issue.label + '", que já aparece em outras cenas.'
-              : 'PROBLEMA: ' + issue.message;
+            : isPlace
+              ? 'PROBLEMA: a ação desta cena desloca o personagem' +
+                (moveMatch ? ' ("' + moveMatch[0].toLowerCase() + '")' : '') +
+                ', mas o lugar da cena continua igual ao da cena anterior (' +
+                (placePrev.length > 90 ? placePrev.slice(0, 90) + '…' : placePrev) +
+                '), então as duas imagens saem no mesmo cenário.'
+              : issue.kind === 'gesture'
+                ? 'PROBLEMA: a ação desta cena usa o gesto "' + issue.label + '", que já aparece em outras cenas.'
+                : 'PROBLEMA: ' + issue.message;
 
           const user = [
             'TÍTULO DO FILME: ' + ((document.getElementById('sbTitle') || {}).value || '').trim(),
@@ -1822,6 +1836,10 @@
             'Gancho desta cena: ' + sc.nextHook,
             'Emoção atual: ' + (sc.emotion || ''),
             'Emoção da cena anterior (não repita): ' + (prevEmotion || '(vazia)'),
+            ...(isPlace ? [
+              'Lugar atual desta cena: ' + (placeNow || '(vazio)'),
+              'Lugar da cena anterior (não repita): ' + (placePrev || '(nenhum)')
+            ] : []),
             '',
             'AÇÕES JÁ USADAS NO RESTO DO ROTEIRO (não repita gesto nem movimento):',
             reviewActionsText(idx),
@@ -1830,14 +1848,26 @@
             reviewEmotionsText(idx),
             '',
             motivo,
-            (isTurn
-              ? 'TAREFA: a virada precisa mudar o estado emocional do público. Reescreva a EMOÇÃO e a AÇÃO FÍSICA desta cena para entregar a virada (o que a cena revela e o gancho para a próxima continuam valendo), sem repetir a emoção da cena anterior nem as já usadas. Responda em duas linhas, exatamente neste formato:\nEMOÇÃO: <até 5 palavras, em português, diferente de todas as listadas>\nAÇÃO: <uma frase filmável, no máximo 140 caracteres, em português>'
-              : 'TAREFA: reescreva apenas a AÇÃO FÍSICA da cena alvo com outro gesto, objeto ou movimento, mantendo a mesma função dramática (o que a cena entrega e o gancho para a próxima). Uma frase filmável, no máximo 140 caracteres.' +
-                (issue.kind === 'gesture' ? ' Não use "' + issue.label + '".' : '') +
-                ' Responda só a ação, sem aspas.')
+            (isPlace
+              ? 'TAREFA: descreva em INGLÊS o lugar exato onde a ação desta cena acontece, em uma frase curta e concreta de 12 a 25 palavras, sem pessoas, sem texto e sem placas. O lugar precisa nascer do deslocamento que a ação descreve e ser visivelmente OUTRO lugar, diferente do lugar da cena anterior. Responda só o lugar, sem aspas.'
+              : isTurn
+                ? 'TAREFA: a virada precisa mudar o estado emocional do público. Reescreva a EMOÇÃO e a AÇÃO FÍSICA desta cena para entregar a virada (o que a cena revela e o gancho para a próxima continuam valendo), sem repetir a emoção da cena anterior nem as já usadas. Responda em duas linhas, exatamente neste formato:\nEMOÇÃO: <até 5 palavras, em português, diferente de todas as listadas>\nAÇÃO: <uma frase filmável, no máximo 140 caracteres, em português>'
+                : 'TAREFA: reescreva apenas a AÇÃO FÍSICA da cena alvo com outro gesto, objeto ou movimento, mantendo a mesma função dramática (o que a cena entrega e o gancho para a próxima). Uma frase filmável, no máximo 140 caracteres.' +
+                  (issue.kind === 'gesture' ? ' Não use "' + issue.label + '".' : '') +
+                  ' Responda só a ação, sem aspas.')
           ].join('\n');
 
-          const raw = (await callAI(AI_SYSTEM, user, { temperature: 0.95 })).trim();
+          const raw = (await callAI(AI_SYSTEM, user, { temperature: isPlace ? 0.9 : 0.95 })).trim();
+
+          if (isPlace) {
+            let out = raw.split('\n').map(l => l.trim()).filter(Boolean)[0] || '';
+            out = out.replace(/^["“”'*]+|["“”'*]+$/g, '').trim();
+            const norm = value => String(value || '').trim().toLowerCase();
+            if (!out || norm(out) === norm(placeNow) || norm(out) === norm(placePrev)) continue;
+            sc.place = out;
+            fixed++;
+            continue;
+          }
 
           if (isTurn) {
             const grab = re => {
@@ -1866,9 +1896,13 @@
         refreshAll();
       }
 
-      if (fixed) showToast('✨ ' + fixed + (fixed === 1 ? ' cena reescrita' : ' cenas reescritas') + ' pela IA!');
+      if (fixed) showToast(isPlace
+        ? '📍 ' + fixed + (fixed === 1 ? ' lugar reescrito' : ' lugares reescritos') + ' pela IA!'
+        : '✨ ' + fixed + (fixed === 1 ? ' cena reescrita' : ' cenas reescritas') + ' pela IA!');
       if (error) showToast('❌ ' + error);
-      if (!fixed && !error) showToast('A IA não trouxe uma ação diferente. Tente de novo ou edite a cena.');
+      if (!fixed && !error) showToast(isPlace
+        ? 'A IA não trouxe um lugar diferente. Tente de novo ou edite o lugar em 📍.'
+        : 'A IA não trouxe uma ação diferente. Tente de novo ou edite a cena.');
     }
 
     function gotoScene(idx) {
@@ -1948,7 +1982,7 @@
         summary.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
         const li = document.createElement('li');
         li.className = 'px-2 py-1.5 text-slate-400';
-        li.textContent = 'Nenhuma ação repetida, nenhum gesto batido voltando, nenhuma virada emocionalmente repetida e o silêncio dentro do limite.';
+        li.textContent = 'Nenhuma ação repetida, nenhum gesto batido voltando, nenhuma virada emocionalmente repetida, nenhum cenário preso ao da cena anterior e o silêncio dentro do limite.';
         list.appendChild(li);
         return;
       }
