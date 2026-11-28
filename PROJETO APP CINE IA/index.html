@@ -387,6 +387,70 @@
               <input type="text" id="customLightRule" value="cinematic twilight lighting shifting to a warm localized golden glow during the magical climax." oninput="refreshAll()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-lg px-3 py-2 text-xs sm:text-sm outline-none" />
             </div>
 
+            <!-- Duração-Alvo do Filme Completo (define o nº de cenas e os timecodes) -->
+            <div class="bg-[#0d121c] border border-amber-500/25 rounded-xl p-3.5">
+              <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <label for="filmMinutes" class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-1.5">
+                    Duração-Alvo do Filme Completo
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <input type="number" id="filmMinutes" value="2" min="0.5" max="10" step="0.5" inputmode="decimal"
+                      oninput="updateFilmPlanHint()" onchange="applyFilmDuration()"
+                      aria-describedby="filmPlanHint"
+                      class="w-24 bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-lg px-3 py-2 text-sm font-bold outline-none" />
+                    <span class="text-xs text-slate-400">minutos</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="setFilmMinutes(1)" class="bg-[#1a2234] hover:bg-amber-500/20 text-slate-300 border border-[#263147] font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition cursor-pointer">1 min</button>
+                  <button type="button" onclick="setFilmMinutes(2)" class="bg-[#1a2234] hover:bg-amber-500/20 text-slate-300 border border-[#263147] font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition cursor-pointer">2 min</button>
+                  <button type="button" onclick="setFilmMinutes(3)" class="bg-[#1a2234] hover:bg-amber-500/20 text-slate-300 border border-[#263147] font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition cursor-pointer">3 min</button>
+                  <button type="button" onclick="setFilmMinutes(5)" class="bg-[#1a2234] hover:bg-amber-500/20 text-slate-300 border border-[#263147] font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition cursor-pointer">5 min</button>
+                  <button type="button" onclick="setFilmMinutes(10)" class="bg-[#1a2234] hover:bg-amber-500/20 text-slate-300 border border-[#263147] font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition cursor-pointer">10 min</button>
+                </div>
+              </div>
+              <p id="filmPlanHint" class="text-[11px] text-slate-400 mt-2 leading-snug">🎬 2 min = 15 cenas de ~8s (5 por ato).</p>
+            </div>
+
+            <!-- Emoção-alvo e arquitetura narrativa (parâmetros do Story Engine) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="storyEmotion" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Emoção-Alvo da História</label>
+                <select id="storyEmotion" onchange="onStoryDirectionChange()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none">
+                  <option value="">🤖 Automática (nasce da premissa)</option>
+                  <option value="Curiosidade">Curiosidade</option>
+                  <option value="Humor">Humor</option>
+                  <option value="Ironia">Ironia</option>
+                  <option value="Tensão">Tensão</option>
+                  <option value="Encantamento">Encantamento</option>
+                  <option value="Contemplação">Contemplação</option>
+                  <option value="Pertencimento">Pertencimento</option>
+                  <option value="Alívio">Alívio</option>
+                  <option value="Ternura">Ternura</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="storyStructure" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Arquitetura Narrativa</label>
+                <select id="storyStructure" onchange="onStoryDirectionChange()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none">
+                  <option value="">🤖 Automática (a que servir à ideia)</option>
+                  <option value="Três atos clássico">Três atos clássico</option>
+                  <option value="Circular">Circular (fecha no mesmo lugar)</option>
+                  <option value="Episódica">Episódica</option>
+                  <option value="Não linear">Não linear</option>
+                  <option value="Paralela">Paralela</option>
+                  <option value="Mistério">Mistério</option>
+                  <option value="Descoberta">Descoberta</option>
+                  <option value="Contemplativa">Contemplativa</option>
+                  <option value="Preparação e recompensa">Preparação e recompensa</option>
+                </select>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 -mt-2 leading-snug">
+              Em branco = a IA decide pela premissa (e diz por quê na 🧭 Leitura Narrativa). Escolher aqui vira parâmetro obrigatório do 🪄 e das sugestões.
+            </p>
+
             <!-- Pergunta 1 + Ajuda com IA -->
             <div>
               <label for="qWhoDesire" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">1. Quem é a personagem e o que ela deseja?</label>
@@ -436,7 +500,7 @@
           <div class="space-y-4">
             <!-- Ato 1 + Ajuda com IA -->
             <div>
-              <label for="act1Summary" class="block text-xs font-bold text-blue-400 uppercase tracking-wider mb-1.5">Ato 1 — Apresentação (00:00–00:30)</label>
+              <label for="act1Summary" class="block text-xs font-bold text-blue-400 uppercase tracking-wider mb-1.5">Ato 1 — Apresentação (<span id="act1Range">00:00–00:30</span>)</label>
               <div class="flex flex-col sm:flex-row items-stretch sm:items-start gap-2">
                 <textarea id="act1Summary" rows="3" placeholder="Como a história começa..." oninput="refreshAll()" class="flex-1 bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none">Conhecemos Belinha, o píer sobre o Rio Negro, sua paixão por desenhar histórias e a expectativa pelo canto do Uirapuru.</textarea>
                 <button type="button" onclick="aiAssistField('act1Summary')" class="shrink-0 bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">
@@ -447,7 +511,7 @@
 
             <!-- Ato 2 + Ajuda com IA -->
             <div>
-              <label for="act2Summary" class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-1.5">Ato 2 — Conflito e Desenvolvimento (00:30–01:30)</label>
+              <label for="act2Summary" class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-1.5">Ato 2 — Conflito e Desenvolvimento (<span id="act2Range">00:30–01:30</span>)</label>
               <div class="flex flex-col sm:flex-row items-stretch sm:items-start gap-2">
                 <textarea id="act2Summary" rows="3" placeholder="O conflito e a virada..." oninput="refreshAll()" class="flex-1 bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none">O menino chega, debocha do desenho do Uirapuru; Belinha responde com serenidade, toca a flauta e o pássaro surge com luz dourada e canto encantado.</textarea>
                 <button type="button" onclick="aiAssistField('act2Summary')" class="shrink-0 bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">
@@ -458,7 +522,7 @@
 
             <!-- Ato 3 + Ajuda com IA -->
             <div>
-              <label for="act3Summary" class="block text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Ato 3 — Clímax e Resolução (01:30–02:00)</label>
+              <label for="act3Summary" class="block text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Ato 3 — Clímax e Resolução (<span id="act3Range">01:30–02:00</span>)</label>
               <div class="flex flex-col sm:flex-row items-stretch sm:items-start gap-2">
                 <textarea id="act3Summary" rows="3" placeholder="Como termina..." oninput="refreshAll()" class="flex-1 bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none">O menino se impressiona e pede para aprender; Belinha responde com calma e sabedoria, e ambos seguem criando.</textarea>
                 <button type="button" onclick="aiAssistField('act3Summary')" class="shrink-0 bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">
@@ -502,6 +566,31 @@
         </div>
         <div class="text-xs sm:text-sm text-slate-200 bg-blue-500/10 border-l-4 border-blue-500 px-3.5 py-2.5 rounded-r-lg mb-5">
           <strong>Cada cena provoca ou justifica a próxima:</strong> toque em qualquer cena da lista para editar Ato, Tempo, Título, Contexto Anterior, Ação Física, Fala e Gancho Final.
+        </div>
+
+        <!-- Leitura narrativa do Story Engine: decidida uma vez, seguida pelo roteiro -->
+        <div id="storyNarrativeCard" class="hidden bg-[#0d121c] border border-amber-500/25 rounded-xl mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#263147]">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">🧭 Leitura Narrativa</span>
+            <span id="storyNarrativeTags" class="text-[11px] text-slate-400"></span>
+          </div>
+          <p id="storyNarrativeText" class="px-3.5 py-2.5 text-xs text-slate-300 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- Revisão automática do roteiro: ação repetida e gesto que volta -->
+        <div class="bg-[#0d121c] border border-[#263147] rounded-xl mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#263147]">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">🔎 Revisão do Roteiro</span>
+            <span id="scriptReviewSummary" class="text-[11px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300">Sem repetições</span>
+          </div>
+          <ul id="scriptReviewList" aria-live="polite" class="p-2 space-y-1.5 text-xs"></ul>
+          <div class="border-t border-[#263147] px-3.5 py-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Função narrativa por cena</span>
+              <span id="scriptFunctionSummary" class="text-[11px] text-slate-500"></span>
+            </div>
+            <div id="scriptFunctionRow" aria-live="polite" class="flex flex-wrap gap-1 mt-2"></div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -550,6 +639,16 @@
               <div class="flex flex-col sm:flex-row items-stretch sm:items-start gap-2">
                 <textarea id="edAction" rows="2" onchange="saveSceneEdits()" class="flex-1 bg-[#0d121c] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none"></textarea>
                 <button type="button" onclick="aiAssistSceneField('edAction')" class="shrink-0 bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
+                  ✨ Ajuda com IA
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="edPlace" class="block text-xs font-bold text-slate-400 uppercase mb-1">Lugar da Cena (onde esta ação acontece — inglês)</label>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-start gap-2">
+                <textarea id="edPlace" rows="2" onchange="saveSceneEdits()" placeholder="Vazio = lugar derivado da ação (senão o Cenário Principal)" class="flex-1 bg-[#0d121c] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none"></textarea>
+                <button type="button" onclick="aiAssistSceneField('edPlace')" class="shrink-0 bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
                   ✨ Ajuda com IA
                 </button>
               </div>
@@ -694,7 +793,7 @@
           <span class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">Quadro do Lugar · Imagem 3</span>
         </div>
         <div class="text-xs sm:text-sm text-slate-200 bg-blue-500/10 border-l-4 border-blue-500 px-3.5 py-2.5 rounded-r-lg mb-5">
-          <strong>Escala e limpeza visual:</strong> gere o quadro cheio do cenário vazio (sem pessoas, placas, letras ou logos) para manter a consistência espacial em todas as tomadas.
+          <strong>Escala e limpeza visual:</strong> gere o quadro cheio do cenário vazio (sem pessoas, placas, letras ou logos) para manter a consistência espacial em todas as tomadas. O cenário principal acima fixa o <strong>mundo</strong> do filme; cada cena tem o seu próprio lugar logo abaixo, seguindo o que o personagem está fazendo.
         </div>
 
         <div class="bg-gradient-to-b from-purple-500/15 to-[#1a2234]/85 border-2 border-purple-500/50 rounded-2xl p-4 mb-5">
@@ -711,7 +810,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="space-y-4">
             <div>
-              <label for="envMain" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Cenário Principal (Rio Negro e píer de madeira)</label>
+              <label for="envMain" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Cenário Principal (mundo-base do filme)</label>
               <textarea id="envMain" rows="3" oninput="refreshAll()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none">a weathered rustic wooden pier stretching over the dark mirror-like waters of the Rio Negro in Manaus, Amazon, lush green rainforest silhouette along the distant riverbank, soft evening mist over the water, wooden mooring posts along the pier edge.</textarea>
             </div>
             <div>
@@ -733,6 +832,47 @@
                 </button>
               </div>
               <div id="envPromptOut" class="font-mono-code text-xs text-slate-200 bg-[#0d121c] border border-slate-800 rounded-lg p-3.5 max-h-64 overflow-y-auto whitespace-pre-wrap leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LUGAR POR CENA — o cenário de cada imagem segue a ação do personagem -->
+        <div class="mt-6 bg-gradient-to-b from-amber-500/10 to-[#0f1520] border-2 border-amber-500/40 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <h3 class="text-sm font-bold text-amber-300">📍 Lugar por Cena — a Imagem 3 de cada cena</h3>
+            <span id="envPlaceCount" class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-md">0 lugares próprios</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 mb-3">O cenário de cada cena segue <strong class="text-slate-200">o que o personagem está fazendo</strong>: cozinha quando ele cozinha, canoa quando ele rema, trilha quando ele entra na mata. O Cenário Principal acima é só o mundo-base — deixe o lugar vazio para ele ser deduzido da ação.</p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <div>
+                <label for="envSceneSelect" class="block text-xs font-bold text-slate-400 uppercase mb-1">Cena</label>
+                <select id="envSceneSelect" onchange="loadEnvScenePlace()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none"></select>
+              </div>
+              <div>
+                <label for="envScenePlace" class="block text-xs font-bold text-slate-400 uppercase mb-1">Lugar desta cena (inglês — onde a ação acontece)</label>
+                <textarea id="envScenePlace" rows="2" onchange="saveEnvScenePlace()" placeholder="Vazio = deduzido da ação da cena" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none"></textarea>
+                <p id="envScenePlaceHint" class="text-[11px] text-slate-500 mt-1"></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="aiBuildScenePlaces()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+                  ✨ Gerar lugares de todas as cenas
+                </button>
+                <button type="button" onclick="fillScenePlacesFromAction()" class="bg-[#1a2234] hover:border-amber-500 text-slate-200 border border-[#263147] font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+                  ↺ Deduzir das ações
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-[#080b11] border border-[#263147] rounded-xl p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-sm font-bold text-amber-400">Imagem 3 desta cena · Quadro do Lugar</h3>
+                <button type="button" onclick="copyById('envScenePromptOut')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer">
+                  📋 Copiar
+                </button>
+              </div>
+              <div id="envScenePromptOut" class="font-mono-code text-xs text-slate-200 bg-[#0d121c] border border-slate-800 rounded-lg p-3.5 max-h-64 overflow-y-auto whitespace-pre-wrap leading-relaxed"></div>
             </div>
           </div>
         </div>
@@ -950,6 +1090,7 @@
                 <th class="p-3">Cena</th>
                 <th class="p-3">Tempo</th>
                 <th class="p-3">Status</th>
+                <th class="p-3">Lugar da Cena</th>
                 <th class="p-3">Quadro Inicial (Ref. Anterior)</th>
                 <th class="p-3">Ação / Fala</th>
                 <th class="p-3">Último Quadro / Gancho</th>
@@ -1216,8 +1357,20 @@
       }
     ];
 
-    let scenes = JSON.parse(JSON.stringify(BELINHA_SCENES));
+    // Os roteiros de exemplo são anteriores ao "lugar por cena": garante a
+    // chave em toda cena para ela ser editada, salva e exportada.
+    function ensureScenePlace(sc) {
+      if (sc && typeof sc === 'object' && !('place' in sc)) sc.place = '';
+      return sc;
+    }
+
+    let scenes = JSON.parse(JSON.stringify(BELINHA_SCENES)).map(ensureScenePlace);
     let selectedSceneIdx = 0;
+
+    // Leitura narrativa do Story Engine (etapa 1 do 🪄): essência, emoção-alvo,
+    // estrutura e o que ficou de fora. O roteiro das 3 etapas segue esta
+    // decisão, em vez de cada bloco reinventar a história. Persistida no JSON.
+    let storyNarrative = { essencia: '', emocao: '', estrutura: '', dimensoes: '', arco: '' };
 
     function goToMod(modNum) {
       document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
@@ -1262,7 +1415,7 @@
     }
 
     function loadBelinhaPreset() {
-      scenes = JSON.parse(JSON.stringify(BELINHA_SCENES));
+      scenes = JSON.parse(JSON.stringify(BELINHA_SCENES)).map(ensureScenePlace);
       selectedSceneIdx = 0;
       document.getElementById('sbTitle').value = "Belinha: A Espilicute — Episódio: A Lenda do Uirapuru";
       document.getElementById('sbStyle').value = "papercraft";
@@ -1330,7 +1483,7 @@
           emotion: "Confiança e acolhimento", nextHook: "Corte final em movimento.",
           locked: false
         }
-      ];
+      ].map(ensureScenePlace);
       selectedSceneIdx = 0;
       onLightingModeChange();
       refreshAll();
@@ -1368,6 +1521,478 @@
       scenes[idx].locked = !scenes[idx].locked;
       refreshAll();
       showToast(scenes[idx].locked ? `🔒 ${scenes[idx].title} aprovada e travada!` : `🔓 ${scenes[idx].title} destravada.`);
+    }
+
+    /* ------------------------------------------------------------
+       REVISÃO DO ROTEIRO — avisa ação repetida, gesto que volta e
+       excesso de cena sem fala, com atalho para a cena.
+       ------------------------------------------------------------ */
+    const REVIEW_GESTURES = [
+      { label: 'fechar os olhos', re: /fecha\w* os olhos|olhos fechados/i, min: 2 },
+      { label: 'respirar fundo', re: /respira\w* fundo|respira\w* profundo/i, min: 2 },
+      { label: 'sentar no chão', re: /sent\w* (no chão|no solo|na terra|sobre as raízes)/i, min: 2 },
+      { label: 'olhar em volta / girar', re: /olha em volta|olha para os lados|gira em (círculos|torno)/i, min: 2 },
+      { label: 'estalar galhos secos', re: /galhos? secos?|estala\w*|quebra\w* galho/i, min: 2 },
+      { label: 'caminhar / andar', re: /caminha\w*|anda (pelo|pela|entre)|dá alguns passos/i, min: 4 }
+    ];
+
+    function reviewTokens(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9 ]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 3);
+    }
+
+    // Duas emoções de cena são "a mesma" quando compartilham a maior parte
+    // das palavras fortes (Jaccard) — ignora caixa, acento e "e"/"de".
+    function emotionSimilarity(a, b) {
+      const A = new Set(reviewTokens(a));
+      const B = new Set(reviewTokens(b));
+      if (!A.size || !B.size) return 0;
+      let inter = 0;
+      A.forEach(w => { if (B.has(w)) inter++; });
+      return inter / (A.size + B.size - inter);
+    }
+
+    /* ------------------------------------------------------------
+       FUNÇÃO NARRATIVA POR CENA — papel de cada cena derivado da
+       posição no filme (abre / complica / revela / paga). É um guia
+       estrutural, não uma adivinhação do conteúdo.
+       ------------------------------------------------------------ */
+    const NARRATIVE_ROLES = {
+      abre:     { label: 'abre',     className: 'border-blue-500/40 bg-blue-500/15 text-blue-300 hover:bg-blue-500/30',       hint: 'instala o desejo, o mundo e a pergunta da história' },
+      complica: { label: 'complica', className: 'border-amber-500/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/30',   hint: 'aumenta o custo do que o protagonista quer' },
+      revela:   { label: 'revela',   className: 'border-purple-500/40 bg-purple-500/15 text-purple-300 hover:bg-purple-500/30', hint: 'entrega a informação que muda a estratégia' },
+      paga:     { label: 'paga',     className: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/30', hint: 'entrega a consequência do desejo' }
+    };
+
+    function narrativeFunctionPlan() {
+      const roles = scenes.map(() => 'complica');
+      const byAct = [[], [], []];
+      scenes.forEach((sc, i) => {
+        byAct[sc.act === 'Ato 1' ? 0 : sc.act === 'Ato 3' ? 2 : 1].push(i);
+      });
+      byAct.forEach((idxs, act) => {
+        if (!idxs.length) return;
+        // O ato vira na última cena (revelação) e o filme paga na última do Ato 3.
+        roles[idxs[idxs.length - 1]] = act === 2 ? 'paga' : 'revela';
+        if (act === 0) roles[idxs[0]] = 'abre';
+      });
+      return roles;
+    }
+
+    function renderSceneFunctions() {
+      const row = document.getElementById('scriptFunctionRow');
+      const summary = document.getElementById('scriptFunctionSummary');
+      if (!row || !summary) return;
+      row.innerHTML = '';
+      if (!scenes.length) { summary.textContent = ''; return; }
+
+      const roles = narrativeFunctionPlan();
+      const counts = { abre: 0, complica: 0, revela: 0, paga: 0 };
+      roles.forEach((role, i) => {
+        counts[role]++;
+        const meta = NARRATIVE_ROLES[role] || NARRATIVE_ROLES.complica;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border transition cursor-pointer ' + meta.className;
+        chip.textContent = String(i + 1).padStart(2, '0') + ' ' + meta.label;
+        chip.title = 'Cena ' + String(i + 1).padStart(2, '0') + ' · ' + meta.label + ': ' + meta.hint +
+          ' — ' + (scenes[i].act || 'Ato') + ' (' + scenes[i].time + ')';
+        chip.onclick = () => gotoScene(i);
+        row.appendChild(chip);
+      });
+
+      summary.textContent = [
+        counts.abre + (counts.abre === 1 ? ' abre' : ' abrem'),
+        counts.complica + (counts.complica === 1 ? ' complica' : ' complicam'),
+        counts.revela + (counts.revela === 1 ? ' revela' : ' revelam'),
+        counts.paga + (counts.paga === 1 ? ' paga' : ' pagam')
+      ].join(' · ');
+    }
+
+    function reviewScenes() {
+      const issues = [];
+      const tokens = scenes.map(sc => new Set(reviewTokens(sc.action)));
+
+      // Ação repetida: mesma frase ou quase (Jaccard sobre as palavras longas).
+      const flagged = new Set();
+      for (let i = 0; i < tokens.length; i++) {
+        for (let j = i + 1; j < tokens.length; j++) {
+          if (flagged.has(i) || flagged.has(j) || tokens[i].size < 3 || tokens[j].size < 3) continue;
+          let inter = 0;
+          tokens[i].forEach(w => { if (tokens[j].has(w)) inter++; });
+          const sim = inter / (tokens[i].size + tokens[j].size - inter);
+          if (sim >= 0.6) {
+            flagged.add(i); flagged.add(j);
+            issues.push({
+              level: 'warn', kind: 'duplicate', fixable: true,
+              message: 'Ação repetida: as cenas ' + (i + 1) + ' e ' + (j + 1) + ' descrevem quase o mesmo movimento.',
+              scenes: [i, j]
+            });
+          }
+        }
+      }
+
+      // Gesto clichê que volta em várias cenas.
+      REVIEW_GESTURES.forEach(g => {
+        const hits = [];
+        scenes.forEach((sc, idx) => { if (g.re.test(sc.action)) hits.push(idx); });
+        if (hits.length >= g.min) {
+          issues.push({
+            level: 'warn', kind: 'gesture', fixable: true, label: g.label,
+            message: '"' + g.label + '" aparece em ' + hits.length + ' cenas — troque por um gesto de mãos, olhar ou objeto em uso.',
+            scenes: hits
+          });
+        }
+      });
+
+      // Silêncio demais (o ideal é até 1 cena sem fala em cada 4).
+      const semFala = scenes.map((sc, i) => sc.speechType === 'Sem fala' ? i : -1).filter(i => i >= 0);
+      if (scenes.length >= 8 && semFala.length > Math.ceil(scenes.length / 4)) {
+        issues.push({
+          level: 'info', kind: 'silence',
+          message: semFala.length + ' de ' + scenes.length + ' cenas sem fala (o ideal é até 1 em cada 4).',
+          scenes: semFala.slice(0, 8)
+        });
+      }
+
+      // Cena que continua o movimento anterior sem complicar, revelar nem pagar.
+      const roles = narrativeFunctionPlan();
+      const flat = [];
+      for (let i = 1; i < scenes.length; i++) {
+        if (roles[i] === 'revela' || roles[i] === 'paga') continue;
+        const cur = tokens[i];
+        const prev = tokens[i - 1];
+        if (cur.size < 3 || !prev.size) continue;
+        let inter = 0;
+        cur.forEach(w => { if (prev.has(w)) inter++; });
+        if (inter / cur.size >= 0.75) flat.push(i);
+      }
+      if (flat.length) {
+        issues.push({
+          level: 'info', kind: 'flat',
+          message: (flat.length === 1
+            ? '1 cena continua o mesmo movimento da anterior'
+            : flat.length + ' cenas continuam o mesmo movimento da anterior') +
+            ' — nenhuma complica, revela ou paga nada.',
+          scenes: flat.slice(0, 8)
+        });
+      }
+
+      // Virada que não vira: a cena de revela/paga com a mesma emoção da
+      // anterior. A virada existe para mudar o estado emocional; repetir o
+      // rótulo emocional entrega mais do mesmo no ponto mais caro do ato.
+      const turnsFlat = [];
+      for (let i = 1; i < scenes.length; i++) {
+        if (roles[i] !== 'revela' && roles[i] !== 'paga') continue;
+        const cur = String(scenes[i].emotion || '').trim();
+        const prev = String(scenes[i - 1].emotion || '').trim();
+        if (!cur || !prev) continue;
+        if (emotionSimilarity(cur, prev) >= 0.5) turnsFlat.push(i);
+      }
+      if (turnsFlat.length) {
+        const list = turnsFlat.map(i => String(i + 1).padStart(2, '0')).join(', ');
+        const repeated = String(scenes[turnsFlat[0]].emotion || '').trim();
+        issues.push({
+          level: 'warn', kind: 'turn', fixable: true,
+          message: (turnsFlat.length === 1
+            ? 'A cena ' + list + ' é a virada do ato e repete a emoção da cena anterior'
+            : turnsFlat.length + ' cenas de virada repetem a emoção da cena anterior') +
+            ' (' + (repeated.length > 40 ? repeated.slice(0, 40) + '…' : repeated) + ')' +
+            ' — a virada precisa mudar o estado emocional.',
+          scenes: turnsFlat.slice(0, 4)
+        });
+      }
+
+      // Lugar repetido sem motivo: a ação tira o personagem do lugar, mas o
+      // cenário da cena continua exatamente o mesmo. É o defeito que faz todas
+      // as imagens saírem iguais — o cenário precisa acompanhar o corpo.
+      const placeStuck = [];
+      for (let i = 1; i < scenes.length; i++) {
+        const cur = String(scenePlacePrompt(scenes[i]) || '').trim().toLowerCase();
+        const prev = String(scenePlacePrompt(scenes[i - 1]) || '').trim().toLowerCase();
+        if (!cur || cur !== prev) continue;
+        if (!PLACE_MOVE_RE.test(String(scenes[i].action || ''))) continue;
+        placeStuck.push(i);
+      }
+      if (placeStuck.length) {
+        const list = placeStuck.map(i => String(i + 1).padStart(2, '0')).join(', ');
+        const reasons = placeStuck
+          .map(i => {
+            const m = String(scenes[i].action || '').match(PLACE_MOVE_RE);
+            return m ? '"' + m[0].toLowerCase() + '"' : '';
+          })
+          .filter(Boolean)
+          .slice(0, 2);
+        issues.push({
+          level: 'warn', kind: 'place',
+          message: (placeStuck.length === 1
+            ? 'A cena ' + list + ' desloca o personagem'
+            : placeStuck.length + ' cenas deslocam o personagem') +
+            (reasons.length ? ' (' + reasons.join(', ') + ')' : '') +
+            ' mas o cenário continua o mesmo da cena anterior — o lugar da cena precisa acompanhar o que o personagem faz.',
+          scenes: placeStuck.slice(0, 4)
+        });
+      }
+
+      // Encerramento que abre um fio novo em vez de pagar a história.
+      const lastIdx = scenes.length - 1;
+      const lastHook = lastIdx >= 0 ? String(scenes[lastIdx].nextHook || '') : '';
+      if (lastHook && (/\?/.test(lastHook) || /\b(pr[oó]xim|depois|de repente|nova|novo|surge|aparece|mas ent[aã]o)\b/i.test(lastHook))) {
+        issues.push({
+          level: 'warn', kind: 'payoff',
+          message: 'A última cena deixa um gancho em aberto — o encerramento deve pagar a história, não começar outra.',
+          scenes: [lastIdx]
+        });
+      }
+
+      return issues;
+    }
+
+    // Ações de todas as outras cenas — a IA usa para não repetir o mesmo gesto.
+    function reviewActionsText(exceptIdx) {
+      return scenes
+        .map((sc, i) => (i === exceptIdx || !String(sc.action || '').trim()) ? '' : '- ' + String(sc.action).trim())
+        .filter(Boolean)
+        .slice(0, 45)
+        .join('\n');
+    }
+
+    // Emoções já usadas no resto do roteiro — a virada não pode repetir nenhuma.
+    function reviewEmotionsText(exceptIdx) {
+      return scenes
+        .map((sc, i) => {
+          const emo = String(sc.emotion || '').trim();
+          return (i === exceptIdx || !emo) ? '' : '- cena ' + String(i + 1).padStart(2, '0') + ': ' + emo;
+        })
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    async function aiFixReviewIssue(issue, btn) {
+      if (!issue || !issue.fixable || !issue.scenes.length) return;
+      if (!aiConfigured()) {
+        showToast('Conecte uma IA em ⚙️ IA para corrigir automaticamente.');
+        openAIPanel();
+        return;
+      }
+
+      // Ação repetida: reescreve a cena mais adiante do par.
+      // Gesto batido: mantém a 1ª ocorrência (vira motivo) e reescreve até 3 repetições.
+      // Virada sem virada: reescreve emoção + ação da própria cena de virada.
+      const isTurn = issue.kind === 'turn';
+      const targets = isTurn
+        ? issue.scenes.slice(0, 4)
+        : issue.kind === 'gesture'
+          ? issue.scenes.slice(1).slice(0, 3)
+          : [issue.scenes[issue.scenes.length - 1]];
+
+      setBusy(btn, true, '⏳ Corrigindo...');
+      const before = scenes.map(sc => sc.action);
+      let fixed = 0;
+      let error = '';
+
+      try {
+        for (let n = 0; n < targets.length; n++) {
+          const idx = targets[n];
+          const sc = scenes[idx];
+          if (!sc) continue;
+          if (targets.length > 1) setBusy(btn, true, '⏳ Corrigindo ' + (n + 1) + '/' + targets.length + '...');
+
+          const prevEmotion = idx > 0 ? String(scenes[idx - 1].emotion || '').trim() : '';
+          const motivo = isTurn
+            ? 'PROBLEMA: esta cena é a virada do ato e repete a emoção da cena anterior' +
+              (prevEmotion ? ' ("' + prevEmotion + '")' : '') + ', então a virada não acontece.'
+            : issue.kind === 'gesture'
+              ? 'PROBLEMA: a ação desta cena usa o gesto "' + issue.label + '", que já aparece em outras cenas.'
+              : 'PROBLEMA: ' + issue.message;
+
+          const user = [
+            'TÍTULO DO FILME: ' + ((document.getElementById('sbTitle') || {}).value || '').trim(),
+            'ESTILO: ' + (document.getElementById('sbStyle') && document.getElementById('sbStyle').selectedOptions[0] ? document.getElementById('sbStyle').selectedOptions[0].textContent.trim() : ''),
+            'ATO: ' + sc.act + ' · ' + sc.time,
+            'CENA ALVO: ' + sc.title,
+            'Contexto anterior: ' + sc.prevContext,
+            'Ação atual: ' + sc.action,
+            'Personagem ativo: ' + sc.speaker + ' (' + sc.speechType + ')',
+            'Fala atual: ' + sc.dialogue,
+            'Gancho desta cena: ' + sc.nextHook,
+            'Emoção atual: ' + (sc.emotion || ''),
+            'Emoção da cena anterior (não repita): ' + (prevEmotion || '(vazia)'),
+            '',
+            'AÇÕES JÁ USADAS NO RESTO DO ROTEIRO (não repita gesto nem movimento):',
+            reviewActionsText(idx),
+            '',
+            'EMOÇÕES JÁ USADAS NO RESTO DO ROTEIRO (a virada precisa de outro estado):',
+            reviewEmotionsText(idx),
+            '',
+            motivo,
+            (isTurn
+              ? 'TAREFA: a virada precisa mudar o estado emocional do público. Reescreva a EMOÇÃO e a AÇÃO FÍSICA desta cena para entregar a virada (o que a cena revela e o gancho para a próxima continuam valendo), sem repetir a emoção da cena anterior nem as já usadas. Responda em duas linhas, exatamente neste formato:\nEMOÇÃO: <até 5 palavras, em português, diferente de todas as listadas>\nAÇÃO: <uma frase filmável, no máximo 140 caracteres, em português>'
+              : 'TAREFA: reescreva apenas a AÇÃO FÍSICA da cena alvo com outro gesto, objeto ou movimento, mantendo a mesma função dramática (o que a cena entrega e o gancho para a próxima). Uma frase filmável, no máximo 140 caracteres.' +
+                (issue.kind === 'gesture' ? ' Não use "' + issue.label + '".' : '') +
+                ' Responda só a ação, sem aspas.')
+          ].join('\n');
+
+          const raw = (await callAI(AI_SYSTEM, user, { temperature: 0.95 })).trim();
+
+          if (isTurn) {
+            const grab = re => {
+              const m = raw.match(re);
+              return m ? m[1].replace(/^["“”'*]+|["“”'*]+$/g, '').trim() : '';
+            };
+            const newEmotion = grab(/EMO[ÇC][ÃA]O\s*[:\-]\s*([^\n]+)/i);
+            const newAction = grab(/A[ÇC][ÃA]O\s*[:\-]\s*([^\n]+)/i);
+            if (!newEmotion || newEmotion === (sc.emotion || '').trim() || newEmotion === prevEmotion) continue;
+            sc.emotion = newEmotion;
+            if (newAction && newAction !== sc.action && !before.some(a => a === newAction)) sc.action = newAction;
+            fixed++;
+            continue;
+          }
+
+          let out = raw.split('\n').map(l => l.trim()).filter(Boolean)[0] || '';
+          out = out.replace(/^["“”']+|["“”']+$/g, '');
+          if (!out || before.some(a => a === out) || out === sc.action) continue;
+          sc.action = out;
+          fixed++;
+        }
+      } catch (err) {
+        error = err && err.message ? err.message : 'Falha ao corrigir.';
+      } finally {
+        setBusy(btn, false);
+        refreshAll();
+      }
+
+      if (fixed) showToast('✨ ' + fixed + (fixed === 1 ? ' cena reescrita' : ' cenas reescritas') + ' pela IA!');
+      if (error) showToast('❌ ' + error);
+      if (!fixed && !error) showToast('A IA não trouxe uma ação diferente. Tente de novo ou edite a cena.');
+    }
+
+    function gotoScene(idx) {
+      if (!scenes[idx]) return;
+      selectedSceneIdx = idx;
+      refreshAll();
+      const card = document.querySelectorAll('#scenesListContainer > div')[idx];
+      if (card && card.scrollIntoView) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+
+    /* ------------------------------------------------------------
+       LEITURA NARRATIVA (Story Engine) — o que o roteiro decidiu antes
+       de existir cena: essência, emoção-alvo, estrutura e dimensões usadas.
+       ------------------------------------------------------------ */
+    const NARRATIVE_LABELS = {
+      essencia: 'Essência',
+      emocao: 'Emoção-alvo',
+      estrutura: 'Estrutura',
+      dimensoes: 'Dimensões escolhidas',
+      arco: 'Arco emocional'
+    };
+
+    function narrativeIsEmpty() {
+      return !Object.keys(NARRATIVE_LABELS).some(k => (storyNarrative[k] || '').trim());
+    }
+
+    function narrativeContext() {
+      if (narrativeIsEmpty()) return '';
+      return 'LEITURA NARRATIVA JÁ DECIDIDA (siga esta decisão, não invente outra):\n' +
+        Object.keys(NARRATIVE_LABELS)
+          .filter(k => (storyNarrative[k] || '').trim())
+          .map(k => NARRATIVE_LABELS[k] + ': ' + storyNarrative[k].trim())
+          .join('\n');
+    }
+
+    // Escolha do autor no módulo 01: vira parâmetro do 🪄 e passa a valer
+    // também para a leitura narrativa já gerada (o card não fica mentindo).
+    function onStoryDirectionChange() {
+      const emotion = (document.getElementById('storyEmotion') || {}).value || '';
+      const structure = (document.getElementById('storyStructure') || {}).value || '';
+      if (!narrativeIsEmpty()) {
+        if (emotion) storyNarrative.emocao = emotion;
+        if (structure) storyNarrative.estrutura = structure;
+      }
+      refreshAll();
+    }
+
+    function renderStoryNarrative() {
+      const card = document.getElementById('storyNarrativeCard');
+      const text = document.getElementById('storyNarrativeText');
+      const tags = document.getElementById('storyNarrativeTags');
+      if (!card || !text || !tags) return;
+
+      if (narrativeIsEmpty()) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      text.textContent = Object.keys(NARRATIVE_LABELS)
+        .filter(k => (storyNarrative[k] || '').trim())
+        .map(k => NARRATIVE_LABELS[k] + ' — ' + storyNarrative[k].trim())
+        .join('\n');
+      tags.textContent = [storyNarrative.emocao, storyNarrative.estrutura]
+        .map(s => (s || '').trim()).filter(Boolean).join(' · ');
+    }
+
+    function renderScriptReview() {
+      const list = document.getElementById('scriptReviewList');
+      const summary = document.getElementById('scriptReviewSummary');
+      if (!list || !summary) return;
+
+      const issues = reviewScenes();
+      list.innerHTML = '';
+
+      if (!issues.length) {
+        summary.textContent = '✅ Sem repetições';
+        summary.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+        const li = document.createElement('li');
+        li.className = 'px-2 py-1.5 text-slate-400';
+        li.textContent = 'Nenhuma ação repetida, nenhum gesto batido voltando, nenhuma virada emocionalmente repetida e o silêncio dentro do limite.';
+        list.appendChild(li);
+        return;
+      }
+
+      const warns = issues.filter(i => i.level === 'warn').length;
+      summary.textContent = warns
+        ? warns + (warns === 1 ? ' ponto para ajustar' : ' pontos para ajustar')
+        : issues.length + (issues.length === 1 ? ' aviso leve' : ' avisos leves');
+      summary.className = warns
+        ? 'text-[11px] font-bold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-300'
+        : 'text-[11px] font-bold px-2 py-0.5 rounded-full border border-blue-500/40 bg-blue-500/15 text-blue-300';
+
+      issues.forEach(issue => {
+        const li = document.createElement('li');
+        li.className = 'flex flex-wrap items-center gap-1.5 rounded-lg border px-2.5 py-2 ' +
+          (issue.level === 'warn'
+            ? 'border-amber-500/30 bg-amber-500/[0.06] text-amber-200'
+            : 'border-[#263147] bg-[#131926] text-slate-300');
+
+        const label = document.createElement('span');
+        label.className = 'flex-1 min-w-[140px]';
+        label.textContent = (issue.level === 'warn' ? '⚠️ ' : 'ℹ️ ') + issue.message;
+        li.appendChild(label);
+
+        issue.scenes.forEach(idx => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'shrink-0 bg-[#1a2234] hover:bg-amber-500/20 text-slate-300 hover:text-white border border-[#263147] font-bold text-[11px] px-2 py-1 rounded-md transition cursor-pointer';
+          btn.textContent = 'Cena ' + String(idx + 1).padStart(2, '0');
+          btn.onclick = () => gotoScene(idx);
+          li.appendChild(btn);
+        });
+
+        if (issue.fixable) {
+          const fix = document.createElement('button');
+          fix.type = 'button';
+          fix.className = 'shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] px-2.5 py-1 rounded-md transition cursor-pointer';
+          fix.textContent = '✨ Corrigir com IA';
+          fix.onclick = () => aiFixReviewIssue(issue, fix);
+          li.appendChild(fix);
+        }
+
+        list.appendChild(li);
+      });
     }
 
     function renderScenesList() {
@@ -1409,6 +2034,7 @@
       document.getElementById('edTitle').value = sc.title;
       document.getElementById('edPrevContext').value = sc.prevContext;
       document.getElementById('edAction').value = sc.action;
+      document.getElementById('edPlace').value = sc.place || '';
       document.getElementById('edSpeaker').value = sc.speaker;
       document.getElementById('edSpeechType').value = sc.speechType;
       document.getElementById('edDialogue').value = sc.dialogue;
@@ -1423,6 +2049,7 @@
       sc.title = document.getElementById('edTitle').value;
       sc.prevContext = document.getElementById('edPrevContext').value;
       sc.action = document.getElementById('edAction').value;
+      sc.place = document.getElementById('edPlace').value.trim();
       sc.speaker = document.getElementById('edSpeaker').value;
       sc.speechType = document.getElementById('edSpeechType').value;
       sc.dialogue = document.getElementById('edDialogue').value;
@@ -1437,7 +2064,7 @@
         act: "Ato 2", time: "00:08 (8s)", title: `Cena ${nextNum} — Nova sequência`,
         prevContext: prevHook, action: "Descreva a ação física que justifica a próxima cena.",
         speaker: "Belinha", speechType: "Diálogo em cena", dialogue: "Escreva a fala aqui.",
-        framing: "medium shot", cameraMove: "smooth cinematic camera movement",
+        place: "", framing: "medium shot", cameraMove: "smooth cinematic camera movement",
         emotion: "Atenção e continuidade", nextHook: "Gancho para a próxima cena.", locked: false
       });
       selectedSceneIdx = scenes.length - 1;
@@ -1562,10 +2189,249 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
       return `This film is ${styleDesc} Broad feature-animation acting: strong readable poses, big eyebrow moves, eye rolls, laughs, jaws dropping, a small anticipation before every gesture. Camera: every shot moves (push-in, tracking, circling or rise); no shot is static, and no take starts or ends on a static shot. Colour rule for the whole film: ${lightRule} Objects & Elements: ${csMagic} Characters, identical in every shot: ${csHero} ${csRival} Speech rule: the characters say only the words written in quotation marks, in Brazilian Portuguese with a Brazilian accent, never European Portuguese, exactly as written, every word clear, nothing added and nothing left out. No line starts after the twelfth second, and there is half a second of silence at the beginning and end of each take. A laugh is not a word, and nobody ever laughs and speaks at the same time. Only the character named in frame moves the mouth, in exact lip sync; everyone else keeps the mouth closed. Attached images: model sheets are identity references only and must never appear on screen (no sheet layout, panels, split screen or grey background); every shot is one full-frame picture inside the place of the take. Nothing violent happens: nobody is hit or pushed, no blood, no wounds. ${envRules}`;
     }
 
+    /* ------------------------------------------------------------
+       LUGAR POR CENA — o cenário de cada imagem segue o que o
+       personagem está fazendo ali. O "Cenário Principal" é só o
+       mundo-base do filme; cada cena pode acontecer em outro lugar.
+       ------------------------------------------------------------ */
+    // Pistas de lugar na ação, da mais específica para a mais genérica.
+    // Só entram palavras que apontam um LUGAR de verdade: objeto solto
+    // (caderno, cabelo) não muda cenário, senão a cena muda sem motivo.
+    const PLACE_HINTS = [
+      { re: /canoa|barco|remo\b|remando|remar|igarap[eé]|voadeira|pescaria|pescando/i, en: 'inside a small hand-carved wooden canoe drifting on the dark river water, rail and paddle in frame, seen close to the water line' },
+      { re: /p[íi]er|trapiche|atracadouro|doca\b|mastro|estacas/i, en: 'on the weathered wooden pier over the dark river, mooring posts and rope along the edge, river mist around the planks' },
+      { re: /cozinha|panelas?|fog[ãa]o|fogueira|cozinh|farinha|peixe assado|fuma[çc]a/i, en: 'inside a small rustic riverside kitchen with a clay stove, hanging clay pots, woven baskets and warm firelight on the wooden walls' },
+      { re: /feira|mercado|banca\b|barracas?|regat[ãa]o|vendedor|vende\b/i, en: 'in an open-air riverside market among wooden stalls, woven baskets, hanging fishing nets and crates of fruit' },
+      { re: /escola|sala de aula|lousa|quadro-negro|professor/i, en: 'inside a small wooden riverside schoolroom with a dark chalkboard, rows of simple desks and open notebooks' },
+      { re: /sal[ãa]o de beleza|cabeleireir|cabelo|espelho grande|lavat[óo]rio/i, en: 'inside a bright modern beauty salon with a large illuminated vanity mirror, a hydraulic styling chair, a clean wooden counter with plain unlabelled jars and folded towels' },
+      { re: /floresta|mata\b|trilha|árvores|arvores|raízes|raizes|galhos?|vegeta[çc][ãa]o|selva/i, en: 'on a narrow forest trail between giant trees, buttress roots and hanging vines, dappled light filtering through the canopy' },
+      { re: /ro[çc]a|quintal|horta|canteiro|plantar|plantio|colheita|terra batida/i, en: 'in a small backyard garden behind a wooden house, with rows of cassava, leafy greens, a watering can and turned soil' },
+      { re: /praia|areia|margem|beira do rio|barranco|enseada/i, en: 'on a sandy riverbank at the water line, smooth wet sand, scattered pebbles and roots at the edge of the forest' },
+      { re: /ponte\b|passarela|pinguela/i, en: 'on a narrow wooden footbridge over a dark creek, plank railings and vines hanging from both sides' },
+      { re: /vila\b|rua\b|pra[çc]a|beco|casinhas|comunidade/i, en: 'on a dirt street in a small riverside village, low wooden houses on stilts, clotheslines and potted plants along the way' },
+      { re: /igreja|capela|altar|rezar|ora[çc][ãa]o/i, en: 'inside a small whitewashed riverside chapel with a plain wooden altar, candles and simple benches' },
+      { re: /palco|apresenta[çc][ãa]o|plateia|audit[óo]rio/i, en: 'on a small wooden stage with a worn curtain, warm stage lights and a few rows of folding chairs' },
+      { re: /casa\b|porta\b|janela|quarto|sala\b|varanda|rede\b|telhado/i, en: 'inside a simple wooden riverside house, plank walls, an open window onto the forest and a woven hammock in the corner' }
+    ];
+
+    function deriveScenePlace(action) {
+      const text = String(action || '');
+      if (!text.trim()) return '';
+      for (let i = 0; i < PLACE_HINTS.length; i++) {
+        if (PLACE_HINTS[i].re.test(text)) return PLACE_HINTS[i].en;
+      }
+      return '';
+    }
+
+    // Lugar efetivo da cena: o escrito pelo autor/IA, senão o derivado da
+    // ação, senão o Cenário Principal (continuidade com o mundo do filme).
+    function scenePlacePrompt(sc) {
+      const envMain = (document.getElementById('envMain') || {}).value || '';
+      if (!sc) return envMain.trim();
+      return String(sc.place || '').trim() || deriveScenePlace(sc.action) || envMain.trim();
+    }
+
+    // De onde veio o lugar da cena: escrito, deduzido da ação ou herdado do
+    // mundo-base. A tabela de continuidade mostra isso para o autor saber
+    // quais cenas ainda não têm cenário próprio.
+    function scenePlaceSource(sc) {
+      if (!sc) return 'main';
+      if (String(sc.place || '').trim()) return 'own';
+      if (deriveScenePlace(sc.action)) return 'derived';
+      return 'main';
+    }
+
+    // Verbo de deslocamento: se a ação tira o personagem do lugar, o cenário
+    // da cena seguinte não pode continuar idêntico.
+    const PLACE_MOVE_RE = /\b(sai|saiu|deixa|deixou|abandona|abandonou|parte|partiu|segue para|vai para|vai até|vai pra|caminha até|corre para|atravessa|atravessam|volta para|retorna|retornou|sobe para|desce para|muda de lugar|entra em casa|entra na casa|mergulha)\b/i;
+
+    function buildEnvScenePrompt(sc) {
+      if (!sc) return '';
+      const styleKey = document.getElementById('sbStyle').value;
+      const styleDesc = STYLES[styleKey] || STYLES.papercraft;
+      const envMood = document.getElementById('envMood').value.trim();
+      const envRules = document.getElementById('envRules').value.trim();
+      return `Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the place, a full-frame picture with no panels and no people. Atmospheric lighting matching the setting: ${scenePlacePrompt(sc)} ${envMood} This place is dressed for what happens in the scene: ${sc.action} ${envRules}`;
+    }
+
+    function renderEnvScenePanel() {
+      const sel = document.getElementById('envSceneSelect');
+      const input = document.getElementById('envScenePlace');
+      const out = document.getElementById('envScenePromptOut');
+      const hint = document.getElementById('envScenePlaceHint');
+      const count = document.getElementById('envPlaceCount');
+      if (!sel || !input || !out) return;
+
+      const prev = sel.value;
+      sel.innerHTML = '';
+      scenes.forEach((sc, idx) => {
+        const o = document.createElement('option');
+        o.value = idx;
+        o.textContent = ((sc.place || '').trim() ? '📍 ' : '') + sc.title + ' (' + sc.time + ')';
+        sel.appendChild(o);
+      });
+
+      const idx = Math.min(parseInt(prev, 10) || 0, Math.max(0, scenes.length - 1));
+      if (scenes.length) sel.value = idx;
+      const sc = scenes[idx];
+      if (!sc) {
+        input.value = '';
+        out.textContent = '';
+        if (hint) hint.textContent = '';
+        if (count) count.textContent = '0 lugares próprios';
+        return;
+      }
+
+      input.value = sc.place || '';
+      const derived = deriveScenePlace(sc.action);
+      if (hint) {
+        hint.textContent = (sc.place || '').trim()
+          ? 'Lugar próprio desta cena.'
+          : derived
+            ? 'Deduzido da ação: ' + derived
+            : 'Sem pista de lugar na ação — esta cena usa o Cenário Principal.';
+      }
+      out.textContent = buildEnvScenePrompt(sc);
+
+      const own = scenes.filter(s => (s.place || '').trim()).length;
+      if (count) count.textContent = own + ' de ' + scenes.length + ' com lugar próprio';
+    }
+
+    function loadEnvScenePlace() {
+      renderEnvScenePanel();
+    }
+
+    function saveEnvScenePlace() {
+      const sel = document.getElementById('envSceneSelect');
+      const idx = parseInt(sel ? sel.value : '0', 10) || 0;
+      const sc = scenes[idx];
+      if (!sc) return;
+      sc.place = document.getElementById('envScenePlace').value.replace(/\s+/g, ' ').trim();
+      refreshAll();
+      saveProject(false);
+      showToast('📍 Lugar da ' + sc.title + ' atualizado!');
+    }
+
+    // Deduz o lugar de cada cena pelo que o personagem faz na ação.
+    function fillScenePlacesFromAction() {
+      let own = 0;
+      let fallback = 0;
+      scenes.forEach(sc => {
+        sc.place = deriveScenePlace(sc.action);
+        if (sc.place) own++; else fallback++;
+      });
+      refreshAll();
+      saveProject(false);
+      showToast('📍 ' + own + ' cena(s) com lugar deduzido da ação' +
+        (fallback ? ' · ' + fallback + ' sem pista de lugar usam o Cenário Principal.' : '.'));
+    }
+
+    async function aiBuildScenePlaces() {
+      const btn = aiButtonFromEvent();
+      if (!scenes.length) { showToast('Escreva o roteiro primeiro (módulo 02).'); return; }
+
+      if (!aiConfigured()) {
+        fillScenePlacesFromAction();
+        showToast('Modo local: lugares deduzidos da ação. Conecte uma IA em ⚙️ IA para lugares autorais.');
+        openAIPanel();
+        return;
+      }
+
+      setBusy(btn, true, '⏳ Distribuindo lugares...');
+      try {
+        const envMain = document.getElementById('envMain').value.trim();
+        const styleEl = document.getElementById('sbStyle');
+        const style = styleEl && styleEl.selectedOptions[0] ? styleEl.selectedOptions[0].textContent.trim() : '';
+
+        // Pedidos pequenos: um pedido único com o roteiro inteiro estoura o teto
+        // de 21s da Function (504 do provedor). 4 cenas por pedido, e uma
+        // segunda passada só nas cenas que ficaram sem resposta.
+        const BLOCK = 4;
+        let applied = 0;
+        let lastError = '';
+
+        const chunksOf = idxs => {
+          const out = [];
+          for (let i = 0; i < idxs.length; i += BLOCK) out.push(idxs.slice(i, i + BLOCK));
+          return out;
+        };
+
+        const askPlaces = async idxs => {
+          const list = idxs.map(i =>
+            (i + 1) + '. AÇÃO: ' + scenes[i].action + ' | EMOÇÃO: ' + scenes[i].emotion
+          ).join('\n');
+
+          const user = [
+            'MUNDO DO FILME (região e época — ATENÇÃO: o cenário principal NÃO é o lugar de todas as cenas): ' + (envMain || '(não informado)'),
+            'ESTILO VISUAL: ' + style,
+            'CENAS:',
+            list,
+            'TAREFA: para CADA cena acima, escreva em INGLÊS o lugar exato onde a ação daquela cena acontece — o cenário tem que mostrar o que o personagem está fazendo ali (cozinhar → cozinha; remar → dentro da canoa; entrar na mata → trilha entre as árvores; conversar na porta → varanda).',
+            'Regras: uma frase concreta de 12 a 25 palavras por cena; lugares diferentes quando a ação muda de lugar; não repita o cenário principal em todas as cenas; nada de pessoas, texto, letras, números, placas, logos ou marcas; mantenha o mesmo mundo e a mesma época do filme.',
+            'O lugar sai da AÇÃO, nunca do cenário principal: se a ação é cozinhar, o lugar é uma cozinha, mesmo que o cenário principal seja um píer; se é remar, é a canoa; se é colher, é a roça. Não transforme o cenário principal em 15 variações dele.',
+            'Descreva o ESPAÇO FÍSICO, não a câmera: proibido "wide shot", "close up", "close-up", "angle", "shot" e "framing".',
+            'Responda APENAS um objeto JSON válido, sem markdown, no formato {"places":[{"index":1,"place":"..."}]}, usando o número da cena como index (' + idxs.length + ' itens).'
+          ].join('\n');
+
+          for (let attempt = 1; attempt <= 2; attempt++) {
+            try {
+              const data = parseAIJson(await callAI(AI_SYSTEM, user, { json: true, temperature: 0.8 }));
+              const arr = Array.isArray(data.places) ? data.places : (Array.isArray(data) ? data : []);
+              if (arr.length) return arr;
+            } catch (err) {
+              lastError = err.message;
+            }
+          }
+          return [];
+        };
+
+        // firstPass sobrescreve (o botão regenera tudo); a segunda passada só
+        // completa o que ficou vazio.
+        const applyPlaces = (arr, onlyEmpty) => {
+          arr.forEach(item => {
+            const i = parseInt(item && item.index, 10) - 1;
+            const place = item && typeof item.place === 'string' ? item.place.replace(/\s+/g, ' ').trim() : '';
+            if (i < 0 || i >= scenes.length || !place) return;
+            if (onlyEmpty && String(scenes[i].place || '').trim()) return;
+            scenes[i].place = place.slice(0, 220);
+            applied++;
+          });
+        };
+
+        const firstPass = chunksOf(scenes.map((_, i) => i));
+        for (let b = 0; b < firstPass.length; b++) {
+          setBusy(btn, true, '⏳ Lugares ' + (b + 1) + '/' + firstPass.length + '...');
+          applyPlaces(await askPlaces(firstPass[b]), false);
+          // Mostra o contador subindo enquanto os outros blocos não voltaram.
+          refreshAll();
+        }
+
+        const missingNow = () => scenes.map((_, i) => i).filter(i => !String(scenes[i].place || '').trim());
+        let missing = missingNow();
+        if (applied && missing.length) {
+          const secondPass = chunksOf(missing);
+          for (let b = 0; b < secondPass.length; b++) {
+            setBusy(btn, true, '⏳ Completando ' + (b + 1) + '/' + secondPass.length + '...');
+            applyPlaces(await askPlaces(secondPass[b]), true);
+          }
+          missing = missingNow();
+        }
+
+        if (!applied) throw new Error(lastError || 'A IA respondeu em formato inesperado. Tente novamente.');
+        refreshAll();
+        saveProject(false);
+        showToast('✨ ' + applied + ' lugar(es) escritos pela IA!' +
+          (missing.length ? ' ' + missing.length + ' cena(s) ficaram sem resposta — toque de novo para completar.' : ''));
+      } catch (err) {
+        showToast('❌ ' + err.message + ' Nada foi alterado — tente novamente ou use ↺ Deduzir das ações.');
+      } finally {
+        setBusy(btn, false);
+      }
+    }
+
     function buildScenePrompt(sc) {
       const attachBase = document.getElementById('attachMasterBaseToggle').checked;
       const baseText = attachBase ? `${buildMasterBasePrompt()}\n\n` : "";
-      const envMain = document.getElementById('envMain').value.trim();
       const envMood = document.getElementById('envMood').value.trim();
       const envRules = document.getElementById('envRules').value.trim();
       const soundNote = document.getElementById('scSoundNote').value.trim();
@@ -1587,7 +2453,8 @@ PHYSICAL ACTION: ${sc.action}
 ${speechBlock}
 
 CAMERA: ${sc.framing}, ${sc.cameraMove}.
-ENVIRONMENT & LIGHTING: ${envMain} ${envMood}
+SCENE PLACE (where THIS action happens — build the place from what the character is doing, never reuse a generic background): ${scenePlacePrompt(sc)}
+ENVIRONMENT LIGHTING: ${envMood}
 SOUND: ${soundNote}.
 
 REFERENCE IMAGES: Preserve the exact character model sheets, environment, clothing, proportions and visual style. Use the previous scene's final frame as the starting continuity reference.
@@ -1639,10 +2506,18 @@ Maintain spatial and temporal continuity. ${envRules}`;
           ? "Quadro de abertura (início do filme)"
           : `Último quadro da ${scenes[idx - 1].title.split('—')[0].trim()}`;
 
+        const placeSrc = scenePlaceSource(sc);
+        const placeBadge = placeSrc === 'own'
+          ? '<span class="text-emerald-400 font-bold">📍 Próprio</span>'
+          : placeSrc === 'derived'
+            ? '<span class="text-purple-300 font-bold">↺ Da ação</span>'
+            : '<span class="text-slate-500 font-bold">🌍 Mundo-base</span>';
+
         tr.innerHTML = `
           <td class="p-3 align-top"><strong class="text-white">${sc.title}</strong><br><span class="text-slate-400">${sc.act}</span></td>
           <td class="p-3 align-top whitespace-nowrap">${sc.time}</td>
           <td class="p-3 align-top whitespace-nowrap">${sc.locked ? '<span class="text-emerald-400 font-bold">🔒 Aprovada</span>' : '<span class="text-amber-400">⏳ Pendente</span>'}</td>
+          <td class="p-3 align-top min-w-[220px]">${placeBadge}<br><span class="text-slate-300">${scenePlacePrompt(sc)}</span></td>
           <td class="p-3 align-top">${initRef}<br><span class="text-slate-400">Contexto: ${sc.prevContext}</span></td>
           <td class="p-3 align-top">${sc.action}<br><span class="text-amber-200 italic">"${sc.dialogue}"</span></td>
           <td class="p-3 align-top text-blue-300">${sc.nextHook}</td>
@@ -1694,15 +2569,22 @@ Maintain spatial and temporal continuity. ${envRules}`;
 `Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and the main protagonist does not appear in this picture. Model sheets: one character only, standing on a plain light-grey studio background with soft even neutral studio light, no scenery, no props. Top half of the picture: three full-body views of the same character side by side, from head to shoes, each fully inside the frame: front view, three-quarter view and side profile. Bottom half of the picture: three close-ups of the same head side by side, in the same three angles, with a smug mocking half-smile, mouth closed. Exactly the same design in all six drawings. Designs: ${csRival} In the full-body views hands are empty. ${envRules}`;
 
       document.getElementById('envPromptOut').textContent =
-`Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the place, a full-frame picture with no panels and no people. Atmospheric lighting matching the setting: ${envMain} ${envMood} ${envRules}`;
+`Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the world of the film, a full-frame picture with no panels and no people. Atmospheric lighting matching the setting: ${envMain} ${envMood} ${envRules}`;
+
+      renderEnvScenePanel();
 
       renderScenesList();
+      renderStoryNarrative();
+      renderScriptReview();
+      renderSceneFunctions();
       syncSceneSelectors();
       updateStoryboardSummary();
       renderVoiceStudio();
       updateSceneBuilderOutput();
       renderContinuityTable();
       renderProjectProgress();
+      updateFilmPlanHint();
+      updateActRangeLabels();
     }
 
     function copyById(id) {
@@ -1987,9 +2869,10 @@ Maintain spatial and temporal continuity. ${envRules}`;
       document.getElementById('qAction').value = `Ela não responde com raiva: concentra-se em silêncio, usa sua habilidade com dedicação e provoca uma virada luminosa e inesquecível.`;
       document.getElementById('qChange').value = `Surpreso e emocionado, o rival reconhece seu erro, pede para aprender e os dois terminam unidos pelo respeito.`;
 
-      document.getElementById('act1Summary').value = `00:00–00:30 · Apresentação do universo de "${ideaLabel}", da protagonista, do seu objeto de trabalho e do seu maior desejo.`;
-      document.getElementById('act2Summary').value = `00:30–01:30 · O rival debocha; a protagonista age com calma, supera a descrença e revela a grande transformação da história.`;
-      document.getElementById('act3Summary').value = `01:30–02:00 · O rival admite que estava errado, pede orientação e a história fecha com uma lição inspiradora.`;
+      const ranges = actRanges();
+      document.getElementById('act1Summary').value = `${ranges[0]} · Apresentação do universo de "${ideaLabel}", da protagonista, do seu objeto de trabalho e do seu maior desejo.`;
+      document.getElementById('act2Summary').value = `${ranges[1]} · O rival debocha; a protagonista age com calma, supera a descrença e revela a grande transformação da história.`;
+      document.getElementById('act3Summary').value = `${ranges[2]} · O rival admite que estava errado, pede orientação e a história fecha com uma lição inspiradora.`;
       document.getElementById('centralTheme').value = `Criatividade, calma e respeito — toda grande história começa com alguém que ousa imaginar.`;
 
       refreshAll();
@@ -2030,7 +2913,8 @@ Maintain spatial and temporal continuity. ${envRules}`;
     const PROJECT_STORE_KEY = 'cineia_studio_project_v1';
 
     const PROJECT_FIELD_IDS = [
-      'sbTitle', 'sbStyle', 'lightingMode', 'customLightRule',
+      'sbTitle', 'sbStyle', 'filmMinutes', 'lightingMode', 'customLightRule',
+      'storyEmotion', 'storyStructure',
       'qWhoDesire', 'qObstacle', 'qAction', 'qChange',
       'act1Summary', 'act2Summary', 'act3Summary', 'centralTheme',
       'aiHeroPt', 'aiRivalPt', 'csHero', 'csRival', 'csMagic',
@@ -2041,7 +2925,7 @@ Maintain spatial and temporal continuity. ${envRules}`;
     const SCENE_DEFAULTS = {
       act: 'Ato 2', time: '00:08 (8s)', title: 'Cena', prevContext: '', action: '',
       speaker: 'Belinha', speechType: 'Diálogo em cena', dialogue: '',
-      framing: 'medium shot', cameraMove: '', emotion: '', nextHook: '', locked: false
+      place: '', framing: 'medium shot', cameraMove: '', emotion: '', nextHook: '', locked: false
     };
 
     let _saveTimer = null;
@@ -2061,6 +2945,7 @@ Maintain spatial and temporal continuity. ${envRules}`;
         savedAt: new Date().toISOString(),
         title: (document.getElementById('sbTitle') || {}).value || '',
         fields: fields,
+        narrative: JSON.parse(JSON.stringify(storyNarrative)),
         scenes: JSON.parse(JSON.stringify(scenes)),
         selectedSceneIdx: selectedSceneIdx
       };
@@ -2085,6 +2970,12 @@ Maintain spatial and temporal continuity. ${envRules}`;
           return merged;
         });
       }
+
+      // Leitura narrativa (projetos antigos não têm esta chave).
+      const nv = data.narrative && typeof data.narrative === 'object' ? data.narrative : {};
+      Object.keys(NARRATIVE_LABELS).forEach(k => {
+        storyNarrative[k] = typeof nv[k] === 'string' ? nv[k] : '';
+      });
 
       const idx = parseInt(data.selectedSceneIdx, 10);
       selectedSceneIdx = Math.max(0, Math.min(Number.isFinite(idx) ? idx : 0, scenes.length - 1));
@@ -2192,6 +3083,34 @@ Maintain spatial and temporal continuity. ${envRules}`;
        IA REAL — servidor do site (Netlify Function) ou BYOK
        (Gemini, OpenAI, OpenRouter, Z.ai ou endpoint compatível)
        ============================================================ */
+    /* ------------------------------------------------------------
+       DURAÇÃO-ALVO DO FILME — constantes usadas desde o carregamento
+       (AI_FIELD_PROMPTS chama actRanges() ao montar os prompts).
+       ------------------------------------------------------------ */
+    const FILM_MIN_MINUTES = 0.5;
+    const FILM_MAX_MINUTES = 10;
+    const FILM_SCENE_BASE_SECONDS = 8;   // duração de referência de uma cena
+    const FILM_SCENES_MAX = 60;          // teto de cenas por filme
+    // beats = o ato inteiro (ato de um bloco só); open = só o começo do ato
+    // (ato dividido em vários blocos, que ganham VIRADA/FECHAMENTO próprios).
+    const FILM_ACTS = [
+      {
+        act: 'Ato 1',
+        beats: 'apresenta o protagonista, o que ele deseja, o problema concreto e o primeiro sinal do obstáculo',
+        open: 'apresenta o protagonista, o que ele deseja, o problema concreto e o primeiro sinal do obstáculo'
+      },
+      {
+        act: 'Ato 2',
+        beats: 'leva o problema ao limite, com a tentativa que falha e a virada que muda a estratégia do protagonista',
+        open: 'o obstáculo aperta de verdade: o protagonista tenta resolver do jeito que sabe e a resposta não vem fácil'
+      },
+      {
+        act: 'Ato 3',
+        beats: 'mostra a ação de superação, a transformação visível e o encerramento com a mensagem central',
+        open: 'o protagonista age com o que aprendeu e a superação começa a aparecer em cena'
+      }
+    ];
+
     const AI_STORE_KEY = 'cineia_studio_ai_v1';
 
     const AI_PROVIDERS = {
@@ -2212,9 +3131,9 @@ Maintain spatial and temporal continuity. ${envRules}`;
       qObstacle: 'Em no máximo 2 frases (até 200 caracteres), diga qual obstáculo concreto impede a protagonista de conseguir o que deseja. Responda só o texto do campo.',
       qAction: 'Em no máximo 2 frases (até 200 caracteres), descreva a ação prática e filmável que a protagonista executa para superar o obstáculo. Responda só o texto do campo.',
       qChange: 'Em no máximo 2 frases (até 200 caracteres), diga o que muda na vida dela depois dessa experiência. Responda só o texto do campo.',
-      act1Summary: 'Resuma o Ato 1 (00:00–00:30) em até 2 frases, com o lugar, a protagonista e o desejo dela. Responda só o resumo.',
-      act2Summary: 'Resuma o Ato 2 (00:30–01:30) em até 2 frases: o conflito e a virada. Responda só o resumo.',
-      act3Summary: 'Resuma o Ato 3 (01:30–02:00) em até 2 frases: clímax e resolução. Responda só o resumo.',
+      act1Summary: 'Resuma o Ato 1 (' + actRanges()[0] + ') em até 2 frases, com o lugar, a protagonista e o desejo dela. Responda só o resumo.',
+      act2Summary: 'Resuma o Ato 2 (' + actRanges()[1] + ') em até 2 frases: o conflito e a virada. Responda só o resumo.',
+      act3Summary: 'Resuma o Ato 3 (' + actRanges()[2] + ') em até 2 frases: clímax e resolução. Responda só o resumo.',
       centralTheme: 'Escreva a mensagem central em uma frase de até 140 caracteres. Responda só a frase.'
     };
 
@@ -2377,7 +3296,9 @@ Maintain spatial and temporal continuity. ${envRules}`;
             method: 'POST',
             signal: ctrl.signal,
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ system: system, user: user, json: !!opts.json, temperature: temperature })
+            // mode = doutrina narrativa do servidor ('story' | 'scenes').
+            // Provedores BYOK ignoram o campo: o que vale ali é o texto do prompt.
+            body: JSON.stringify({ system: system, user: user, json: !!opts.json, temperature: temperature, mode: opts.mode || '' })
           });
           if (!res.ok) throw new Error(await readAIError(res));
           const data = await res.json();
@@ -2478,6 +3399,8 @@ Maintain spatial and temporal continuity. ${envRules}`;
         'PROJETO ATUAL',
         'Título/ideia: ' + (v('sbTitle') || '(vazio)'),
         'Estilo visual: ' + style,
+        'Emoção-alvo escolhida pelo autor: ' + (v('storyEmotion') || 'automática (decida pela premissa)'),
+        'Arquitetura narrativa escolhida pelo autor: ' + (v('storyStructure') || 'automática (a que servir à ideia)'),
         'Quem é e o que deseja: ' + (v('qWhoDesire') || '(vazio)'),
         'Problema: ' + (v('qObstacle') || '(vazio)'),
         'Ação de superação: ' + (v('qAction') || '(vazio)'),
@@ -2487,6 +3410,7 @@ Maintain spatial and temporal continuity. ${envRules}`;
         'Ato 3: ' + (v('act3Summary') || '(vazio)'),
         'Mensagem central: ' + (v('centralTheme') || '(vazio)'),
         'Cenário: ' + (v('envMain') || '(vazio)'),
+        'Duração-alvo do filme: ' + fmtMinutes(filmMinutesValue()) + ' min (' + filmPlan().count + ' cenas)',
         'Total de cenas: ' + scenes.length
       ].join('\n');
     }
@@ -2527,6 +3451,284 @@ Maintain spatial and temporal continuity. ${envRules}`;
       }
     }
 
+    /* ------------------------------------------------------------
+       CONTINUIDADE — a história da IA desce para os módulos 02 a 08
+       (roteiro de 15 cenas, fichas dos personagens e cenário)
+       ------------------------------------------------------------ */
+    const AI_SCENE_KEYS = ['title', 'action', 'place', 'speaker', 'speechType', 'dialogue', 'framing', 'cameraMove', 'emotion', 'nextHook'];
+    const AI_SPEECH_TYPES = ['Diálogo em cena', 'Narração em 1ª pessoa', 'Sem fala'];
+
+    function timecode(totalSeconds) {
+      const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const s = String(Math.floor(totalSeconds % 60)).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    /* ------------------------------------------------------------
+       DURAÇÃO-ALVO DO FILME — define quantas cenas o roteiro tem e
+       distribui os timecodes para o filme fechar no tempo pedido.
+       ------------------------------------------------------------ */
+    // (As constantes FILM_* ficam mais acima, junto da configuração da IA:
+    // AI_FIELD_PROMPTS já usa actRanges() no carregamento.)
+    function filmMinutesValue() {
+      const el = document.getElementById('filmMinutes');
+      const v = el ? parseFloat(String(el.value).replace(',', '.')) : NaN;
+      const safe = Number.isFinite(v) ? v : 2;
+      return Math.min(FILM_MAX_MINUTES, Math.max(FILM_MIN_MINUTES, safe));
+    }
+
+    function fmtMinutes(m) {
+      return String(Math.round(m * 10) / 10).replace('.', ',');
+    }
+
+    // Plano do filme: total em segundos, nº de cenas (múltiplo de 3 para os
+    // três atos) e duração média de cada cena.
+    function filmPlan() {
+      const minutes = filmMinutesValue();
+      const total = Math.round(minutes * 60);
+      const ideal = Math.round(total / FILM_SCENE_BASE_SECONDS / 3) * 3;
+      const count = Math.min(FILM_SCENES_MAX, Math.max(9, ideal));
+      return {
+        minutes: minutes,
+        total: total,
+        count: count,
+        perAct: count / 3,
+        secondsPerScene: Math.max(2, Math.round(total / count))
+      };
+    }
+
+    // Faixa de tempo de cada ato, derivada da duração-alvo do filme.
+    function actRanges() {
+      const total = filmPlan().total;
+      const t = Math.round(total / 3);
+      return [timecode(0) + '–' + timecode(t), timecode(t) + '–' + timecode(2 * t), timecode(2 * t) + '–' + timecode(total)];
+    }
+
+    function updateActRangeLabels() {
+      const r = actRanges();
+      ['act1Range', 'act2Range', 'act3Range'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = r[i];
+      });
+    }
+
+    function updateFilmPlanHint() {
+      const hint = document.getElementById('filmPlanHint');
+      if (!hint) return;
+      const plan = filmPlan();
+      const parts = [
+        '🎬 ' + fmtMinutes(plan.minutes) + ' min = ' + plan.count + ' cenas de ~' + plan.secondsPerScene +
+        's (' + plan.perAct + ' por ato).'
+      ];
+      if (scenes.length && scenes.length !== plan.count) {
+        parts.push('O roteiro atual tem ' + scenes.length + ' cenas — o 🪄 gera o roteiro novo nesta duração.');
+      }
+      hint.textContent = parts.join(' ');
+    }
+
+    // Distribui os timecodes para o filme fechar exatamente no alvo: a sobra
+    // do arredondamento vira +1s nas primeiras cenas (nada de cena gigante).
+    function retimeScenes(list, totalSeconds) {
+      const n = list.length;
+      if (!n) return list;
+      const per = Math.max(1, Math.floor(totalSeconds / n));
+      const extra = Math.max(0, Math.min(n, totalSeconds - per * n));
+      let cursor = 0;
+      list.forEach((sc, i) => {
+        const dur = per + (i < extra ? 1 : 0);
+        sc.time = timecode(cursor) + '–' + timecode(cursor + dur) + ' (' + dur + 's)';
+        cursor += dur;
+      });
+      return list;
+    }
+
+    function applyFilmDuration() {
+      const el = document.getElementById('filmMinutes');
+      const plan = filmPlan();
+      if (el) el.value = String(plan.minutes);
+      updateFilmPlanHint();
+      if (!scenes.length) {
+        showToast('⏱️ Duração-alvo: ' + fmtMinutes(plan.minutes) + ' min (' + plan.count + ' cenas).');
+        return;
+      }
+      retimeScenes(scenes, plan.total);
+      refreshAll();
+      saveProject(false);
+      showToast('⏱️ Filme de ' + fmtMinutes(plan.minutes) + ' min: ' + scenes.length + ' cenas retimadas até ' + timecode(plan.total) + '.');
+    }
+
+    function setFilmMinutes(m) {
+      const el = document.getElementById('filmMinutes');
+      if (el) el.value = String(m);
+      applyFilmDuration();
+    }
+
+    function asFichaText(v) {
+      if (typeof v === 'string') return v.trim();
+      if (v && typeof v === 'object') return Object.values(v).filter(x => typeof x === 'string' && x.trim()).join(' ').trim();
+      return '';
+    }
+
+    function normalizeAIScene(raw, index, act) {
+      const pick = (key, fallback) => {
+        const v = raw && raw[key];
+        return typeof v === 'string' && v.trim() ? v.trim() : fallback;
+      };
+      const speechRaw = pick('speechType', 'Diálogo em cena');
+      const speechType = AI_SPEECH_TYPES.find(t => t.toLowerCase() === speechRaw.toLowerCase())
+        || (/narra/i.test(speechRaw) ? 'Narração em 1ª pessoa'
+          : /sem (fala|di[aá]logo)/i.test(speechRaw) ? 'Sem fala' : 'Diálogo em cena');
+      let dialogue = pick('dialogue', '(sem fala)');
+      if (speechType === 'Sem fala') dialogue = '(sem fala)';
+      if (dialogue.length > 110) dialogue = dialogue.slice(0, 107).trim() + '...';
+      const title = pick('title', 'Sequência ' + (index + 1)).replace(/^(cena\s*\d+\s*[—–\-:]\s*)/i, '');
+      return {
+        act: act,
+        time: '',
+        title: 'Cena ' + String(index + 1).padStart(2, '0') + ' — ' + title,
+        prevContext: pick('prevContext', ''),
+        action: pick('action', ''),
+        place: pick('place', ''),
+        speaker: pick('speaker', 'Sem fala'),
+        speechType: speechType,
+        dialogue: dialogue,
+        framing: pick('framing', 'medium shot'),
+        cameraMove: pick('cameraMove', 'smooth cinematic camera movement'),
+        emotion: pick('emotion', ''),
+        nextHook: pick('nextHook', ''),
+        locked: false
+      };
+    }
+
+    // Tempo de cena calculado aqui (pela duração-alvo do filme) para os badges
+    // e a continuidade nunca saírem furados se a IA devolver texto estranho.
+    function finishAIScenes(list) {
+      retimeScenes(list, filmPlan().total);
+      list.forEach((sc, i) => {
+        if (!sc.prevContext) sc.prevContext = i > 0 ? (list[i - 1].nextHook || list[i - 1].action) : 'Abertura do curta.';
+      });
+      return list;
+    }
+
+    async function aiBuildCastFromStory() {
+      const user = [
+        projectContext(),
+        narrativeContext(),
+        'TAREFA: com base na história acima, escreva as fichas de geração de imagem, EM INGLÊS, com identidade fixa em todas as cenas.',
+        'Responda APENAS um objeto JSON válido, sem markdown, com quatro chaves de texto: "hero", "rival", "magicProp", "environment".',
+        'hero: o protagonista desta história. rival: o antagonista ou quem duvida dele. magicProp: o objeto ou elemento mágico desta história. environment: o cenário principal.',
+        'Cada ficha traz idade aparente, etnia/contexto amazônico, cabelo, olhos, sobrancelhas, tom de pele, roupa LISA sem estampa, sem logo e sem print, calçado, e a voz em PT-BR (timbre e intenção). O environment descreve o lugar vazio, sem pessoas, sem placas, sem letras e sem logos.',
+        'Nada de violência, nada de marcas reais, nada de personagens existentes. Não reaproveite personagens de outra história.'
+      ].join('\n\n');
+
+      const data = parseAIJson(await callAI(AI_SYSTEM, user, { json: true, temperature: 0.8, mode: 'story' }));
+      const hero = asFichaText(data.hero);
+      const rival = asFichaText(data.rival);
+      const magicProp = asFichaText(data.magicProp) || asFichaText(data.magic);
+      const environment = asFichaText(data.environment) || asFichaText(data.envMain);
+
+      let applied = 0;
+      if (hero) { document.getElementById('csHero').value = hero; applied++; }
+      if (rival) { document.getElementById('csRival').value = rival; applied++; }
+      if (magicProp) { document.getElementById('csMagic').value = magicProp; applied++; }
+      if (environment) { document.getElementById('envMain').value = environment; applied++; }
+      if (!applied) throw new Error('A IA respondeu em formato inesperado nas fichas. Tente novamente.');
+      return applied;
+    }
+
+    // Quebra o filme em blocos de até 5 cenas, sempre dentro de um ato.
+    function filmBlocks(plan) {
+      const blocks = [];
+      const perAct = Math.round(plan.perAct);
+      const chunksInAct = Math.max(1, Math.ceil(perAct / 5));
+      FILM_ACTS.forEach((stage, a) => {
+        let remaining = perAct;
+        let offset = 0;
+        let chunk = 0;
+        while (remaining > 0) {
+          const size = Math.min(5, remaining);
+          blocks.push({
+            act: stage.act,
+            beats: stage.beats,
+            open: stage.open,
+            size: size,
+            from: a * perAct + offset + 1,
+            to: a * perAct + offset + size,
+            chunk: chunk,
+            chunks: chunksInAct,
+            lastAct: a === FILM_ACTS.length - 1
+          });
+          remaining -= size;
+          offset += size;
+          chunk++;
+        }
+      });
+      return blocks;
+    }
+
+    // Cada bloco do mesmo ato recebe uma tarefa diferente (abrir, complicar,
+    // virar, fechar). Sem isso a IA reapresenta o ato em todo bloco e o roteiro
+    // repete o mesmo arco (lição e "despertar" apareciam três vezes).
+    function blockBeatText(b) {
+      if (b.chunks === 1) return b.beats;
+      if (b.chunk === 0) return 'ABERTURA do ' + b.act + ' — ' + (b.open || b.beats);
+      if (b.chunk === b.chunks - 1) {
+        return b.lastAct
+          ? 'FECHAMENTO — mostra a transformação visível e encerra a história com a mensagem central, sem abrir conflito novo e sem repetir cenas anteriores'
+          : 'VIRADA do ' + b.act + ' — a tentativa do protagonista falha ou se esgota e algo concreto muda a estratégia dele';
+      }
+      return 'DESENVOLVIMENTO do ' + b.act + ' — cada cena aumenta o custo do que o protagonista quer, sem reiniciar o ato';
+    }
+
+    async function aiGenerateScenesForStory(onStage) {
+      const plan = filmPlan();
+      const blocks = filmBlocks(plan);
+
+      const collected = [];
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i];
+        if (onStage) onStage(i + 1, blocks.length);
+        const bridge = collected.length ? collected[collected.length - 1] : null;
+        const already = collected.slice(-3).map(sc => sc.title.replace(/^Cena \d+ — /, '') + ' (' + sc.action + ')');
+        const user = [
+          projectContext(),
+          narrativeContext(),
+          bridge ? 'ÚLTIMA CENA JÁ ESCRITA: ' + bridge.title + ' — Ação: ' + bridge.action + ' — Gancho: ' + bridge.nextHook : '',
+          'TAREFA: escreva as cenas ' + b.from + ' a ' + b.to + ' (exatamente ' + b.size + ') do ' + b.act +
+            ' de um filme de ' + fmtMinutes(plan.minutes) + ' minutos, com ' + plan.count +
+            ' cenas de cerca de ' + plan.secondsPerScene + ' segundos cada.',
+          'Este bloco: ' + blockBeatText(b) + '.',
+          already.length ? 'JÁ ESCRITO ANTES (não repita estas ações, este gesto nem esta mesma lição): ' + already.join(' / ') : '',
+          b.chunk > 0 ? 'Continue exatamente de onde a última cena parou. Não reapresente o personagem, o cenário nem a lição já mostrados.' : '',
+          b.chunk === b.chunks - 1 && b.lastAct ? 'Este bloco fecha o filme: a última cena encerra a história, sem gancho para uma cena que não existe.' : '',
+          'Mantenha rigorosamente a mesma história, os mesmos personagens, o mesmo cenário e o mesmo problema descritos no PROJETO ATUAL. Não invente outra trama nem traga personagens de fora.',
+          'Cada cena provoca ou justifica a próxima, com ação física visível em câmera, e traz uma ação DIFERENTE da anterior (nada de repetir andar, correr, quebrar galho ou olhar em volta).',
+          'No máximo uma em cada quatro cenas com speechType "Sem fala", e só para reação, olhar ou virada visual — nunca para caminhada, deslocamento ou espera.',
+          'Varie o gesto de cada cena: não repita "fechar os olhos", "respirar fundo" nem "sentar no chão" em cenas seguidas — troque por mãos, olhar, corpo ou objeto em uso.',
+          'Responda APENAS um objeto JSON válido, sem markdown, no formato {"scenes":[...]}.',
+          'Cada item de "scenes" tem exatamente estas chaves: ' + AI_SCENE_KEYS.join(', ') + '.',
+          'title: curto em português, sem numeração e sem a palavra Cena. action: uma frase filmável em português, com gesto e expressão visíveis. place: em INGLÊS, o lugar exato onde esta ação acontece (frase curta de 12 a 25 palavras, sem pessoas, sem texto e sem placas) — mude o lugar quando a cena mudar de lugar, e não use o mesmo lugar em todas as cenas. speaker: quem fala nesta cena (nome do personagem ou "Sem fala"). speechType: exatamente "Diálogo em cena", "Narração em 1ª pessoa" ou "Sem fala". dialogue: em português do Brasil, no máximo 90 caracteres, ou "(sem fala)". framing e cameraMove: em inglês, técnicos. emotion e nextHook: em português.'
+        ].filter(Boolean).join('\n\n');
+
+        // O provedor às vezes estoura o tempo no meio da cadeia: uma segunda
+        // tentativa por bloco evita perder o roteiro inteiro por um 502 isolado.
+        let rawList = [];
+        let lastErr = null;
+        for (let attempt = 1; attempt <= 2 && !rawList.length; attempt++) {
+          try {
+            const data = parseAIJson(await callAI(AI_SYSTEM, user, { json: true, temperature: 0.9, mode: 'scenes' }));
+            rawList = Array.isArray(data.scenes) ? data.scenes : (Array.isArray(data) ? data : []);
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        if (!rawList.length) throw lastErr || new Error('A IA não devolveu as cenas do ' + b.act + '.');
+        rawList.slice(0, b.size).forEach(raw => collected.push(normalizeAIScene(raw, collected.length, b.act)));
+      }
+
+      return finishAIScenes(collected);
+    }
+
     async function aiFillEntireStory() {
       const btn = aiButtonFromEvent();
       if (!aiConfigured()) {
@@ -2536,22 +3738,37 @@ Maintain spatial and temporal continuity. ${envRules}`;
         return;
       }
 
+      const lockedScenes = scenes.filter(s => s.locked).length;
+      if (lockedScenes && !window.confirm('A IA vai refazer o roteiro inteiro e ' + lockedScenes + ' cena(s) estão aprovadas/travadas. Substituir mesmo assim?')) return;
+
       setBusy(btn, true, '⏳ Escrevendo a história...');
       try {
         const idea = document.getElementById('sbTitle').value.trim();
         const styleEl = document.getElementById('sbStyle');
         const style = styleEl && styleEl.selectedOptions[0] ? styleEl.selectedOptions[0].textContent.trim() : '';
         const seedText = idea || '(vazia — invente qualquer história original com a Belinha)';
+        const emotionChoice = (document.getElementById('storyEmotion') || {}).value || '';
+        const structureChoice = (document.getElementById('storyStructure') || {}).value || '';
+        const plan = filmPlan();
         const user = [
           'IDEIA INICIAL: ' + seedText,
           'ESTILO VISUAL: ' + style,
-          'DURAÇÃO-ALVO: curta de 2 minutos, 15 cenas de 6 a 10 segundos.',
+          'EMOÇÃO-ALVO DEFINIDA PELO AUTOR: ' + (emotionChoice || 'em aberto — escolha a que nascer da premissa'),
+          'ARQUITETURA NARRATIVA DEFINIDA PELO AUTOR: ' + (structureChoice || 'em aberto — escolha a que servir à ideia'),
+          (emotionChoice || structureChoice)
+            ? 'Respeite o que o autor definiu acima: a história e as cenas precisam entregar essa emoção e caber nessa arquitetura. Registre a escolha em "narrative" (use o mesmo nome).'
+            : 'Sem parâmetros fixos: decida emoção e arquitetura pela premissa e justifique em "narrative".',
+          'DURAÇÃO-ALVO: filme de ' + fmtMinutes(plan.minutes) + ' minutos, ' + plan.count +
+            ' cenas de cerca de ' + plan.secondsPerScene + ' segundos, em 3 atos de ' + plan.perAct + ' cenas cada.',
           'TAREFA: monte a estrutura narrativa completa em 3 atos, com protagonista, obstáculo concreto, ação de superação e mudança final, tudo coerente com a ideia.',
-          'Responda APENAS um objeto JSON válido, sem markdown, com exatamente estas chaves: sbTitle, qWhoDesire, qObstacle, qAction, qChange, act1Summary, act2Summary, act3Summary, centralTheme.',
+          'Antes de escrever os campos, decida (e registre em "narrative") a ESSÊNCIA da história, a emoção-alvo adequada a ELA, a estrutura que melhor a serve, quais dimensões narrativas você usou e quais deixou de fora de propósito, e o arco emocional do começo ao fim. Escolha só as dimensões que fortalecem esta ideia — não preencha um checklist.',
+          'Não force tristeza, perda, trauma, vilão, revelação mágica ou final feliz se não nascerem da premissa.',
+          'Responda APENAS um objeto JSON válido, sem markdown, com estas chaves de texto: sbTitle, qWhoDesire, qObstacle, qAction, qChange, act1Summary, act2Summary, act3Summary, centralTheme, e um objeto "narrative".',
+          '"narrative" tem exatamente estas chaves de texto curto: essencia, emocao (a emoção-alvo), estrutura (nome da arquitetura escolhida), dimensoes (as usadas e as descartadas, em uma frase), arco (trajetória emocional em uma frase).',
           'Cada valor em português do Brasil, de 1 a 2 frases curtas.'
         ].join('\n');
 
-        const data = parseAIJson(await callAI(AI_SYSTEM, user, { json: true, temperature: 0.95 }));
+        const data = parseAIJson(await callAI(AI_SYSTEM, user, { json: true, temperature: 0.95, mode: 'story' }));
         const keys = ['sbTitle', 'qWhoDesire', 'qObstacle', 'qAction', 'qChange', 'act1Summary', 'act2Summary', 'act3Summary', 'centralTheme'];
         let filled = 0;
         keys.forEach(k => {
@@ -2560,10 +3777,44 @@ Maintain spatial and temporal continuity. ${envRules}`;
         });
         if (!filled) throw new Error('A IA respondeu em formato inesperado. Tente novamente.');
 
+        // Etapa 1.5 — guarda a leitura narrativa: ela vira o "bíblia" que as
+        // cenas e as fichas seguem. Sem isso cada bloco reinventa a história.
+        const nv = data.narrative && typeof data.narrative === 'object' ? data.narrative : {};
+        Object.keys(NARRATIVE_LABELS).forEach(k => {
+          storyNarrative[k] = typeof nv[k] === 'string' ? nv[k].trim() : '';
+        });
+        // Se a IA não devolveu a leitura, o que o autor escolheu manda.
+        if (!storyNarrative.emocao && emotionChoice) storyNarrative.emocao = emotionChoice;
+        if (!storyNarrative.estrutura && structureChoice) storyNarrative.estrutura = structureChoice;
+
         refreshAll();
         keys.forEach(k => flashField(document.getElementById(k)));
+
+        // Etapa 2 — fichas e cenário da MESMA história (módulos 03 e 04).
+        setBusy(btn, true, '⏳ Gerando fichas e cenário...');
+        await aiBuildCastFromStory();
+        refreshAll();
+
+        // Etapa 3 — o roteiro de 15 cenas da MESMA história (módulos 02 e 05 a 08).
+        // Sem isso os módulos seguintes continuavam mostrando o roteiro antigo.
+        let newScenes;
+        try {
+          newScenes = await aiGenerateScenesForStory((stage, total) => {
+            setBusy(btn, true, '⏳ Escrevendo as cenas (' + stage + '/' + total + ')...');
+          });
+        } catch (err) {
+          // A história e as fichas já foram gravadas; o roteiro antigo fica
+          // intacto e o usuário pode tentar de novo sem perder nada.
+          throw new Error('A IA não conseguiu escrever as cenas agora (' + err.message + '). A história e as fichas foram geradas — toque no botão de novo para completar o roteiro.');
+        }
+
+        scenes = newScenes;
+        selectedSceneIdx = 0;
+        refreshAll();
+        saveProject(false);
+
         flashField(document.getElementById('sbTitle'), '🪄 História completa escrita pela IA a partir da sua ideia!');
-        showToast('🪄 História completa gerada pela IA!');
+        showToast('🪄 História, ' + scenes.length + ' cenas, fichas e cenário gerados pela IA!');
       } catch (err) {
         showToast('❌ ' + err.message);
       } finally {
@@ -2587,7 +3838,8 @@ Maintain spatial and temporal continuity. ${envRules}`;
       const tasks = {
         edAction: 'Reescreva a AÇÃO FÍSICA desta cena em uma frase filmável, com gesto e expressão facial visíveis. Responda só a ação.',
         edDialogue: 'Reescreva a FALA desta cena em português do Brasil, no máximo 90 caracteres, soando natural na boca de ' + sc.speaker + '. Responda só a fala, sem aspas.',
-        edNextHook: 'Reescreva o GANCHO FINAL desta cena em uma frase que prepare visualmente a próxima cena. Responda só o gancho.'
+        edNextHook: 'Reescreva o GANCHO FINAL desta cena em uma frase que prepare visualmente a próxima cena. Responda só o gancho.',
+        edPlace: 'Descreva em INGLÊS o lugar exato onde esta ação acontece, em uma frase curta e concreta de 12 a 25 palavras, sem pessoas, sem texto e sem placas. O lugar precisa corresponder ao que o personagem está fazendo — se a ação muda de lugar, o lugar muda. Responda só o lugar.'
       };
       const task = tasks[fieldId];
       if (!task) { aiAssistSceneFieldLocal(fieldId); return; }
@@ -2639,15 +3891,23 @@ Maintain spatial and temporal continuity. ${envRules}`;
           'TAREFA: escreva duas fichas técnicas em INGLÊS para geração de imagem, mantendo a identidade fixa em todas as cenas.',
           'Cada ficha deve trazer: idade aparente, etnia/contexto amazônico, cabelo, olhos, sobrancelhas, tom de pele, roupa LISA sem estampa, sem logo e sem print, calçado, e a voz em PT-BR (timbre e intenção).',
           'Nada de violência, nada de marcas reais, nada de personagens existentes.',
-          'Responda APENAS um objeto JSON válido com as chaves "hero" e "rival".'
+          'Responda APENAS um objeto JSON válido com as chaves "hero" e "rival", cada valor sendo UMA string em inglês (texto corrido, sem objetos aninhados).'
         ].join('\n');
 
         const data = parseAIJson(await callAI(AI_SYSTEM, user, { json: true, temperature: 0.8 }));
-        if (typeof data.hero === 'string' && data.hero.trim()) document.getElementById('csHero').value = data.hero.trim();
-        if (typeof data.rival === 'string' && data.rival.trim()) document.getElementById('csRival').value = data.rival.trim();
+        // O modelo às vezes devolve { hero: { visual_description: ..., voice: ... } }.
+        // Aceitar só string fazia a ficha ser descartada em silêncio, com toast de sucesso.
+        // (asFichaText agora é global — usada também na continuidade da história.)
+        const heroFicha = asFichaText(data.hero);
+        const rivalFicha = asFichaText(data.rival);
+        if (heroFicha) document.getElementById('csHero').value = heroFicha;
+        if (rivalFicha) document.getElementById('csRival').value = rivalFicha;
+        if (!heroFicha && !rivalFicha) throw new Error('A IA respondeu em formato inesperado. Tente novamente.');
         refreshAll();
-        flashField(document.getElementById('csHero'), '✨ Fichas blindadas escritas pela IA.');
-        showToast('✨ Fichas dos personagens geradas!');
+        flashField(document.getElementById(heroFicha ? 'csHero' : 'csRival'), '✨ Fichas blindadas escritas pela IA.');
+        showToast(heroFicha && rivalFicha
+          ? '✨ Fichas dos personagens geradas!'
+          : (heroFicha ? '✨ Ficha do protagonista gerada (rival não veio na resposta).' : '✨ Ficha do rival gerada (protagonista não veio na resposta).'));
       } catch (err) {
         showToast('❌ ' + err.message);
       } finally {
