@@ -1,0 +1,83 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+env:
+  NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+  NETLIFY_SITE_ID_LANDING: ${{ secrets.NETLIFY_SITE_ID_LANDING }}
+  NETLIFY_SITE_ID_STUDIO: ${{ secrets.NETLIFY_SITE_ID_STUDIO }}
+
+jobs:
+  deploy-landing:
+    name: Deploy Landing Page
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli
+
+      - name: Deploy Landing Page to Netlify
+        run: |
+          cd "CINEIA - CINEMA IA NA ESCOLA"
+          netlify deploy --prod --dir=. --site=$NETLIFY_SITE_ID_LANDING --auth=$NETLIFY_AUTH_TOKEN
+
+  deploy-studio:
+    name: Deploy Studio IA
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli
+
+      - name: Deploy Studio IA to Netlify
+        run: |
+          cd "CINEIA - CINEMA IA NA ESCOLA/PROJETO APP CINE IA"
+          netlify deploy --prod --dir=. --site=$NETLIFY_SITE_ID_STUDIO --auth=$NETLIFY_AUTH_TOKEN
+
+  deploy-preview:
+    name: Deploy Preview (PR)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli
+
+      - name: Deploy Landing Preview
+        run: |
+          cd "CINEIA - CINEMA IA NA ESCOLA"
+          netlify deploy --dir=. --site=$NETLIFY_SITE_ID_LANDING --auth=$NETLIFY_AUTH_TOKEN --message="PR #${{ github.event.number }} preview"
+
+      - name: Deploy Studio Preview
+        run: |
+          cd "CINEIA - CINEMA IA NA ESCOLA/PROJETO APP CINE IA"
+          netlify deploy --dir=. --site=$NETLIFY_SITE_ID_STUDIO --auth=$NETLIFY_AUTH_TOKEN --message="PR #${{ github.event.number }} preview"
