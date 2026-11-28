@@ -14,7 +14,7 @@
  */
 
 const PROVIDERS = {
-  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-3.8-flash' },
+  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-1.5-flash' },
   openai: { base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
   openrouter: { base: 'https://openrouter.ai/api/v1', model: 'google/gemini-2.0-flash-001' },
   zai: { base: 'https://api.z.ai/api/paas/v4', model: 'glm-4-flash' },
@@ -151,79 +151,64 @@ exports.handler = async (event) => {
   let payload;
   try {
     const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : (event.body || '');
-    payload = JSON.parse(raw || '{}');
+    payload = JSON.parse(raw);
   } catch (e) {
-    return reply(400, { error: 'JSON inválido.' });
+    return reply(400, { error: 'JSON inválido no corpo da requisição.' });
   }
 
-  const system = String(payload.system || '').slice(0, 6000);
-  const user = String(payload.user || '').slice(0, 14000);
-  const json = !!payload.json;
-  const temperature = typeof payload.temperature === 'number' ? Math.min(Math.max(payload.temperature, 0), 1.2) : 0.85;
+  const { system = '', user = '', json = false, temperature = 0.7 } = payload;
+  if (!user || !user.trim()) return reply(400, { error: 'Campo "user" obrigatório.' });
 
-  if (!user.trim()) return reply(400, { error: 'Pedido vazio.' });
+  const provider = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
+  const p = PROVIDERS[provider];
+  if (!p) return reply(500, { error: 'Provedor desconhecido: ' + provider });
 
-  const provider = String(process.env.AI_PROVIDER || 'gemini').toLowerCase();
-  const meta = PROVIDERS[provider];
-  if (!meta) {
-    return reply(500, { error: 'AI_PROVIDER inválido: "' + provider + '". Use gemini, openai, openrouter, zai, router9 ou compatible.' });
-  }
-
-  const isRouter9 = provider === 'router9';
-
-  const key = isRouter9 ? '' : (process.env.AI_API_KEY
+  // Chave: AI_API_KEY ou específica do provedor
+  const key = process.env.AI_API_KEY
     || process.env.GEMINI_API_KEY
     || process.env.OPENAI_API_KEY
     || process.env.OPENROUTER_API_KEY
-    || '');
-  if (!isRouter9 && !key) {
-    return reply(503, { error: 'IA do servidor ainda não configurada. Defina GEMINI_API_KEY (ou AI_API_KEY) nas variáveis de ambiente do Netlify e faça um novo deploy.' });
-  }
+    || process.env.ZAI_API_KEY
+    || '';
+  if (!key && provider !== 'router9') return reply(500, { error: 'Chave de API não configurada no servidor.' });
 
-  const base = process.env.AI_BASE_URL || meta.base;
-  const model = process.env.AI_MODEL || meta.model;
-  if (!base || !model) {
-    return reply(500, { error: 'Configure AI_BASE_URL e AI_MODEL para este provedor.' });
-  }
+  const base = process.env.AI_BASE_URL || p.base;
+  const modelPrimary = process.env.AI_MODEL || p.model;
+  const modelFallback = process.env.AI_MODEL_FALLBACK || (provider === 'gemini' ? 'gemini-1.5-flash-8b' : '');
 
-  // Cadeia de modelos: se o principal estourar o tempo ou voltar 5xx/429,
-  // tenta o fallback leve antes de devolver erro ao visitante.
-  const models = [model];
-  const fallbackModel = process.env.AI_MODEL_FALLBACK || (provider === 'gemini' ? 'gemini-3.1-flash-lite' : '');
-  if (fallbackModel && fallbackModel !== model) models.push(fallbackModel);
+  const models = [modelPrimary];
+  if (modelFallback && modelFallback !== modelPrimary) models.push(modelFallback);
+
+  const isRouter9 = provider === 'router9';
 
   function retriable(status) {
-    return status === 0 || status === 408 || status === 429 || status >= 500;
+    return status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
   }
 
-  try {
-    let result = null;
-    for (let i = 0; i < models.length; i++) {
-      if (provider === 'gemini') {
-        result = await callGemini({ base, key, model: models[i], system, user, json, temperature });
-      } else if (isRouter9) {
-        // 9router local via Netlify Function proxy (sem chave, OpenAI-compatível)
-        result = await callOpenAiCompatible({ base, key: '', model: models[i], system, user, temperature });
-      } else {
-        result = await callOpenAiCompatible({ base, key, model: models[i], system, user, temperature });
-      }
-      if (result.error === undefined) break;
-      if (!retriable(result.status) || i === models.length - 1) break;
+  let result = { error: 'Nenhum modelo tentou.' };
+  for (let i = 0; i < models.length; i++) {
+    if (provider === 'gemini') {
+      result = await callGemini({ base, key, model: models[i], system, user, json, temperature });
+    } else if (isRouter9) {
+      // 9router local via Netlify Function proxy (sem chave, OpenAI-compatível)
+      result = await callOpenAiCompatible({ base, key: '', model: models[i], system, user, temperature });
+    } else {
+      result = await callOpenAiCompatible({ base, key, model: models[i], system, user, temperature });
     }
-
-    if (result.error !== undefined) {
-      let detail = result.error;
-      try {
-        const parsed = JSON.parse(detail);
-        detail = (parsed.error && (parsed.error.message || parsed.error)) || detail;
-      } catch (e) { /* texto puro */ }
-      return upstreamError(result.status, String(detail).slice(0, 300));
-    }
-
-    const text = (result.text || '').trim();
-    if (!text) return reply(502, { error: 'O provedor não retornou texto (possível bloqueio de conteúdo).' });
-    return reply(200, { text });
-  } catch (err) {
-    return reply(502, { error: 'Falha ao falar com o provedor: ' + (err && err.message ? err.message : String(err)) });
+    if (result.error === undefined) break;
+    if (!retriable(result.status) || i === models.length - 1) break;
   }
+
+  if (result.error !== undefined) {
+    let detail = result.error;
+    try {
+      const parsed = JSON.parse(detail);
+      detail = (parsed.error && (parsed.error.message || parsed.error)) || detail;
+    } catch (e) { /* texto puro */ }
+    return upstreamError(result.status, String(detail).slice(0, 300));
+  }
+
+  const text = (result.text || '').trim();
+  if (!text) return reply(502, { error: 'O provedor não retornou texto (possível bloqueio de conteúdo).' });
+  return reply(200, { text });
 };
