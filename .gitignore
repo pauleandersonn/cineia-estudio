@@ -1,0 +1,58 @@
+# Dependências
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build
+dist/
+build/
+*.min.js
+*.min.css
+
+# Netlify
+.netlify/
+netlify.toml.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+.eslintcache
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Deploy temporário
+tmp/
+temp/
+*.tmp
+
+# Imagens originais pesadas (manter só otimizadas)
+IMAGENS SITE/*.png
+IMAGENS SITE/*.jpg
+IMAGENS SITE/*.jpeg
+!IMAGENS SITE/*.webp
+
+# Arquivos de backup
+*.bak
+*.backup
+* (1).html
+* (2).html
+* - Copy.*

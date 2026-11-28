@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Prompts — Cine IA na Escola (Fácil &amp; Passo a Passo)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131926;
+      --panel-2: #1a2234;
+      --border: #263147;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 70px; }
+    header {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand span.badge { background: var(--accent); color: #000; font-size: 0.72rem; padding: 2px 9px; border-radius: 99px; font-weight: 800; text-transform: uppercase; }
+    .brand p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--accent); color: #0b0f17; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-green { background: var(--green); color: #06281e; }
+    .btn-green:hover { filter: brightness(1.08); }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { filter: brightness(1.08); }
+    .btn-lock { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 6px 11px; font-size: 0.78rem; }
+    .btn-lock.locked { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: var(--green); }
+
+    /* STEPPER DE JORNADA */
+    .stepper-wrapper {
+      background: #0f1522;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 72px;
+      z-index: 50;
+    }
+    .stepper {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .stepper { grid-template-columns: 1fr 1fr; }
+      .stepper-wrapper { position: static; }
+    }
+    .step-pill {
+      background: var(--panel-2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .step-pill:hover { border-color: #475569; color: #fff; }
+    .step-pill.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fff;
+    }
+    .step-pill.done {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #263147;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-pill.active .step-num { background: var(--accent); color: #000; }
+    .step-pill.done .step-num { background: var(--green); color: #042f2e; }
+    .step-info strong { display: block; font-size: 0.83rem; line-height: 1.2; }
+    .step-info span { font-size: 0.72rem; color: var(--muted); }
+
+    .main-container {
+      max-width: 1340px;
+      margin: 26px auto;
+      padding: 0 20px;
+    }
+    .step-section { display: none; }
+    .step-section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 1000px) { .split-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .step-subtitle {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      background: rgba(59, 130, 246, 0.08);
+      border-left: 3px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    .field { margin-bottom: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 650px) { .field-row { grid-template-columns: 1fr; } }
+    label { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; gap: 8px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 74px; }
+    .helper-note { font-size: 0.77rem; color: var(--muted); margin-top: 4px; }
+
+    /* CAIXA MÁGICA DA IA */
+    .ai-helper-card {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.14) 0%, rgba(26, 34, 52, 0.8) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.55);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 18px;
+    }
+    .ai-helper-card h4 {
+      font-size: 0.9rem;
+      color: #ddd6fe;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ai-helper-card p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    /* GRID DE 8 ESTILOS VISUAIS */
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .style-option {
+      background: var(--panel-2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .style-option:hover { border-color: #475569; }
+    .style-option.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.13); }
+    .style-option h4 { font-size: 0.84rem; color: #fff; margin-bottom: 2px; }
+    .style-option p { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
+
+    /* CARTÕES DIDÁTICOS DAS 4 CENAS */
+    .scene-card {
+      background: var(--panel-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .scene-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scene-badge {
+      background: var(--accent);
+      color: #000;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .scene-card h4 { font-size: 0.95rem; color: #fff; }
+    .scene-explain { font-size: 0.81rem; color: #cbd5e1; margin-bottom: 10px; }
+
+    /* TIMING PILL PARA FALAS */
+    .timing-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .timing-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .timing-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .timing-danger { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid var(--danger); }
+
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-pill {
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      border-radius: 99px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .preset-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .preset-pill.commercial { border-color: rgba(139, 92, 246, 0.5); background: rgba(139, 92, 246, 0.12); }
+    .preset-pill.custom { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.12); }
+
+    .custom-light-box {
+      background: #0d121c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .output-box {
+      background: #080b11;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .output-box.master-base-box {
+      border-color: var(--purple);
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, #080b11 100%);
+    }
+    .output-box.take-locked {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.04);
+    }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .output-header h3 { font-size: 0.92rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .output-box.master-base-box .output-header h3 { color: #c4b5fd; }
+    .output-box.take-locked .output-header h3 { color: #34d399; }
+    .output-header span.tag { font-size: 0.74rem; background: #1e293b; color: #cbd5e1; padding: 3px 8px; border-radius: 6px; }
+    .prompt-text {
+      font-family: 'Consolas', 'Fira Code', monospace;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #0d121c;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .conferir-box {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--green);
+      padding: 7px 10px;
+      border-radius: 4px;
+    }
+    .base-toggle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .base-toggle-bar label {
+      margin: 0;
+      color: #e9d5ff;
+      text-transform: none;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .base-toggle-bar input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--purple);
+    }
+
+    .status-summary-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #0d121c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+    }
+    .mini-status.approved {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border-color: var(--green);
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 700px) { .checklist-grid { grid-template-columns: 1fr; } }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--panel-2);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+    }
+    .check-item input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--green); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--green);
+      color: #042f2e;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: 0.25s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>🎬 Studio Prompts <span class="badge">Cine IA na Escola</span></h1>
+    <p>Crie seu filme de 1 minuto em 5 passos simples: Tema → Personagens → Lugar → História → Conferência</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn-secondary" onclick="exportPresetsJson()">💾 Backup Presets (.JSON)</button>
+    <button class="btn-primary" onclick="exportAllTxt()">📥 Baixar Roteiro Completo (.TXT)</button>
+  </div>
+</header>
+
+<!-- BARRA DE JORNADA PASSO A PASSO -->
+<div class="stepper-wrapper">
+  <div class="stepper" id="stepperBar">
+    <button class="step-pill active" data-step="1" onclick="goToStep(1)">
+      <div class="step-num">1</div>
+      <div class="step-info"><strong>Passo 1: O Tema</strong><span>Ideia, Estilo &amp; Luz</span></div>
+    </button>
+    <button class="step-pill" data-step="2" onclick="goToStep(2)">
+      <div class="step-num">2</div>
+      <div class="step-info"><strong>Passo 2: Personagens</strong><span>Criar Herói e Rival</span></div>
+    </button>
+    <button class="step-pill" data-step="3" onclick="goToStep(3)">
+      <div class="step-num">3</div>
+      <div class="step-info"><strong>Passo 3: O Lugar</strong><span>Cenário &amp; Objetos</span></div>
+    </button>
+    <button class="step-pill" data-step="4" onclick="goToStep(4)">
+      <div class="step-num">4</div>
+      <div class="step-info"><strong>Passo 4: A História</strong><span>Base + 4 Cenas (15s)</span></div>
+    </button>
+    <button class="step-pill" data-step="5" onclick="goToStep(5)">
+      <div class="step-num">5</div>
+      <div class="step-info"><strong>Passo 5: Conferência</strong><span>Revisar &amp; Postar</span></div>
+    </button>
+  </div>
+</div>
+
+<div class="main-container">
+
+  <!-- =========================================================
+       PASSO 1: O TEMA, ESTILO E ILUMINAÇÃO
+       ========================================================= -->
+  <section class="step-section active" id="step-1">
+    <div class="card">
+      <div class="card-title">
+        <span>Passo 1 de 5 · Escolha o Tema e o Visual do seu Filme</span>
+        <span style="font-size:0.8rem; color:var(--accent);">Comece aqui</span>
+      </div>
+      <p class="step-subtitle">💡 <strong>Como funciona:</strong> Primeiro escolhemos sobre o que é o filme, qual vai ser o desenho da animação (entre 8 estilos) e como a luz vai mudar durante a história.</p>
+
+      <div class="field">
+        <label>Atalho Rápido: Carregar uma História Pronta</label>
+        <div class="preset-row" id="presetButtonsContainer"></div>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <div class="field">
+            <label>Qual é o Tema do seu Vídeo? (Em Português)</label>
+            <input type="text" id="themeTopic" value="A Lenda do Uirapuru (Belinha: A Espilicute)" oninput="syncFromTheme()" />
+            <p class="helper-note">Ex: "A Lenda do Boto", "O Curupira", "Salão de Beleza", "A Menina que Queria Voar".</p>
+          </div>
+          <div class="field">
+            <label>Nome Oficial do Filme</label>
+            <input type="text" id="epTitle" value="Belinha: A Espilicute — A Lenda do Uirapuru" oninput="generateAll()" />
+          </div>
+          <div class="field">
+            <label>Palavra Mágica para Comentários no Final (CTA)</label>
+            <input type="text" id="ctaWord" value="LENDA" oninput="generateAll()" />
+            <p class="helper-note">No final do vídeo, o personagem pede para quem assistiu comentar essa palavra (ex: LENDA, MAGIA, QUERO).</p>
+          </div>
+        </div>
+
+        <div>
+          <label>Escolha o Estilo Visual da Animação (8 Opções — Atualiza o Prompt Base)</label>
+          <div class="style-grid" id="styleGrid">
+            <div class="style-option active" data-style="pixar3d" onclick="selectStyle(this)">
+              <h4>✨ 1. 3D Cinema (Pixar/Disney)</h4>
+              <p>Rostos expressivos, olhos brilhantes, luz de cinema e texturas reais.</p>
+            </div>
+            <div class="style-option" data-style="stopmotion" onclick="selectStyle(this)">
+              <h4>🧶 2. Stop-Motion (Massinha/Feltro)</h4>
+              <p>Bonecos feitos à mão de argila, lã e madeira em cenário miniatura.</p>
+            </div>
+            <div class="style-option" data-style="painterly3d" onclick="selectStyle(this)">
+              <h4>🎨 3. 3D Pintado à Mão (Arcane)</h4>
+              <p>Modelos 3D com pinceladas artísticas, sombras fortes e dramáticas.</p>
+            </div>
+            <div class="style-option" data-style="magicrealism" onclick="selectStyle(this)">
+              <h4>🌿 4. Realismo Mágico Amazônico</h4>
+              <p>Visual 3D cinematográfico com brilhos da floresta e partículas no ar.</p>
+            </div>
+            <div class="style-option" data-style="animeghibli" onclick="selectStyle(this)">
+              <h4>🌸 5. Anime Poético (Estilo Ghibli)</h4>
+              <p>Animação 2D pintada à mão, cores suaves, nuvens e luz nostálgica.</p>
+            </div>
+            <div class="style-option" data-style="spiderverse" onclick="selectStyle(this)">
+              <h4>⚡ 6. HQ 3D Dinâmico (Aranhaverso)</h4>
+              <p>3D estilizado com traços de quadrinhos, retículas e cores vibrantes.</p>
+            </div>
+            <div class="style-option" data-style="papercraft" onclick="selectStyle(this)">
+              <h4>✂️ 7. Diorama de Papel (Papercraft)</h4>
+              <p>Cenários e personagens em camadas de papel recortado com luz suave.</p>
+            </div>
+            <div class="style-option" data-style="retro90s" onclick="selectStyle(this)">
+              <h4>📼 8. Desenho Clássico Anos 90</h4>
+              <p>Animação 2D tradicional de cinema com traço limpo e sombras cel-shaded.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Como a Luz Muda na História?</label>
+            <select id="lightingMode" onchange="onLightingModeChange()">
+              <option value="night_point">Noite Escura o tempo todo + Brilho Dourado Mágico nas Cenas 3 e 4</option>
+              <option value="cold_to_gold">Começa Frio/Escuro (Cenas 1 e 2) → Termina com Sol Dourado (Cenas 3 e 4)</option>
+              <option value="day_studio">Ambiente Claro / Estúdio Interno (Cenas 1 e 2) → Luz Quente de Destaque (Cenas 3 e 4)</option>
+              <option value="dusk_to_night">Entardecer Cinza (Cenas 1 e 2) → Luar Azul Prateado à Noite (Cenas 3 e 4)</option>
+              <option value="custom_per_take">🎛️ Personalizado (Escolher a luz de cada cena)</option>
+            </select>
+          </div>
+
+          <div id="customLightingFields" class="custom-light-box hidden">
+            <div class="field">
+              <label>Regra Geral de Cor (BASE)</label>
+              <input type="text" id="customLightRule" value="takes 1 and 2 happen in cool dim shade; takes 3 and 4 happen in warm golden light." oninput="generateAll()" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Luz Cena 1</label>
+                <input type="text" id="customLightT1" value="cool dusk shade, bluish-grey shadows, no warm sun." oninput="generateAll()" />
+              </div>
+              <div class="field">
+                <label>Luz Cena 2</label>
+                <input type="text" id="customLightT2" value="night, cold blue moonlight, deep shadows." oninput="generateAll()" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Luz Cena 3</label>
+                <input type="text" id="customLightT3" value="warm golden light shafts and glowing air particles." oninput="generateAll()" />
+              </div>
+              <div class="field">
+                <label>Luz Cena 4</label>
+                <input type="text" id="customLightT4" value="warm golden light, soft golden glow on faces." oninput="generateAll()" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-green" onclick="saveCurrentAsPreset()">💾 Salvar este Tema como Botão</button>
+        <button class="btn-primary" onclick="goToStep(2)">Próximo Passo: Criar Personagens →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PASSO 2: OS PERSONAGENS (COM ASSISTENTE DE IA)
+       ========================================================= -->
+  <section class="step-section" id="step-2">
+    <div class="card">
+      <div class="card-title">
+        <span>Passo 2 de 5 · Criando os Personagens (Folhas de Referência)</span>
+        <span style="font-size:0.8rem; color:var(--accent);">Nano Banana Pro · 9:16 · 2k</span>
+      </div>
+      <p class="step-subtitle">💡 <strong>Por que fazemos isso?</strong> A IA de vídeo esquece o rosto se não tiver uma "foto de identidade". Aqui criamos o <strong>Personagem Principal (Herói)</strong> e o <strong>Personagem que Duvida (Rival)</strong> com roupas lisas (sem desenhos na camisa) para nunca mudar nas cenas.</p>
+
+      <div class="ai-helper-card">
+        <h4>🤖 Assistente de IA — Descreva os Personagens em Português</h4>
+        <p>Escreva como você imagina seus personagens em português e clique no botão para a IA montar a ficha blindada sem estampas automaticamente:</p>
+        <div class="field-row">
+          <div class="field">
+            <label>Como é o Personagem Principal (Herói)?</label>
+            <input type="text" id="aiHeroPt" placeholder="Ex: menino ribeirinho de 8 anos, cabelo preto curto, camiseta amarela lisa e short azul" />
+          </div>
+          <div class="field">
+            <label>Como é a Voz do Herói?</label>
+            <select id="aiHeroVoicePt">
+              <option value="child_girl">Menina de 6–8 anos (voz doce, calma e clara)</option>
+              <option value="child_boy">Menino de 7–9 anos (voz calma, curiosa e firme)</option>
+              <option value="young_woman">Mulher jovem (voz acolhedora, confiante e calma)</option>
+              <option value="young_man">Homem jovem (voz tranquila, firme e serena)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Como é o Rival (quem ri ou duvida na Cena 1)?</label>
+            <input type="text" id="aiAntagPt" placeholder="Ex: garoto mais velho de 13 anos, boné virado liso, camiseta vermelha lisa" />
+          </div>
+          <div class="field">
+            <label>Como é a Voz do Rival?</label>
+            <select id="aiAntagVoicePt">
+              <option value="teen_boy">Garoto de 12–14 anos (debochado no início, humilde no final)</option>
+              <option value="teen_girl">Garota de 11–14 anos (espertinha no início, surpresa no final)</option>
+              <option value="adult_man">Homem adulto (desconfiado no início, admirado no final)</option>
+              <option value="adult_woman">Mulher adulta (impaciente no início, encantada no final)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-purple" onclick="aiGenerateCharacters()">✨ Usar IA para Gerar Fichas dos Personagens</button>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <div class="field">
+            <label>Nome Curto do Rival na Cena (Para o Prompt Base)</label>
+            <input type="text" id="antagShortName" value="The twelve-year-old boy" oninput="generateAll()" />
+            <p class="helper-note">Ex: "The twelve-year-old boy", "The skeptical woman", "The burly man".</p>
+          </div>
+          <div class="field">
+            <label>Ficha Técnica do Herói (Gerada pela IA / Editável)</label>
+            <textarea id="charMain" oninput="generateAll()"></textarea>
+          </div>
+          <div class="field">
+            <label>Voz Técnica do Herói</label>
+            <input type="text" id="voiceMain" oninput="generateAll()" />
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;" />
+
+          <div class="field">
+            <label>Ficha Técnica do Rival (Gerada pela IA / Editável)</label>
+            <textarea id="charAntag" oninput="generateAll()"></textarea>
+          </div>
+          <div class="field">
+            <label>Voz Técnica do Rival</label>
+            <input type="text" id="voiceAntag" oninput="generateAll()" />
+          </div>
+        </div>
+
+        <div>
+          <div class="output-box">
+            <div class="output-header">
+              <h3>Imagem 1 · Folha do Herói (3 Corpos + 3 Rostos)</h3>
+              <button class="btn-primary" onclick="copyText('img1Out')">📋 Copiar Prompt</button>
+            </div>
+            <div class="prompt-text" id="img1Out"></div>
+            <div class="conferir-box"><strong>Conferir no Nano Banana Pro:</strong> 1 personagem só; 6 vistas iguais; roupa lisa sem estampa; mãos vazias; fundo cinza; zero letra.</div>
+          </div>
+
+          <div class="output-box">
+            <div class="output-header">
+              <h3>Imagem 2 · Folha do Rival (Anexar Imagem 1 como estilo)</h3>
+              <button class="btn-primary" onclick="copyText('img2Out')">📋 Copiar Prompt</button>
+            </div>
+            <div class="prompt-text" id="img2Out"></div>
+            <div class="conferir-box"><strong>Conferir:</strong> Mesmo estilo visual da Imagem 1; o Herói NÃO aparece aqui; expressão de deboche nos rostos; roupa lisa; zero texto.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-secondary" onclick="goToStep(1)">← Voltar ao Passo 1: Tema</button>
+        <button class="btn-primary" onclick="goToStep(3)">Próximo Passo: Criar Ambiente →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PASSO 3: O AMBIENTE DAS TOMADAS & OBJETOS (COM ASSISTENTE DE IA)
+       ========================================================= -->
+  <section class="step-section" id="step-3">
+    <div class="card">
+      <div class="card-title">
+        <span>Passo 3 de 5 · Criando o Ambiente &amp; Objetos Mágicos</span>
+        <span style="font-size:0.8rem; color:var(--accent);">Quadro de Lugar (Img 3)</span>
+      </div>
+      <p class="step-subtitle">💡 <strong>Por que fazemos isso?</strong> Antes de filmar, precisamos desenhar o cenário vazio (sem pessoas e sem placas escritas) e escolher o <strong>objeto principal</strong> que aparece nas mãos do personagem.</p>
+
+      <div class="ai-helper-card">
+        <h4>🤖 Assistente de IA — Monte o Cenário e o Objeto em Português</h4>
+        <p>Conte onde a história acontece e qual objeto faz parte dela. A IA cria o prompt proibindo placas, letras e marcas automaticamente:</p>
+        <div class="field-row">
+          <div class="field">
+            <label>Onde acontece a história? (Cenário)</label>
+            <input type="text" id="aiPlacePt" placeholder="Ex: beira de um igarapé na floresta amazônica com árvores gigantes e névoa" />
+          </div>
+          <div class="field">
+            <label>Qual objeto o herói segura e o que acontece com ele?</label>
+            <input type="text" id="aiPropPt" placeholder="Ex: uma flauta de bambu simples que brilha dourado e chama os pássaros" />
+          </div>
+        </div>
+        <button class="btn-purple" onclick="aiGenerateEnvironment()">✨ Usar IA para Gerar Ambiente &amp; Objetos</button>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <div class="field">
+            <label>Descrição Técnica do Lugar (Sem Pessoas / Sem Placas)</label>
+            <textarea id="placeDesc" oninput="generateAll()"></textarea>
+          </div>
+          <div class="field">
+            <label>Descrição Técnica dos Objetos &amp; Elemento de Virada (Vai no Prompt Base)</label>
+            <textarea id="propDesc" oninput="generateAll()"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <div class="output-box">
+            <div class="output-header">
+              <h3>Imagem 3 · Quadro do Lugar (Anexar Imagem 1 como estilo)</h3>
+              <button class="btn-primary" onclick="copyText('img3Out')">📋 Copiar Prompt</button>
+            </div>
+            <div class="prompt-text" id="img3Out"></div>
+            <div class="conferir-box"><strong>Conferir:</strong> Tela cheia (sem quadrinhos); nenhuma pessoa dentro; tamanho real das coisas; zero texto ou placa.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-secondary" onclick="goToStep(2)">← Voltar ao Passo 2: Personagens</button>
+        <button class="btn-primary" onclick="goToStep(4)">Próximo Passo: Montar a História →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PASSO 4: A HISTÓRIA SIMPLIFICADA + PROMPT BASE MESTRE
+       ========================================================= -->
+  <section class="step-section" id="step-4">
+    <div class="card">
+      <div class="card-title">
+        <span>Passo 4 de 5 · Sua História em 4 Partes (Prompt Base + 4 Tomadas de 15s)</span>
+        <span style="font-size:0.8rem; color:var(--accent);">Seedance 2.0 · 9:16 · 15s</span>
+      </div>
+      <p class="step-subtitle">💡 <strong>Como funciona:</strong> O <strong>Prompt Base Mestre</strong> abaixo já vem preenchido automaticamente com o estilo visual, personagens, luz e objetos que você escolheu nos passos 1, 2 e 3. Ele já vai <strong>anexado no início de cada uma das 4 tomadas</strong> (ou você pode copiá-lo separado se preferir).</p>
+
+      <!-- PAINEL DE STATUS DAS TOMADAS TRAVADAS -->
+      <div class="status-summary-bar">
+        <div class="status-badges">
+          <span class="mini-status" id="badge-t1">Parte 1: Pendente</span>
+          <span class="mini-status" id="badge-t2">Parte 2: Pendente</span>
+          <span class="mini-status" id="badge-t3">Parte 3: Pendente</span>
+          <span class="mini-status" id="badge-t4">Parte 4: Pendente</span>
+        </div>
+        <span style="font-size:0.78rem; color:var(--muted);">Clique em <strong>🔓 Aprovar</strong> quando uma tomada ficar pronta.</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- ESQUERDA: 4 CARTÕES DIDÁTICOS E SIMPLES -->
+        <div>
+          <!-- CARTÃO 1 -->
+          <div class="scene-card">
+            <div class="scene-card-header">
+              <h4>1️⃣ Parte 1 (0 a 15s): O Problema e a Risada</h4>
+              <span class="scene-badge">Com fala do Rival</span>
+            </div>
+            <p class="scene-explain">O Rival olha para o que o Herói está fazendo, dá uma risada e diz uma frase curta duvidando.</p>
+            <div class="field-row">
+              <div class="field">
+                <label>Palavra principal da crítica</label>
+                <input type="text" id="mockWord" oninput="generateAll()" />
+                <p class="helper-note">Ex: "rabisco", "jeito", "medo", "bobeira".</p>
+              </div>
+              <div class="field">
+                <label>
+                  <span>O que o Rival fala?</span>
+                  <span class="timing-pill timing-ok" id="timer-line1">5 palavras · ~2.2s ✓</span>
+                </label>
+                <input type="text" id="line1" oninput="generateAll()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- CARTÃO 2 -->
+          <div class="scene-card">
+            <div class="scene-card-header">
+              <h4>2️⃣ Parte 2 (15 a 30s): O Esforço em Silêncio</h4>
+              <span class="scene-badge" style="background:var(--blue); color:#fff;">Sem falas (só som)</span>
+            </div>
+            <p class="scene-explain">Sozinho, o Herói não desiste: ele trabalha focado até ouvir o primeiro sinal mágico acontecer.</p>
+            <div class="field" style="margin-bottom:0;">
+              <label>O que o Herói faz nessa cena? (Resumo em português)</label>
+              <input type="text" id="actionT2" value="trabalha concentrado no objeto em silêncio até ouvir o primeiro som mágico" oninput="generateAll()" />
+            </div>
+          </div>
+
+          <!-- CARTÃO 3 -->
+          <div class="scene-card">
+            <div class="scene-card-header">
+              <h4>3️⃣ Parte 3 (30 a 45s): A Mágica Acontece!</h4>
+              <span class="scene-badge" style="background:var(--blue); color:#fff;">Sem falas (só som)</span>
+            </div>
+            <p class="scene-explain">A transformação acontece com luz dourada e som incrível. O Rival vê de longe e fica de queixo caído!</p>
+            <div class="field" style="margin-bottom:0;">
+              <label>O que acontece na virada? (Resumo em português)</label>
+              <input type="text" id="actionT3" value="o objeto brilha dourado e a mágica acontece diante dos olhos do rival" oninput="generateAll()" />
+            </div>
+          </div>
+
+          <!-- CARTÃO 4 -->
+          <div class="scene-card">
+            <div class="scene-card-header">
+              <h4>4️⃣ Parte 4 (45 a 60s): A Resposta e o Convite</h4>
+              <span class="scene-badge" style="background:var(--green); color:#042f2e;">3 falas curtas</span>
+            </div>
+            <p class="scene-explain">O Rival pede desculpas e pergunta como fazer. O Herói responde calmo e convida quem assiste a comentar.</p>
+
+            <div class="field">
+              <label>
+                <span>Fala A · Rival (humilde, pede ajuda):</span>
+                <span class="timing-pill timing-ok" id="timer-line2">6 palavras · ~2.6s ✓</span>
+              </label>
+              <input type="text" id="line2" oninput="generateAll()" />
+            </div>
+
+            <div class="field">
+              <label>
+                <span>Fala B · Herói (responde usando a palavra do início):</span>
+                <span class="timing-pill timing-ok" id="timer-line3">5 palavras · ~2.2s ✓</span>
+              </label>
+              <input type="text" id="line3" oninput="generateAll()" />
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label>
+                <span>Fala C · Herói olhando para a câmera (Convite final):</span>
+                <span class="timing-pill timing-ok" id="timer-line4">9 palavras · ~3.8s ✓</span>
+              </label>
+              <input type="text" id="line4" oninput="generateAll()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- DIREITA: PROMPT BASE MESTRE + AS 4 TOMADAS COM BASE ANEXADA -->
+        <div>
+          <!-- BLOCO DO PROMPT BASE MESTRE -->
+          <div class="output-box master-base-box">
+            <div class="output-header">
+              <h3>🧬 PROMPT BASE MESTRE (Estilo + Regras + Elenco)</h3>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="tag" id="selectedStyleBadge">3D Cinema</span>
+                <button class="btn-purple" onclick="copyText('masterBaseOut')">📋 Copiar Base</button>
+              </div>
+            </div>
+            <div class="prompt-text" id="masterBaseOut" style="max-height: 170px;"></div>
+            <div class="conferir-box" style="color:#ddd6fe; border-left-color:var(--purple); background:rgba(139,92,246,0.1);">
+              <strong>Automático:</strong> Este Prompt Base é colado automaticamente no início das 4 tomadas abaixo.
+            </div>
+          </div>
+
+          <div class="base-toggle-bar">
+            <label>
+              <input type="checkbox" id="attachBaseToggle" checked onchange="generateAll()" />
+              <span><strong>Anexar Prompt Base junto com cada tomada</strong> (Recomendado para Seedance 2.0)</span>
+            </label>
+          </div>
+
+          <div class="output-box" id="box-t1">
+            <div class="output-header">
+              <h3>Parte 1 · 15s (Base + O Problema e a Risada)</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="tag">Anexar: Img 1 + 2 + 3</span>
+                <button class="btn-lock" id="lock-btn-1" onclick="toggleLock(1)">🔓 Aprovar</button>
+                <button class="btn-primary" onclick="copyText('take1Out')">📋 Copiar</button>
+              </div>
+            </div>
+            <div class="prompt-text" id="take1Out"></div>
+          </div>
+
+          <div class="output-box" id="box-t2">
+            <div class="output-header">
+              <h3>Parte 2 · 15s (Base + O Esforço em Silêncio)</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="tag">Anexar: Img 1 + 3</span>
+                <button class="btn-lock" id="lock-btn-2" onclick="toggleLock(2)">🔓 Aprovar</button>
+                <button class="btn-primary" onclick="copyText('take2Out')">📋 Copiar</button>
+              </div>
+            </div>
+            <div class="prompt-text" id="take2Out"></div>
+          </div>
+
+          <div class="output-box" id="box-t3">
+            <div class="output-header">
+              <h3>Parte 3 · 15s (Base + A Mágica Acontece)</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="tag">Anexar: Img 1 + 2 + 3</span>
+                <button class="btn-lock" id="lock-btn-3" onclick="toggleLock(3)">🔓 Aprovar</button>
+                <button class="btn-primary" onclick="copyText('take3Out')">📋 Copiar</button>
+              </div>
+            </div>
+            <div class="prompt-text" id="take3Out"></div>
+          </div>
+
+          <div class="output-box" id="box-t4">
+            <div class="output-header">
+              <h3>Parte 4 · 15s (Base + A Resposta e o Convite)</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="tag">Anexar: Img 1 + 2 + 3</span>
+                <button class="btn-lock" id="lock-btn-4" onclick="toggleLock(4)">🔓 Aprovar</button>
+                <button class="btn-primary" onclick="copyText('take4Out')">📋 Copiar</button>
+              </div>
+            </div>
+            <div class="prompt-text" id="take4Out"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-secondary" onclick="goToStep(3)">← Voltar ao Passo 3: O Lugar</button>
+        <button class="btn-primary" onclick="goToStep(5)">Próximo Passo: Conferência &amp; Postar →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PASSO 5: CONFERÊNCIA, CORREÇÃO ÚNICA E PUBLICAÇÃO
+       ========================================================= -->
+  <section class="step-section" id="step-5">
+    <div class="split-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Passo 5 de 5 · Checklist de Qualidade (Vídeo + Áudio)</span>
+          <button class="btn-secondary" onclick="resetChecks()">Limpar</button>
+        </div>
+        <p class="step-subtitle">Assista aos vídeos gerados e marque cada item antes de juntar no editor:</p>
+        <div class="checklist-grid" id="checklistContainer">
+          <label class="check-item"><input type="checkbox" /> Rosto no início e fim bate com a Folha</label>
+          <label class="check-item"><input type="checkbox" /> Roupa lisa igual em todas as partes</label>
+          <label class="check-item"><input type="checkbox" /> Luz combinando entre as 4 partes</label>
+          <label class="check-item"><input type="checkbox" /> Zero letra, número ou placa inventada</label>
+          <label class="check-item"><input type="checkbox" /> Objeto continua na mão no corte seguinte</label>
+          <label class="check-item"><input type="checkbox" /> Câmera sempre em movimento até o fim</label>
+          <label class="check-item"><input type="checkbox" /> Risada vem ANTES da fala na Parte 1</label>
+          <label class="check-item"><input type="checkbox" /> Pronúncia em português limpa e sem música</label>
+          <label class="check-item"><input type="checkbox" /> Falas terminam antes do segundo 14.5</label>
+          <label class="check-item"><input type="checkbox" /> Rostos longe do topo e da legenda no celular</label>
+        </div>
+
+        <div class="output-box" style="margin-top: 18px; border-color: var(--accent);">
+          <div class="output-header">
+            <h3>🛠️ Precisa Corrigir Alguma Parte? (Linha Única)</h3>
+            <button class="btn-green" onclick="appendCorrection()">➕ Aplicar Correção</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <select id="correctionTarget" style="max-width: 220px;">
+              <option value="unlocked">Aplicar só nas NÃO aprovadas</option>
+              <option value="34">Aplicar nas Partes 3 e 4</option>
+              <option value="1">Aplicar só na Parte 1</option>
+              <option value="2">Aplicar só na Parte 2</option>
+              <option value="3">Aplicar só na Parte 3</option>
+              <option value="4">Aplicar só na Parte 4</option>
+            </select>
+            <input type="text" id="correctionInput" style="flex:1;" value="Correction: keep the background lighting consistent with the previous take; never add any text or logos." />
+          </div>
+          <p class="helper-note">As partes marcadas com <strong>🔒 Aprovada</strong> no Passo 4 não são alteradas.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Legenda Pronta para Instagram Reels</span>
+          <button class="btn-primary" onclick="copyText('igCaptionOut')">📋 Copiar Legenda</button>
+        </div>
+        <p class="step-subtitle">A palavra-chave da legenda já está igual à fala final da Parte 4:</p>
+        <div class="prompt-text" id="igCaptionOut"></div>
+
+        <div style="margin-top: 18px;">
+          <button class="btn-green" style="width:100%; justify-content:center; padding:12px;" onclick="exportAllTxt()">📥 Baixar Roteiro Completo do Filme (.TXT)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn-secondary" onclick="goToStep(4)">← Voltar ao Passo 4: A História</button>
+      <button class="btn-primary" onclick="goToStep(1)">🔄 Criar Novo Filme</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">Ação concluída!</div>
+
+<script>
+  const STYLE_LABELS = {
+    pixar3d: "✨ 3D Cinema (Pixar/Disney)",
+    stopmotion: "🧶 Stop-Motion Artesanal",
+    painterly3d: "🎨 3D Pintado à Mão (Arcane)",
+    magicrealism: "🌿 Realismo Mágico Amazônico",
+    animeghibli: "🌸 Anime Poético (Ghibli)",
+    spiderverse: "⚡ HQ 3D Dinâmico (Aranhaverso)",
+    papercraft: "✂️ Diorama de Papel (Papercraft)",
+    retro90s: "📼 Desenho Clássico Anos 90"
+  };
+
+  const STYLES = {
+    pixar3d: "a stylised 3D animated feature film, rendered at feature-film quality. Sculpted, appealing, slightly exaggerated proportions: long expressive faces, strong noses, thick sculpted eyebrows, large expressive eyes with bright catchlights, slightly elongated necks and limbs. Skin with soft subsurface scattering, a natural warm flush on the cheeks, the nose and the ears, and fine skin detail; hair modelled as groomed clumps with soft specular highlights; real fabric weave and micro-texture with soft natural folds; polished wood, glass and metal with true reflections. Cinematic lighting with volumetric light shafts and a soft atmospheric haze, shallow depth of field with soft round bokeh, a smooth filmic high-end render. It is never low-poly, never flat-shaded, never plastic or vinyl-toy skin, never a mobile-game or video-game look, never a cheap cute mascot style, never photorealistic, and never 2D or drawn with outlines.",
+    stopmotion: "a handcrafted stop-motion animated feature film, rendered at cinema quality. Tactile sculpted clay and needle-felted wool textures, visible subtle hand-crafted surface micro-details, expressive slightly exaggerated proportions, large soulful eyes with studio softbox catchlights, miniature hand-carved wooden props and real woven miniature fabrics. Cinematic miniature stage lighting with warm practical accents and shallow macro depth of field with creamy bokeh. Never CGI plastic, never flat-shaded, never low-poly, never photorealistic live-action, and never 2D.",
+    painterly3d: "a stylised painterly 3D animated feature film with hand-painted brushstroke textures mapped onto sculpted 3D models. Expressive angular facial planes, thick sculpted eyebrows, luminous eyes with sharp catchlights, rich atmospheric depth, dramatic chiaroscuro rim lighting, volumetric mist and painterly bokeh. Never flat 2D cel-shaded, never low-poly, never plastic toy look, never mobile game graphics, and never photorealistic.",
+    magicrealism: "a high-end 3D animated magical-realism feature film set in the Amazon. Expressive cinematic character proportions, soft subsurface skin scattering, finely groomed hair clumps, richly textured natural surfaces and glass with true reflections, bioluminescent floating spirit particles, anamorphic soft bokeh and volumetric twilight haze. Never low-poly, never vinyl-toy skin, never video-game render, never photorealistic, and never 2D.",
+    animeghibli: "a hand-painted theatrical anime feature film in classic lush painterly animation quality. Expressive clean linework, large soulful eyes with soft highlights, rich hand-painted gouache backgrounds, volumetric sunlit clouds and atmospheric mist, gentle cel-shaded character lighting with soft rim glow. Never 3D CGI plastic, never low-poly, never photorealistic, and never cheap flash animation.",
+    spiderverse: "a stylised 3D comic-book animated feature film with expressive sculpted proportions, subtle halftone dot textures, hand-drawn ink hatching accents on shadows, vibrant chromatic rim lighting, shallow cinematic depth of field and dynamic bokeh. Never flat 2D, never low-poly, never plastic toy skin, and never photorealistic.",
+    papercraft: "a handcrafted multi-layered paper-cut diorama animated feature film. Tactile layered matte cardstock paper textures, visible delicate paper edges with soft realistic drop shadows, miniature paper-sculpted characters and foliage, warm theatrical miniature stage lighting and shallow macro bokeh. Never CGI plastic, never flat vector, never low-poly, and never photorealistic.",
+    retro90s: "a classic 1990s theatrical 2D hand-drawn animated feature film. Fluid traditional character animation, expressive sculpted eyebrows and eyes, rich painted watercolor and gouache backgrounds, dramatic golden-hour and moonlight cel-shading with soft film grain. Never 3D CGI, never low-poly, never plastic toy look, and never photorealistic."
+  };
+
+  let currentStyle = 'pixar3d';
+  let currentStep = 1;
+  const lockedTakes = { 1: false, 2: false, 3: false, 4: false };
+
+  const VOICE_PROFILES = {
+    child_girl: "a six-to-eight-year-old Brazilian girl's voice, light, clear, soft and calm; she never raises her voice",
+    child_boy: "an eight-year-old Brazilian boy's voice, clear, curious, calm and steady; he never raises his voice",
+    young_woman: "a young Brazilian woman's voice, warm, confident, soft and calm; she never raises her voice",
+    young_man: "a young Brazilian man's voice, calm, reassuring and steady; he never raises his voice",
+    teen_boy: "a twelve-to-fourteen-year-old Brazilian boy's voice, slightly raspy, loud and mocking in take 1, quiet and humble in take 4",
+    teen_girl: "a twelve-year-old Brazilian girl's voice, sharp, loud and mocking in take 1, soft and amazed in take 4",
+    adult_man: "an adult Brazilian man's voice, skeptical, loud and mocking in take 1, humbled and grateful in take 4",
+    adult_woman: "an adult Brazilian woman's voice, impatient, sharp and mocking in take 1, amazed and warm in take 4"
+  };
+
+  const DEFAULT_PRESETS = {
+    uirapuru: {
+      label: "🐦 Ep. 1: Uirapuru (Belinha)",
+      category: "story",
+      suggestedLight: "night_point",
+      themeTopic: "A Lenda do Uirapuru (Belinha: A Espilicute)",
+      epTitle: "Belinha: A Espilicute — A Lenda do Uirapuru",
+      antagShortName: "The twelve-year-old boy",
+      charMain: "Belinha: a Brazilian girl of about six years old, with voluminous reddish-brown curly hair, light freckles on cheeks and nose, thick sculpted eyebrows, large warm brown eyes; wearing a plain cream puff-sleeve blouse with a simple collar, a plain forest-green pinafore dress with no polka dots, no pattern and no print, plain cream socks and plain green Mary Jane shoes; natural warm skin; always the same plain green dress.",
+      voiceMain: "a six-year-old Brazilian girl's voice, light, clear, soft and calm; she never raises her voice",
+      charAntag: "The boy: a Brazilian boy of about twelve years old, lean, short messy black hair, thick eyebrows, brown eyes, wearing a plain faded blue t-shirt with no print and no logo, plain dark shorts, and plain worn flip-flops; natural warm tan skin.",
+      voiceAntag: "a twelve-year-old boy's voice, slightly raspy, loud and mocking in take 1, quiet and humble in take 4",
+      placeDesc: "a weathered rustic wooden pier stretching over the dark mirror-like waters of the Rio Negro in the Amazon, lush green rainforest silhouette along the distant riverbank, soft evening mist over the water, wooden mooring posts along the pier edge. No boats with numbers, no signs, no text, no logos anywhere.",
+      propDesc: "the sketchbook is an old worn brown leather notebook with blank pages inside and a rough pencil drawing of a small bird in takes 3 and 4, with no text, no letters and no numbers anywhere; the wooden whistle is a small plain bamboo flute with no markings; the Uirapuru bird is a small vibrant crimson-red Amazonian songbird with dark wings.",
+      mockWord: "rabisco",
+      line1: "Isso aí é só rabisco!",
+      line2: "Como você fez isso? Me ensina?",
+      line3: "Ensino. Mas não é rabisco.",
+      line4: "Quer ouvir a próxima? Comenta LENDA que eu te conto.",
+      ctaWord: "LENDA"
+    },
+    salao: {
+      label: "💇‍♀️ Nicho: Salão de Beleza",
+      category: "commercial",
+      suggestedLight: "day_studio",
+      themeTopic: "Salão de Beleza — Transformação Capilar",
+      epTitle: "Transformação no Salão — Tudo Tem Jeito",
+      antagShortName: "The skeptical client",
+      charMain: "The hairstylist: a young Brazilian woman of about twenty-six years old, warm friendly face, tied-back dark wavy hair, thick sculpted eyebrows, brown eyes; wearing a plain black cotton t-shirt with no logo, a plain dark-olive stylist apron with no print, dark trousers and plain black shoes; natural warm skin.",
+      voiceMain: "a young Brazilian woman's voice, warm, confident, soft and calm; she never raises her voice",
+      charAntag: "The skeptical client: a Brazilian woman of about thirty-two years old, frizzy dull hair, furrowed skeptical eyebrows, wearing a plain beige blazer over a plain white top with no brooch, no logo and no print, dark trousers; natural warm skin.",
+      voiceAntag: "an adult Brazilian woman's voice, impatient, sharp and mocking in take 1, amazed and humble in take 4",
+      placeDesc: "a stylish modern beauty salon interior with a large illuminated vanity mirror, a sleek hydraulic styling chair, clean wooden counter with plain unlabelled ceramic jars and folded neutral towels. No posters, no price lists, no branded bottles, no text, no numbers, no logos anywhere.",
+      propDesc: "a plain smooth wooden comb and a pair of plain silver hairdressing scissors with no brand markings; in takes 3 and 4, silky luminous hair waves glowing softly under warm golden salon rim light.",
+      mockWord: "jeito",
+      line1: "Esse cabelo não tem mais jeito!",
+      line2: "Ficou perfeito! Como você fez isso?",
+      line3: "Técnica. Tudo tem jeito.",
+      line4: "Quer transformar o seu? Comenta BELEZA que eu te chamo.",
+      ctaWord: "BELEZA"
+    },
+    clinica: {
+      label: "🦷 Nicho: Clínica / Estética",
+      category: "commercial",
+      suggestedLight: "day_studio",
+      themeTopic: "Clínica Odontológica & Estética",
+      epTitle: "Sorriso Renovado — Cuidado de Verdade",
+      antagShortName: "The skeptical man",
+      charMain: "The specialist: a Brazilian professional of about thirty years old, calm reassuring smile, neat dark hair, sculpted eyebrows, brown eyes; wearing a plain crisp white lab coat with no badge, no embroidery and no pen in the pocket, over a plain light-blue shirt; natural warm skin.",
+      voiceMain: "a calm, reassuring Brazilian voice, clear, gentle and steady; never raises the voice",
+      charAntag: "The skeptical man: a Brazilian man of about thirty-five years old, tense furrowed brow, wearing a plain grey polo shirt with no logo, dark jeans; natural warm skin.",
+      voiceAntag: "an adult Brazilian man's voice, skeptical and dismissive in take 1, relieved and grateful in take 4",
+      placeDesc: "a clean minimalist consultation room with a modern ergonomic chair, soft indirect architectural lighting, a frosted glass partition and a plain wooden desk with no computer screen visible. No diplomas, no wall charts, no signs, no text, no numbers, no logos anywhere.",
+      propDesc: "a small plain handheld round mirror with a smooth white frame and no branding; in takes 3 and 4, a warm golden glow illuminating a confident, natural expression.",
+      mockWord: "impossível",
+      line1: "Resolver isso rápido é impossível!",
+      line2: "Nem senti nada! Como vocês fazem isso?",
+      line3: "Cuidado. Nada aqui é impossível.",
+      line4: "Quer agendar sua avaliação? Comenta SORRISO que eu te envio.",
+      ctaWord: "SORRISO"
+    },
+    vitoria: {
+      label: "🪷 Ep. 2: Vitória-Régia (Belinha)",
+      category: "story",
+      suggestedLight: "dusk_to_night",
+      themeTopic: "A Lenda da Vitória-Régia (Belinha)",
+      epTitle: "Belinha: A Espilicute — A Lenda da Vitória-Régia",
+      antagShortName: "The older girl",
+      charMain: "Belinha: a Brazilian girl of about six years old, with voluminous reddish-brown curly hair, light freckles on cheeks and nose, thick sculpted eyebrows, large warm brown eyes; wearing a plain cream puff-sleeve blouse with a simple collar, a plain forest-green pinafore dress with no polka dots, no pattern and no print, plain cream socks and plain green Mary Jane shoes; natural warm skin; always the same plain green dress.",
+      voiceMain: "a six-year-old Brazilian girl's voice, light, clear, soft and calm; she never raises her voice",
+      charAntag: "The older girl: a Brazilian girl of about eleven years old, tall and proud, straight dark hair in a braid, thick eyebrows, brown eyes, wearing a plain yellow cotton t-shirt with no print, plain dark blue skirt, and plain sandals; natural warm tan skin.",
+      voiceAntag: "an eleven-year-old girl's voice, sharp, loud and mocking in take 1, soft and amazed in take 4",
+      placeDesc: "a calm dark Amazonian lake edge at night surrounded by giant smooth river stones and lush tropical foliage, dark mirror-like water reflecting the sky, soft mist rising gently from the water. No boats, no signs, no text, no logos anywhere.",
+      propDesc: "a small carved wooden bowl holding clear river water and a white river pebble with no markings; in takes 3 and 4, a giant luminous white-and-pink water lily (Victoria amazonica) blooming gracefully on the dark water surface with soft silver moonlight glow.",
+      mockWord: "bobeira",
+      line1: "Olhar pra lua é bobeira!",
+      line2: "Como a flor abriu assim? Me ensina?",
+      line3: "Ensino. E não é bobeira.",
+      line4: "Quer ouvir a próxima? Comenta LENDA que eu te conto.",
+      ctaWord: "LENDA"
+    },
+    curupira: {
+      label: "🔥 Ep. 3: Curupira (Belinha)",
+      category: "story",
+      suggestedLight: "cold_to_gold",
+      themeTopic: "A Lenda do Curupira (Belinha)",
+      epTitle: "Belinha: A Espilicute — O Guardião Curupira",
+      antagShortName: "The burly hunter",
+      charMain: "Belinha: a Brazilian girl of about six years old, with voluminous reddish-brown curly hair, light freckles on cheeks and nose, thick sculpted eyebrows, large warm brown eyes; wearing a plain cream puff-sleeve blouse with a simple collar, a plain forest-green pinafore dress with no polka dots, no pattern and no print, plain cream socks and plain green Mary Jane shoes; natural warm skin; always the same plain green dress.",
+      voiceMain: "a six-year-old Brazilian girl's voice, light, clear, soft and calm; she never raises her voice",
+      charAntag: "The burly hunter: a burly adult man of about forty, thick dark beard, furrowed brow, wearing a plain olive-grey utility vest over a plain brown shirt, dark cargo trousers, and muddy boots; no badge, no logo, no text.",
+      voiceAntag: "a deep, gruff, loud and mocking adult man's voice in take 1, quiet and humbled in take 4",
+      placeDesc: "a dense Amazon rainforest trail at dusk with towering ancient tree trunks, twisted vines, damp earth path with soft moss and fallen leaves, atmospheric forest mist. No signs, no fences, no text, no logos anywhere.",
+      propDesc: "a small woven fiber basket filled with wild forest seeds and nuts with no markings; in takes 3 and 4, glowing backward footprints on the damp trail and warm flickering fire-light dancing through the leaves.",
+      mockWord: "medo",
+      line1: "Floresta não mete medo em ninguém!",
+      line2: "Pra onde foi a trilha? Me ajuda?",
+      line3: "Ajudo. Respeita sem ter medo.",
+      line4: "Quer ouvir a próxima? Comenta LENDA que eu te conto.",
+      ctaWord: "LENDA"
+    }
+  };
+
+  function aiGenerateCharacters() {
+    const heroPt = document.getElementById('aiHeroPt').value.trim();
+    const antagPt = document.getElementById('aiAntagPt').value.trim();
+    const heroVoiceKey = document.getElementById('aiHeroVoicePt').value;
+    const antagVoiceKey = document.getElementById('aiAntagVoicePt').value;
+
+    if (heroPt) {
+      document.getElementById('charMain').value =
+        `Main protagonist (${heroPt}): a charismatic Brazilian character with expressive sculpted features, thick eyebrows, large warm eyes with bright catchlights, wearing plain solid-colored attire with no print, no pattern, no stripes, no badge and no logo; natural warm skin; always the exact same plain outfit in every shot.`;
+    }
+    document.getElementById('voiceMain').value = VOICE_PROFILES[heroVoiceKey];
+
+    if (antagPt) {
+      document.getElementById('antagShortName').value = `The rival (${antagPt.split(',')[0]})`;
+      document.getElementById('charAntag').value =
+        `The rival (${antagPt}): an expressive Brazilian character with sculpted features, thick eyebrows, wearing plain solid-colored clothes with no logo, no print, no pattern and no text; natural warm skin; identical plain outfit in every shot.`;
+    }
+    document.getElementById('voiceAntag').value = VOICE_PROFILES[antagVoiceKey];
+
+    generateAll();
+    showToast("✨ IA gerou as fichas blindadas dos personagens!");
+  }
+
+  function aiGenerateEnvironment() {
+    const placePt = document.getElementById('aiPlacePt').value.trim();
+    const propPt = document.getElementById('aiPropPt').value.trim();
+
+    if (placePt) {
+      document.getElementById('placeDesc').value =
+        `an atmospheric, detailed setting depicting (${placePt}), framed at eye level with natural textures, realistic scale and soft depth. Strictly no signs, no posters, no price tags, no branded labels, no numbers, no letters and no logos anywhere.`;
+    }
+    if (propPt) {
+      document.getElementById('propDesc').value =
+        `the concrete craft object (${propPt}), completely plain with no text, no numbers and no brand markings; in takes 3 and 4, the magical transformation radiates a soft warm golden glow onto their faces.`;
+    }
+
+    generateAll();
+    showToast("✨ IA gerou o cenário e os objetos sem texto!");
+  }
+
+  function toggleLock(takeNum) {
+    lockedTakes[takeNum] = !lockedTakes[takeNum];
+    updateLockUI();
+    if (lockedTakes[takeNum]) {
+      showToast(`Parte ${takeNum} aprovada e travada! 🔒`);
+    } else {
+      showToast(`Parte ${takeNum} destravada para edição.`);
+    }
+  }
+
+  function updateLockUI() {
+    for (let i = 1; i <= 4; i++) {
+      const box = document.getElementById('box-t' + i);
+      const btn = document.getElementById('lock-btn-' + i);
+      const badge = document.getElementById('badge-t' + i);
+      if (lockedTakes[i]) {
+        box.classList.add('take-locked');
+        btn.classList.add('locked');
+        btn.textContent = '🔒 Aprovada';
+        badge.classList.add('approved');
+        badge.textContent = `Parte ${i}: 🔒 Aprovada`;
+      } else {
+        box.classList.remove('take-locked');
+        btn.classList.remove('locked');
+        btn.textContent = '🔓 Aprovar';
+        badge.classList.remove('approved');
+        badge.textContent = `Parte ${i}: Pendente`;
+      }
+    }
+  }
+
+  function updateSpeechTimers() {
+    const configs = [
+      { inputId: 'line1', pillId: 'timer-line1', maxSec: 3.2 },
+      { inputId: 'line2', pillId: 'timer-line2', maxSec: 3.8 },
+      { inputId: 'line3', pillId: 'timer-line3', maxSec: 3.8 },
+      { inputId: 'line4', pillId: 'timer-line4', maxSec: 4.8 }
+    ];
+
+    configs.forEach(cfg => {
+      const val = document.getElementById(cfg.inputId).value.trim();
+      const pill = document.getElementById(cfg.pillId);
+      const words = val ? val.split(/\s+/).filter(Boolean) : [];
+      const punctuationPauses = (val.match(/[.!?…]/g) || []).length * 0.25;
+      const estSec = +(words.length * 0.40 + punctuationPauses).toFixed(1);
+
+      pill.classList.remove('timing-ok', 'timing-warn', 'timing-danger');
+      if (estSec > cfg.maxSec) {
+        pill.classList.add('timing-danger');
+        pill.textContent = `⚠️ ${words.length} palavras · ~${estSec}s (Encurte a frase!)`;
+      } else if (estSec > cfg.maxSec * 0.85) {
+        pill.classList.add('timing-warn');
+        pill.textContent = `${words.length} palavras · ~${estSec}s (No limite)`;
+      } else {
+        pill.classList.add('timing-ok');
+        pill.textContent = `${words.length} palavras · ~${estSec}s ✓`;
+      }
+    });
+  }
+
+  function goToStep(stepNumber) {
+    currentStep = stepNumber;
+    document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-' + stepNumber).classList.add('active');
+
+    document.querySelectorAll('.step-pill').forEach(pill => {
+      const s = parseInt(pill.dataset.step, 10);
+      pill.classList.remove('active', 'done');
+      if (s === stepNumber) pill.classList.add('active');
+      else if (s < stepNumber) pill.classList.add('done');
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    generateAll();
+  }
+
+  function getSavedPresets() {
+    try {
+      const raw = localStorage.getItem('cineia_custom_presets');
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function renderPresetButtons() {
+    const container = document.getElementById('presetButtonsContainer');
+    container.innerHTML = '';
+    const custom = getSavedPresets();
+    const all = { ...DEFAULT_PRESETS, ...custom };
+
+    Object.keys(all).forEach(key => {
+      const p = all[key];
+      const btn = document.createElement('button');
+      btn.className = 'preset-pill ' + (p.category === 'commercial' ? 'commercial' : (p.category === 'custom' ? 'custom' : ''));
+      btn.textContent = p.label;
+      btn.onclick = () => loadPreset(key);
+      container.appendChild(btn);
+    });
+  }
+
+  function syncFromTheme() {
+    const topic = document.getElementById('themeTopic').value.trim();
+    if (topic) {
+      document.getElementById('epTitle').value = topic;
+    }
+    generateAll();
+  }
+
+  function saveCurrentAsPreset() {
+    const topic = document.getElementById('themeTopic').value.trim() || "Novo Tema";
+    const slug = 'custom_' + Date.now();
+    const custom = getSavedPresets();
+    custom[slug] = {
+      label: `✨ ${topic.substring(0, 26)}`,
+      category: "custom",
+      suggestedLight: document.getElementById('lightingMode').value,
+      themeTopic: topic,
+      epTitle: document.getElementById('epTitle').value.trim(),
+      antagShortName: document.getElementById('antagShortName').value.trim(),
+      charMain: document.getElementById('charMain').value.trim(),
+      voiceMain: document.getElementById('voiceMain').value.trim(),
+      charAntag: document.getElementById('charAntag').value.trim(),
+      voiceAntag: document.getElementById('voiceAntag').value.trim(),
+      placeDesc: document.getElementById('placeDesc').value.trim(),
+      propDesc: document.getElementById('propDesc').value.trim(),
+      mockWord: document.getElementById('mockWord').value.trim(),
+      line1: document.getElementById('line1').value.trim(),
+      line2: document.getElementById('line2').value.trim(),
+      line3: document.getElementById('line3').value.trim(),
+      line4: document.getElementById('line4').value.trim(),
+      ctaWord: document.getElementById('ctaWord').value.trim()
+    };
+    localStorage.setItem('cineia_custom_presets', JSON.stringify(custom));
+    renderPresetButtons();
+    showToast(`Tema "${topic}" salvo como botão Preset!`);
+  }
+
+  function loadPreset(key) {
+    const custom = getSavedPresets();
+    const all = { ...DEFAULT_PRESETS, ...custom };
+    const p = all[key];
+    if (!p) return;
+
+    lockedTakes[1] = lockedTakes[2] = lockedTakes[3] = lockedTakes[4] = false;
+    updateLockUI();
+
+    document.getElementById('themeTopic').value = p.themeTopic || p.epTitle;
+    document.getElementById('epTitle').value = p.epTitle;
+    document.getElementById('antagShortName').value = p.antagShortName || "The rival";
+    document.getElementById('charMain').value = p.charMain;
+    document.getElementById('voiceMain').value = p.voiceMain;
+    document.getElementById('charAntag').value = p.charAntag;
+    document.getElementById('voiceAntag').value = p.voiceAntag;
+    document.getElementById('placeDesc').value = p.placeDesc;
+    document.getElementById('propDesc').value = p.propDesc;
+    document.getElementById('mockWord').value = p.mockWord;
+    document.getElementById('line1').value = p.line1;
+    document.getElementById('line2').value = p.line2;
+    document.getElementById('line3').value = p.line3;
+    document.getElementById('line4').value = p.line4;
+    document.getElementById('ctaWord').value = p.ctaWord;
+
+    if (p.suggestedLight && document.getElementById('lightingMode').value !== 'custom_per_take') {
+      document.getElementById('lightingMode').value = p.suggestedLight;
+      onLightingModeChange(false);
+    }
+    generateAll();
+    showToast(`História "${p.label}" carregada!`);
+  }
+
+  function selectStyle(el) {
+    document.querySelectorAll('.style-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    currentStyle = el.dataset.style;
+    generateAll();
+  }
+
+  function onLightingModeChange(triggerGenerate = true) {
+    const mode = document.getElementById('lightingMode').value;
+    const customBox = document.getElementById('customLightingFields');
+    if (mode === 'custom_per_take') {
+      customBox.classList.remove('hidden');
+    } else {
+      customBox.classList.add('hidden');
+    }
+    if (triggerGenerate) generateAll();
+  }
+
+  function getLightingTexts() {
+    const mode = document.getElementById('lightingMode').value;
+    if (mode === 'custom_per_take') {
+      return {
+        rule: document.getElementById('customLightRule').value.trim(),
+        t1: document.getElementById('customLightT1').value.trim(),
+        t2: document.getElementById('customLightT2').value.trim(),
+        t3: document.getElementById('customLightT3').value.trim(),
+        t4: document.getElementById('customLightT4').value.trim()
+      };
+    }
+    if (mode === 'night_point') {
+      return {
+        rule: "takes 1 and 2 happen in dark cool moody shadows with deep blue-grey tones; takes 3 and 4 keep the exact same dark moody environment from takes 1 and 2, lit only by a soft localized warm golden glow radiating from the transformation onto the characters' faces.",
+        t1: "dark cool moody shade, deep bluish-grey shadows, no warm bright light in this take.",
+        t2: "night, cold blue moonlight over the dark setting, deep shadows, zero warm light in this take.",
+        t3: "dark night environment matching takes 1 and 2, deep shadows in the background, illuminated only by a soft localized warm golden glow radiating onto their faces.",
+        t4: "dark night environment matching takes 1, 2 and 3, deep shadows behind them, with only a soft localized warm golden glow illuminating their faces."
+      };
+    }
+    if (mode === 'day_studio') {
+      return {
+        rule: "takes 1 and 2 happen in clean, soft neutral-cool indoor light with muted shadows; takes 3 and 4 happen in bright, warm golden studio light with soft volumetric warmth and luminous rim highlights.",
+        t1: "soft neutral-cool indoor light, muted grey shadows, no warm golden glow yet.",
+        t2: "focused, slightly dimmer cool indoor task lighting, concentrated mood, zero warm golden light.",
+        t3: "bright warm golden indoor studio light, soft volumetric sunbeams and warm highlights on their faces.",
+        t4: "warm golden studio light, bright flattering glow on their faces and floating dust motes."
+      };
+    }
+    if (mode === 'dusk_to_night') {
+      return {
+        rule: "takes 1 and 2 happen in cool grey-blue dusk shade; takes 3 and 4 happen under deep midnight blue moonlight with silver-blue rim lights and glowing particles.",
+        t1: "cool grey-blue dusk shade, soft blue shadows, no warm light.",
+        t2: "night, cold blue moonlight, deep shadows, zero warm light.",
+        t3: "deep midnight blue moonlight, glowing silver-blue rim light and magical sparkles illuminating their faces.",
+        t4: "deep midnight blue moonlight, soft magical silver-blue glow on their faces against the dark background."
+      };
+    }
+    return {
+      rule: "take 1 happens in late afternoon cool dusk shade with bluish-grey shadows; take 2 happens at night under cold blue moonlight with zero warm light; takes 3 and 4 happen at dawn under a low golden sun with warm golden light and glowing air particles.",
+      t1: "late afternoon cool dusk shade, bluish-grey shadows, no warm sun in this take.",
+      t2: "night, cold blue moonlight, deep blue shadows, zero warm light in this take.",
+      t3: "early dawn, a low golden sun rising, warm golden light shafts and glowing morning mist.",
+      t4: "early dawn, warm golden sun, soft golden glow on faces and floating mist particles."
+    };
+  }
+
+  function generateAll() {
+    updateSpeechTimers();
+
+    const style = STYLES[currentStyle];
+    document.getElementById('selectedStyleBadge').textContent = STYLE_LABELS[currentStyle];
+
+    const antagShort = document.getElementById('antagShortName').value.trim() || "The rival";
+    const charMain = document.getElementById('charMain').value.trim();
+    const voiceMain = document.getElementById('voiceMain').value.trim();
+    const charAntag = document.getElementById('charAntag').value.trim();
+    const voiceAntag = document.getElementById('voiceAntag').value.trim();
+    const placeDesc = document.getElementById('placeDesc').value.trim();
+    const propDesc = document.getElementById('propDesc').value.trim();
+    const line1 = document.getElementById('line1').value.trim();
+    const line2 = document.getElementById('line2').value.trim();
+    const line3 = document.getElementById('line3').value.trim();
+    const line4 = document.getElementById('line4').value.trim();
+    const ctaWord = document.getElementById('ctaWord').value.trim();
+    const mockWord = document.getElementById('mockWord').value.trim();
+    const light = getLightingTexts();
+    const attachBase = document.getElementById('attachBaseToggle').checked;
+
+    const noTextRule = "No text, no letters, no numbers, no subtitles, no captions, no logos, no watermarks, no signage, no recognisable real people, no characters from existing films or games.";
+
+    // IMAGEM 1
+    document.getElementById('img1Out').textContent =
+`Single vertical still image in the look of ${style} Model sheets: one character only, standing on a plain light-grey studio background with soft even neutral studio light, no scenery, no props. Top half of the picture: three full-body views of the same character side by side, from head to shoes, each fully inside the frame: front view, three-quarter view and side profile. Bottom half of the picture: three close-ups of the same head side by side, in the same three angles, with a calm neutral expression. Exactly the same design in all six drawings. Designs: ${charMain} In the full-body views hands are empty. ${noTextRule}`;
+
+    // IMAGEM 2
+    document.getElementById('img2Out').textContent =
+`Single vertical still image in the look of ${style} Attached: image 1 gives only the rendering style; copy its look and never its face, and the main protagonist does not appear in this picture. Model sheets: one character only, standing on a plain light-grey studio background with soft even neutral studio light, no scenery, no props. Top half of the picture: three full-body views of the same character side by side, from head to shoes, each fully inside the frame: front view, three-quarter view and side profile. Bottom half of the picture: three close-ups of the same head side by side, in the same three angles, with a smug mocking half-smile, mouth closed. Exactly the same design in all six drawings. Designs: ${charAntag} In the full-body views hands are empty. ${noTextRule}`;
+
+    // IMAGEM 3
+    document.getElementById('img3Out').textContent =
+`Single vertical still image in the look of ${style} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the place, a full-frame picture with no panels and no people. Atmospheric lighting matching the setting: ${placeDesc} ${noTextRule}`;
+
+    // PROMPT BASE MESTRE (EXATAMENTE NO MODELO EXIGIDO + ESTILO SELECIONADO)
+    const videoBase =
+`This film is ${style} Broad feature-animation acting: strong readable poses, big eyebrow moves, eye rolls, laughs, jaws dropping, a small anticipation before every gesture. ${antagShort} is the most exaggerated in take 1; the main protagonist stays quiet, observant and calm, and in take 4 that calm wins the scene. Camera: every shot moves (push-in, tracking, circling or rise); no shot is static, and no take starts or ends on a static shot. The camera stays close, at most two metres from a face, in big close-ups; no shot ever shows a whole place from afar, and no take ends on a wide shot. Framing: big close-ups, the face filling the central band of the vertical frame; every take has at least one reaction shot. Colour rule for the whole film: ${light.rule} Places: each take's Place line fixes where everyone stays, and nobody changes position inside a take. Objects: ${propDesc} Characters, identical in every shot. ${charMain} Voice, always the same: ${voiceMain}. ${charAntag} Voice, always the same: ${voiceAntag}. Two anonymous background children of about eight years old in plain shirts with no print stand behind the rival in take 1 only; they never speak, they only laugh. Speech rule: the characters say only the words written in quotation marks, in Brazilian Portuguese with a Brazilian accent, never European Portuguese, exactly as written, every word clear, nothing added and nothing left out. No line starts after the twelfth second, and there is half a second of silence at the beginning and end of each take. A laugh is not a word, and nobody ever laughs and speaks at the same time. No narrator, no voice-over. Only the character named in frame moves the mouth, in exact lip sync; everyone else keeps the mouth closed. Attached images: each take lists them in order. The model sheets are identity references only and must never appear on screen: no sheet layout, panels, split screen or grey background; every shot is one full-frame picture inside the place of the take. The key frame of the place gives only the place and the light, never the wide framing. Nothing violent happens: nobody is hit or pushed, no blood, no wounds. ${noTextRule}`;
+
+    document.getElementById('masterBaseOut').textContent = videoBase;
+
+    const prefix = attachBase ? `${videoBase} ` : "";
+
+    if (!lockedTakes[1]) {
+      document.getElementById('take1Out').textContent =
+`${prefix}Light: ${light.t1} Attached: image 1 is the protagonist's model sheet; image 2 is the rival's model sheet; image 3 is the key frame of the place, which gives only the place and the light. Place: inside the setting (${placeDesc}); the protagonist stands holding the concrete object carefully; the rival stands right beside them looking down at it; two children stand slightly behind the rival. Four shots with hard cuts. Shot 1 (close-up on the protagonist's hands holding the concrete object, slow push-in, three seconds): they hold it carefully with both hands. Nobody speaks in this shot. Cut. Shot 2 (low-angle close-up of the rival, rising as they lean toward the object, four seconds): first they let out a short dry mocking laugh; then they stop laughing, and only after the laugh has ended they point a finger and say, mocking: "${line1}" In frame: the rival; only their mouth moves. Cut. Shot 3 (quick tracking pan across the two children behind them, three seconds): both children burst out laughing. Nobody speaks in this shot. Only laughter. Cut. Shot 4 (huge close-up of the protagonist's face, slow push-in, five seconds): their smile fades away; they swallow, hold the object close and turn to focus on their craft. Nobody speaks in this shot. The take ends in motion, on the push-in. Sound: subtle ambient room or nature sounds, the rival's short dry laugh before the line, the spoken line, the children's laughter in shot 3, half a second of silence at the start and end; no music.`;
+    }
+
+    if (!lockedTakes[2]) {
+      document.getElementById('take2Out').textContent =
+`${prefix}Light: ${light.t2} Attached: image 1 is the protagonist's model sheet; image 2 is the key frame of the place: copy only the place under the lighting specified for take 2. Place: in the quiet setting; the protagonist works alone intently on the concrete object; nobody else is in this take. Nobody speaks in this take: no voice and no word. Three shots with hard cuts. Shot 1 (close lateral tracking shot circling the protagonist, five seconds): under take 2's lighting, they work carefully and with deep concentration on their craft. Nobody speaks in this shot. Cut. Shot 2 (huge close-up of the protagonist's face, slow push-in, five seconds): they pause, complete the final gesture softly and focus intently. Nobody speaks in this shot. Cut. Shot 3 (extreme close-up of the protagonist's eyes, camera rising slowly, five seconds): the first subtle magical sound and shimmer responds from the work; their eyes go wide in wonder and a hopeful half-smile appears. Nobody speaks in this shot. The take ends in motion, on the slow rise. Sound: quiet room or night ambience, subtle crafting sounds in shots 1 and 2, a single clear cue in shot 3, half a second of silence at the start and end; no voices; no music.`;
+    }
+
+    if (!lockedTakes[3]) {
+      document.getElementById('take3Out').textContent =
+`${prefix}Light: ${light.t3} Attached: image 1 is the protagonist's model sheet; image 2 is the rival's model sheet; image 3 is the key frame of the place: copy only the place, under the exact lighting rule of take 3. Place: in the same setting; the protagonist holds the concrete object; the rival stands a couple of steps behind watching. Nobody speaks in this take: no voice and no word. Three shots with hard cuts. Shot 1 (close-up of the protagonist's hands holding the object, slow push-in, five seconds): a warm glow and transformative energy radiate from the work. Nobody speaks in this shot. Cut. Shot 2 (close-up circling the protagonist and the glowing result right in front of them, five seconds): the transformation comes alive in clear action and sound, casting warm light onto the protagonist's face. Nobody speaks in this shot. Cut. Shot 3 (huge reaction close-up of the rival behind them, fast push-in, five seconds): the rival freezes mid-step, eyes wide and jaw dropping in disbelief as the new light illuminates their face. Nobody speaks in this shot. The take ends in motion, on the push-in. Sound: subtle ambient sound, clear transformative sound effects in shots 1 and 2, half a second of silence at the start and end; no voices; no music.`;
+    }
+
+    if (!lockedTakes[4]) {
+      document.getElementById('take4Out').textContent =
+`${prefix}Light: ${light.t4} Attached: image 1 is the protagonist's model sheet; image 2 is the rival's model sheet; image 3 is the key frame of the place. Place: in the same setting; the protagonist stands beside the transformed result; the rival stands beside them, humble and amazed. Three shots with hard cuts. Shot 1 (close-up of the rival leaning in humbly, slow push-in, four and a half seconds): eyebrows raised in awe, they gesture gently toward the result. In frame: the rival; only their mouth moves, low and humble: "${line2}" Cut. Shot 2 (close-up of the protagonist looking at the rival, slow push-in, four and a half seconds): they give a calm, knowing half-smile and answer softly without raising their voice. In frame: the protagonist; only their mouth moves, calm and clear: "${line3}" Cut. Shot 3 (frontal huge close-up of the protagonist, slow push-in, six seconds): the protagonist turns their head and looks straight into the camera lens with a bright, confident smile. In frame: the protagonist; only their mouth moves, warm and inviting, finishing their last word right before the clip ends: "${line4}" The take ends in motion on the push-in, right after their last word. Sound: subtle ambient breeze or room tone, the spoken lines, half a second of silence at the start and right at the end; no music.`;
+    }
+
+    // LEGENDA IG
+    document.getElementById('igCaptionOut').textContent =
+`Curta de animação, história de ficção: disseram que era só "${mockWord}", até a virada calar todo mundo. ✨🎬
+
+Produzido 100% com Inteligência Artificial no projeto Cine IA nas Escolas (${document.getElementById('epTitle').value.trim()}).
+
+Quer ver a próxima história ou aprender como criamos? Comenta ${ctaWord} aqui embaixo! 👇
+
+#CineIANasEscolas #FestivalCineIA1Minuto #CinemaComIA #Animacao3D #Storytelling`;
+  }
+
+  function appendCorrection() {
+    const corr = document.getElementById('correctionInput').value.trim();
+    const target = document.getElementById('correctionTarget').value;
+    if (!corr) return;
+
+    let targets = [];
+    if (target === 'unlocked') {
+      [1, 2, 3, 4].forEach(n => { if (!lockedTakes[n]) targets.push(n); });
+    } else if (target === '34') {
+      targets = [3, 4].filter(n => !lockedTakes[n]);
+    } else {
+      const n = parseInt(target, 10);
+      if (lockedTakes[n]) {
+        showToast(`A Parte ${n} está aprovada (🔒). Destrave-a antes de alterar.`);
+        return;
+      }
+      targets = [n];
+    }
+
+    if (targets.length === 0) {
+      showToast("Nenhuma parte destravada selecionada.");
+      return;
+    }
+
+    targets.forEach(n => {
+      const el = document.getElementById('take' + n + 'Out');
+      if (!el.textContent.includes(corr)) {
+        el.textContent = el.textContent + " " + corr;
+      }
+    });
+    showToast(`Correção aplicada nas Partes: ${targets.join(', ')}!`);
+  }
+
+  function copyText(elementId) {
+    const text = document.getElementById(elementId).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast("Prompt copiado! Pronto para colar.");
+    });
+  }
+
+  function resetChecks() {
+    document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach(c => c.checked = false);
+  }
+
+  function exportPresetsJson() {
+    const custom = getSavedPresets();
+    const blob = new Blob([JSON.stringify(custom, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "meus-presets-cineia.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportAllTxt() {
+    const title = document.getElementById('epTitle').value.trim();
+    const content = [
+      "====================================================",
+      title.toUpperCase(),
+      "====================================================
+",
+      "--- IMAGEM 1: FOLHA DO HERÓI ---",
+      document.getElementById('img1Out').textContent,
+      "
+--- IMAGEM 2: FOLHA DO RIVAL ---",
+      document.getElementById('img2Out').textContent,
+      "
+--- IMAGEM 3: QUADRO DO LUGAR ---",
+      document.getElementById('img3Out').textContent,
+      "
+--- PROMPT BASE MESTRE (ESTILO + REGRAS + ELENCO) ---",
+      document.getElementById('masterBaseOut').textContent,
+      `
+--- PARTE 1 (15s - O PROBLEMA E A RISADA) [${lockedTakes[1] ? 'APROVADA' : 'PENDENTE'}] ---`,
+      document.getElementById('take1Out').textContent,
+      `
+--- PARTE 2 (15s - O ESFORÇO EM SILÊNCIO) [${lockedTakes[2] ? 'APROVADA' : 'PENDENTE'}] ---`,
+      document.getElementById('take2Out').textContent,
+      `
+--- PARTE 3 (15s - A MÁGICA ACONTECE) [${lockedTakes[3] ? 'APROVADA' : 'PENDENTE'}] ---`,
+      document.getElementById('take3Out').textContent,
+      `
+--- PARTE 4 (15s - A RESPOSTA E O CONVITE) [${lockedTakes[4] ? 'APROVADA' : 'PENDENTE'}] ---`,
+      document.getElementById('take4Out').textContent,
+      "
+--- LEGENDA INSTAGRAM ---",
+      document.getElementById('igCaptionOut').textContent
+    ].join("
+");
+
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "roteiro-cineia-5passos.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // Inicializa jornada no Passo 1
+  renderPresetButtons();
+  loadPreset('uirapuru');
+</script>
+</body>
+</html>
