@@ -70,6 +70,17 @@
       }
     }
 
+    /* ---------- Módulo 00 — Método Comparato (Abas) ---------- */
+    .cmp-tab {
+      transition: all 0.15s ease;
+    }
+    .cmp-tab-panel {
+      animation: fadeIn 0.2s ease-out;
+    }
+    .cmp-tab-panel.hidden {
+      display: none;
+    }
+
     /* ---------- Dossiê para impressão / PDF ---------- */
     #dossierPrint {
       display: none;
@@ -264,7 +275,13 @@
 
   <!-- Barra de Navegação dos 8 Módulos -->
   <nav id="modulesNav" class="md:sticky z-40 bg-[#0f1522]/95 backdrop-blur-md border-b border-[#263147] px-3 sm:px-5 py-2.5">
-    <div class="max-w-[1440px] mx-auto flex gap-2 overflow-x-auto no-scrollbar md:grid md:grid-cols-4 lg:grid-cols-8" id="modulesTrack">
+    <div class="max-w-[1440px] mx-auto flex gap-2 overflow-x-auto no-scrollbar md:grid md:grid-cols-4 lg:grid-cols-9" id="modulesTrack">
+      <button type="button" data-mod="0" onclick="goToMod(0)" class="mod-btn shrink-0 min-w-[172px] md:min-w-0 flex flex-col items-start text-left rounded-xl p-2.5 border-2 border-purple-500 bg-purple-500/15 text-white transition cursor-pointer">
+        <span class="text-[10px] font-extrabold text-purple-400 uppercase">00 · Método Comparato</span>
+        <span class="text-xs font-bold text-white">Fundação Dramática</span>
+        <span class="text-[11px] text-slate-400 truncate w-full">Da Criação ao Roteiro</span>
+      </button>
+
       <button type="button" data-mod="1" onclick="goToMod(1)" class="mod-btn shrink-0 min-w-[172px] md:min-w-0 active flex flex-col items-start text-left rounded-xl p-2.5 border-2 border-amber-500 bg-amber-500/15 text-white transition cursor-pointer">
         <span class="text-[10px] font-extrabold text-amber-400 uppercase">01 · Story Builder</span>
         <span class="text-xs font-bold text-white">Premissa &amp; 3 Atos</span>
@@ -317,6 +334,365 @@
 
   <!-- Conteúdo Principal -->
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 mt-5">
+
+    <!-- =========================================================
+         MÓDULO 00: MÉTODO COMPARATO — FUNDAÇÃO DRAMÁTICA (DA CRIAÇÃO AO ROTEIRO)
+         ========================================================= -->
+    <section class="module-panel" id="mod-0">
+      <div class="bg-[#131926] border border-[#263147] rounded-2xl p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#263147] pb-3.5 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">00 · Método Comparato — Fundação Dramática (Da Criação ao Roteiro)</h2>
+            <p class="text-xs text-slate-400">A base teórica de Doc Comparato aplicada ao pipeline CineIA. Domine: premissa, conflito, personagem, estrutura, tempo, unidade e tratamento final antes de gerar roteiro.</p>
+          </div>
+          <span class="text-xs font-bold text-purple-400 bg-purple-500/10 border border-purple-500/30 px-2.5 py-1 rounded-md">Teoria + Prática</span>
+        </div>
+
+        <!-- Abas do Método -->
+        <div class="mb-4">
+          <nav class="flex gap-1 overflow-x-auto no-scrollbar" aria-label="Capítulos do método">
+            <button type="button" onclick="showComparatoTab('panorama')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">1. Panorama</button>
+            <button type="button" onclick="showComparatoTab('roteiro')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">2. O Roteiro</button>
+            <button type="button" onclick="showComparatoTab('ideia')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">3. A Ideia</button>
+            <button type="button" onclick="showComparatoTab('conflito')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">4. O Conflito</button>
+            <button type="button" onclick="showComparatoTab('personagem')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">5. Personagem</button>
+            <button type="button" onclick="showComparatoTab('construcao')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">6. Construção</button>
+            <button type="button" onclick="showComparatoTab('tempo')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">7. Tempo</button>
+            <button type="button" onclick="showComparatoTab('unidade')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">8. Unidade</button>
+            <button type="button" onclick="showComparatoTab('tratamento')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-[#1a2234] transition">9. Tratamento</button>
+            <button type="button" onclick="showComparatoTab('storydoctor')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-300 hover:text-white hover:bg-purple-500/20 border border-purple-500/30 transition">🩺 Story Doctor</button>
+            <button type="button" onclick="showComparatoTab('videoprompts')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-300 hover:text-white hover:bg-emerald-500/20 border border-emerald-500/30 transition">🎬 Video Prompts</button>
+            <button type="button" onclick="showComparatoTab('continuidade')" class="cmp-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-amber-300 hover:text-white hover:bg-amber-500/20 border border-amber-500/30 transition">📋 Continuidade</button>
+          </nav>
+        </div>
+
+        <!-- Conteúdo das Abas -->
+        <div id="comparatoContent" class="space-y-4">
+          <!-- Panorama -->
+          <div id="tab-panorama" class="cmp-tab-panel">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">1. Panorama — Dramaturgia e Roteiro</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3"><strong>Dramaturgia</strong> = arte de representar emoções por personagens vivenciadas por atores. Nasceu em altares, palcos, grutas, arenas.</p>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3"><strong>Roteiro</strong> = tradução técnica da dramaturgia para linguagem audiovisual (câmera, som, montagem, ator).</p>
+              <div class="bg-[#1a2234] border-l-4 border-amber-500 p-3 rounded-r-lg">
+                <p class="text-[11px] text-amber-300 italic mb-1">"Quem é tão firme que não possa ser seduzido?" — Shakespeare (Julius Caesar)</p>
+                <p class="text-[11px] text-amber-300 italic">"A consistência é o último refúgio do sem imaginação." — Oscar Wilde</p>
+              </div>
+              <p class="text-xs text-slate-400 mt-3">Princípio: O roteirista não inventa a dramaturgia; a <strong>traduz</strong> para o meio técnico.</p>
+            </div>
+          </div>
+
+          <!-- O Roteiro -->
+          <div id="tab-roteiro" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">2. O Roteiro — Conselhos Práticos (Tchekhov)</h3>
+              <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                <li>Seja original e diligente, mas não tema parecer pateta</li>
+                <li>Liberdade de pensamento = não ter medo de escrever patetices</li>
+                <li>Brevidade = irmã do talento</li>
+                <li>Temas universais (amor, infidelidade, viúvos, órfãos) já descritos há milênios → <strong>escreva mesmo assim</strong></li>
+                <li>"As moscas purificam o ar, e as obras, a moral"</li>
+              </ul>
+              <p class="text-xs text-slate-400 mt-3">Regra de ouro: <strong>Escreva. O ofício purifica.</strong></p>
+            </div>
+          </div>
+
+          <!-- A Ideia -->
+          <div id="tab-ideia" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">3. A Ideia — Natureza e Limites</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3">Homem = ser curioso que pergunta e nunca se satisfaz → evolui. Cria respostas, inventa → semelhança com o Criador = criativo.</p>
+              <div class="bg-[#1a2234] border border-purple-500/30 rounded-lg p-3 mb-3">
+                <p class="text-xs font-bold text-purple-300 mb-1">⚠️ Ideia ≠ Roteiro. Ideia é semente. Precisa:</p>
+                <ol class="text-xs text-slate-300 list-decimal list-inside space-y-1">
+                  <li>Conflito (motor)</li>
+                  <li>Personagem (agente)</li>
+                  <li>Construção (estrutura)</li>
+                  <li>Tempo (ritmo)</li>
+                  <li>Unidade (coesão)</li>
+                </ol>
+              </div>
+              <button type="button" onclick="prefillStoryBuilderFromMethod('ideia')" class="text-xs bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">✨ Aplicar no Story Builder (Módulo 01)</button>
+            </div>
+          </div>
+
+          <!-- O Conflito -->
+          <div id="tab-conflito" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">4. O Conflito — Motor da Dramaturgia (Egri)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3">Maior mistério = o homem (diz uma coisa, no instante seguinte diz o contrário). <strong>Insegurança = lei básica da existência.</strong> Todas emoções/ações brotam dessa nascente. Sem insegurança: sem progresso, vida paralisada, impossível.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <div class="bg-[#1a2234] border border-red-500/30 rounded-lg p-3">
+                  <p class="text-xs font-bold text-red-400 mb-1">Tipos de Conflito (Comparato)</p>
+                  <ol class="text-xs text-slate-300 list-decimal list-inside space-y-1">
+                    <li>Interno — vs si mesmo</li>
+                    <li>Interpessoal — vs personagem</li>
+                    <li>Social — vs sociedade/instituição</li>
+                    <li>Físico/Natural — vs natureza/tech</li>
+                    <li>Metafísico — vs destino/deus/sistema</li>
+                  </ol>
+                </div>
+                <div class="bg-[#1a2234] border border-amber-500/30 rounded-lg p-3">
+                  <p class="text-xs font-bold text-amber-400 mb-1">Regra de Ouro</p>
+                  <p class="text-xs text-slate-300">Conflito deve ser <strong>irreconciliável</strong> sem transformação da personagem.</p>
+                </div>
+              </div>
+              <button type="button" onclick="prefillStoryBuilderFromMethod('conflito')" class="text-xs bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">✨ Aplicar no Story Builder (Módulo 01)</button>
+            </div>
+          </div>
+
+          <!-- Personagem -->
+          <div id="tab-personagem" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">5. A Personagem — Razão de Existir (Pirandello)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3"><strong>"Toda criatura de ficção necessita ter seu drama, no qual possa ser uma personagem. Esse drama é a raison d'être da personagem."</strong></p>
+              <div class="bg-[#1a2234] border border-blue-500/30 rounded-lg p-3 mb-3">
+                <p class="text-xs font-bold text-blue-300 mb-2">Ficha Mestra (Engine — ver character-engine.md)</p>
+                <ul class="text-xs text-slate-300 space-y-1">
+                  <li><span class="font-bold">Objetivo Consciente (Want)</span> — O que quer agora?</li>
+                  <li><span class="font-bold">Necessidade Inconsciente (Need)</span> — O que precisa curar?</li>
+                  <li><span class="font-bold">Defeito/Ferida (Ghost)</span> — Evento passado que causou a mentira</li>
+                  <li><span class="font-bold">Mentira que Vive</span> — Crença limitante baseada no ghost</li>
+                  <li><span class="font-bold">Segredo</span> — Nunca revelado (ou só no climax)</li>
+                  <li><span class="font-bold">Voz</span> — Vocabulário, ritmo, evasões, ironia, tiques</li>
+                  <li><span class="font-bold">Contradição</span> — Age contra próprio interesse</li>
+                </ul>
+              </div>
+              <p class="text-xs text-slate-400">Exigências (Diderot): Conhecer o coração humano e fazê-lo falar. Ser novo sem ser estranho, sublime e sempre natural. Grande poeta sem que nenhuma personagem pareça poeta.</p>
+              <button type="button" onclick="prefillCharacterStudioFromMethod()" class="text-xs bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer mt-2">✨ Aplicar no Character Studio (Módulo 03)</button>
+            </div>
+          </div>
+
+          <!-- Construção Dramática -->
+          <div id="tab-construcao" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">6. A Construção Dramática — Aristóteles/Poética</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3">Ação dramática = imitação de ação nobre/eminente, certa extensão, linguagem adequada. <strong>Início, meio, fim ligados por necessidade ou probabilidade (não coincidência).</strong> Personagem sofre transformação reconhecível (peripécia + anagnórisis).</p>
+              <div class="overflow-x-auto">
+                <table class="text-xs w-full border-collapse">
+                  <thead>
+                    <tr class="text-amber-400 border-b border-[#263147]">
+                      <th class="p-2 text-left">Beat</th><th class="p-2 text-left">Página</th><th class="p-2 text-left">Função</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-slate-300 divide-y divide-[#263147]">
+                    <tr><td class="p-2 font-bold">Opening Image</td><td class="p-2">1</td><td class="p-2">Estado inicial</td></tr>
+                    <tr><td class="p-2 font-bold">Theme Stated</td><td class="p-2">5</td><td class="p-2">Tese temática (sutil)</td></tr>
+                    <tr><td class="p-2 font-bold">Set-Up</td><td class="p-2">1-10</td><td class="p-2">Mundo normal, stakes, fantasma</td></tr>
+                    <tr><td class="p-2 font-bold">Catalyst</td><td class="p-2">12</td><td class="p-2">Inciting incident</td></tr>
+                    <tr><td class="p-2 font-bold">Debate</td><td class="p-2">12-25</td><td class="p-2">Resistência à jornada</td></tr>
+                    <tr><td class="p-2 font-bold bg-amber-500/10">Plot Point 1</td><td class="p-2 bg-amber-500/10">25</td><td class="p-2 bg-amber-500/10 font-bold">Decisão irreversível</td></tr>
+                    <tr><td class="p-2 font-bold">B Story</td><td class="p-2">30</td><td class="p-2">Subtrama temática</td></tr>
+                    <tr><td class="p-2 font-bold">Fun & Games</td><td class="p-2">30-55</td><td class="p-2">Promessa do gênero</td></tr>
+                    <tr><td class="p-2 font-bold bg-purple-500/10">Midpoint</td><td class="p-2 bg-purple-500/10">55-60</td><td class="p-2 bg-purple-500/10 font-bold">Inversão/Revelação</td></tr>
+                    <tr><td class="p-2 font-bold">Bad Guys Close In</td><td class="p-2">60-75</td><td class="p-2">Pressão externa + defeito</td></tr>
+                    <tr><td class="p-2 font-bold bg-red-500/10">All Is Lost</td><td class="p-2 bg-red-500/10">75-80</td><td class="p-2 bg-red-500/10 font-bold">Morte simbólica</td></tr>
+                    <tr><td class="p-2 font-bold">Dark Night</td><td class="p-2">80-85</td><td class="p-2">Reflexão, escolha final</td></tr>
+                    <tr><td class="p-2 font-bold bg-emerald-500/10">Break into 3</td><td class="p-2 bg-emerald-500/10">85-95</td><td class="p-2 bg-emerald-500/10 font-bold">Climax, transformação</td></tr>
+                    <tr><td class="p-2 font-bold">Final Image</td><td class="p-2">110</td><td class="p-2">Novo estado (espelho invertido)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <button type="button" onclick="prefillScriptBuilderFromMethod()" class="text-xs bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer mt-2">✨ Aplicar no Script Builder (Módulo 02)</button>
+            </div>
+          </div>
+
+          <!-- Tempo Dramático -->
+          <div id="tab-tempo" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">7. O Tempo Dramático — Transformação Interna</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3"><strong>Tempo cronológico ≠ Tempo dramático.</strong> Tempo dramático = tempo da transformação interna.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <div class="bg-[#1a2234] border border-[#263147] rounded-lg p-3">
+                  <p class="text-xs font-bold text-slate-300 mb-1">Técnicas</p>
+                  <ul class="text-xs text-slate-400 list-disc list-inside space-y-1">
+                    <li>Elipse — cortar o óbvio</li>
+                    <li>Expansão — alongar momento crítico</li>
+                    <li>Flashback/Forward — só se revelam necessidade/ferida</li>
+                    <li>Tempo real — tensão contida</li>
+                    <li>Montagem — passagem condensada com propósito</li>
+                  </ul>
+                </div>
+                <div class="bg-[#1a2234] border border-amber-500/30 rounded-lg p-3">
+                  <p class="text-xs font-bold text-amber-400 mb-1">Regra</p>
+                  <p class="text-xs text-slate-300">Cada corte/transição deve servir a <strong>transformação da personagem</strong>, não a cronologia.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unidade Dramática -->
+          <div id="tab-unidade" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">8. A Unidade Dramática — MacGuffin (Hitchcock/Truffaut)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3"><strong>MacGuffin</strong> = pretexto, truque, gimmick para situação problemática.</p>
+              <div class="bg-[#1a2234] border border-emerald-500/30 rounded-lg p-3 mb-3">
+                <p class="text-xs font-bold text-emerald-400 mb-1">Lei Dramática</p>
+                <p class="text-xs text-slate-300">Quando personagem em perigo real, sobrevivência vira preocupação central → <strong>esquece o MacGuffin.</strong></p>
+                <p class="text-xs text-slate-400 mt-1">Melhor MacGuffin = o mais vazio, inexistente, irônico.</p>
+              </div>
+              <p class="text-xs text-slate-400">Aplicação: Objeto/desejo aparente ≠ necessidade real. Roteirista sabe a diferença; personagem descobre no climax. Unidade = coesão entre ação externa e transformação interna.</p>
+            </div>
+          </div>
+
+          <!-- Tratamento Final -->
+          <div id="tab-tratamento" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border border-[#263147] rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-400 mb-2">9. Tratamento Final — Roteiro Pronto para Produção</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3"><strong>"Deleites violentos têm fins violentos. Morrem no meio do seu triunfo, como o fogo e a pólvora que se consomem logo que se beijam."</strong> — Shakespeare (Romeu e Julieta)</p>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3">Roteiro aceito, em produção, realização iminente. Sem reescrituras formais no corpo do texto.</p>
+              <div class="bg-[#1a2234] border border-[#263147] rounded-lg p-3">
+                <p class="text-xs font-bold text-slate-300 mb-2">Checklist Tratamento Final</p>
+                <ul class="text-xs text-slate-400 space-y-1">
+                  <li>☐ Formato padrão indústria (Courier 12pt, margens corretas)</li>
+                  <li>☐ Cabeçalhos consistentes (INT./EXT. LOCAL - DIA/NOITE)</li>
+                  <li>☐ Ação no presente, visual, filmável</li>
+                  <li>☐ Diálogo centralizado, nomes maiúsculos</li>
+                  <li>☐ Parentheses só quando essencial</li>
+                  <li>☐ Transições só se necessárias</li>
+                  <li>☐ Numeração de cenas (produção)</li>
+                  <li>☐ Revisão: continuidade, lógica, pacing, formatação</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story Doctor -->
+          <div id="tab-storydoctor" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border-2 border-purple-500/50 rounded-xl p-4">
+              <h3 class="text-sm font-bold text-purple-300 mb-2">🩺 Story Doctor — Revisão Nível Cena (Etapa 3 do Fluxo)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3">Checklist obrigatório por cena antes de aprovar para video-gen.</p>
+              <div class="overflow-x-auto">
+                <table class="text-xs w-full border-collapse">
+                  <thead>
+                    <tr class="text-purple-300 border-b border-[#263147]">
+                      <th class="p-2 text-left">Critério</th><th class="p-2 text-left">Pergunta</th><th class="p-2 text-left">Ação se Falhar</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-slate-300 divide-y divide-[#263147]">
+                    <tr><td class="p-2 font-bold">Necessidade dramática</td><td class="p-2">Esta cena move o protagonista em direção/away do objetivo?</td><td class="p-2">Cortar ou fundir</td></tr>
+                    <tr><td class="p-2 font-bold">Voz do personagem</td><td class="p-2">Falaria EXATAMENTE assim? Vocabulário, ritmo, evasões, ironia?</td><td class="p-2">Reescrever falas</td></tr>
+                    <tr><td class="p-2 font-bold">Verdade emocional</td><td class="p-2">Beat emocional é ganho ou forçado?</td><td class="p-2">Adicionar setup/antecedente</td></tr>
+                    <tr><td class="p-2 font-bold">Armadilhas continuidade</td><td class="p-2">Props, wardrobe, knowledge state, feridas, posição física batem?</td><td class="p-2">Corrigir</td></tr>
+                    <tr><td class="p-2 font-bold">Subtexto</td><td class="p-2">Diálogo diz o que NÃO está sendo dito?</td><td class="p-2">Camadas de negação/evitação</td></tr>
+                    <tr><td class="p-2 font-bold">Pacing</td><td class="p-2">Entrada tardia, saída cedo? Beats de silêncio/resposta?</td><td class="p-2">Aparar</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-xs text-slate-400 mt-3">Output: Cena corrigida + log de mudanças-chave (para rastreabilidade produção).</p>
+              <button type="button" onclick="goToMod(2); showToast('Abra o Módulo 02 → Revisão do Roteiro para Story Doctor automatizado')" class="text-xs bg-purple-600 hover:bg-purple-500 text-white font-bold px-3 py-1.5 rounded-lg transition cursor-pointer mt-2">Ir para Revisão Automatizada (Módulo 02)</button>
+            </div>
+          </div>
+
+          <!-- Video Prompts -->
+          <div id="tab-videoprompts" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border-2 border-emerald-500/50 rounded-xl p-4">
+              <h3 class="text-sm font-bold text-emerald-300 mb-2">🎬 Tradução Audiovisual — Specs + Video Prompts (Etapa 4)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3">Para cada cena <strong>aprovada</strong> pelo Story Doctor.</p>
+              <div class="space-y-3 mb-3">
+                <div class="bg-[#1a2234] border border-emerald-500/30 rounded-lg p-3">
+                  <p class="text-xs font-bold text-emerald-400 mb-1">4.1 Shot List Técnico</p>
+                  <table class="text-xs w-full border-collapse">
+                    <thead><tr class="text-emerald-300 border-b border-[#263147]"><th class="p-1 text-left">Cena</th><th class="p-1 text-left">Shot</th><th class="p-1 text-left">Tipo</th><th class="p-1 text-left">Lente/Mov</th><th class="p-1 text-left">Duração</th><th class="p-1 text-left">Detalhe</th></tr></thead>
+                    <tbody class="text-slate-300 divide-y divide-[#263147]">
+                      <tr><td class="p-1">1</td><td class="p-1">1</td><td class="p-1">WS</td><td class="p-1">24mm static</td><td class="p-1">3s</td><td class="p-1">Fachada prédio, chuva neon</td></tr>
+                      <tr><td class="p-1">1</td><td class="p-1">2</td><td class="p-1">MCU</td><td class="p-1">50mm slow push</td><td class="p-1">4s</td><td class="p-1">Protagonista vê envelope</td></tr>
+                      <tr><td class="p-1">1</td><td class="p-1">3</td><td class="p-1">ECU</td><td class="p-1">100mm macro</td><td class="p-1">2s</td><td class="p-1">Mão treme abre carta</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="bg-[#1a2234] border border-emerald-500/30 rounded-lg p-3">
+                  <p class="text-xs font-bold text-emerald-400 mb-1">4.4 Video Generation Prompt (formato padrão)</p>
+                  <pre class="text-[10px] text-slate-300 bg-[#0d121c] p-2 rounded overflow-x-auto whitespace-pre-wrap"><code>POSITIVE: [subject action] [camera] [lighting] [color palette] [character anchors] [mood]
+NEGATIVE: text, watermark, signature, title, credits, ui, hud, subtitles, logo, blurry, low quality, distorted anatomy, extra limbs, morphing faces, inconsistent clothing, floating objects
+ASPECT: 16:9 | 2.39:1 | 9:16
+DURATION: [segundos]
+SEED: [fixed para continuidade]</code></pre>
+                </div>
+                <div class="bg-[#1a2234] border border-emerald-500/30 rounded-lg p-3">
+                  <p class="text-xs font-bold text-emerald-400 mb-1">Anchors de Continuidade (Obrigatórios)</p>
+                  <ul class="text-xs text-slate-300 list-disc list-inside space-y-1">
+                    <li>Personagem: cabelo, olhos, rosto, wardrobe base, marcas distintas</li>
+                    <li>Cenário: props fixos, iluminação prática, time-of-day consistente</li>
+                    <li>Estilo: modelo/engine fixo, LoRA/embedding, LUT/color grade</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onclick="goToMod(7); showToast('Abra o Módulo 07 → Scene Builder para prompts prontos')" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">Ir para Scene Builder (Módulo 07)</button>
+                <button type="button" onclick="goToMod(4); showToast('Abra o Módulo 04 → Environment Studio para iluminação e cenários')" class="text-xs bg-[#1a2234] hover:border-emerald-500 text-emerald-300 border border-emerald-500/40 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">Environment Studio (Módulo 04)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Continuidade -->
+          <div id="tab-continuidade" class="cmp-tab-panel hidden">
+            <div class="bg-[#0d121c] border-2 border-amber-500/50 rounded-xl p-4">
+              <h3 class="text-sm font-bold text-amber-300 mb-2">📋 Continuidade Cross-Takes/Episódios — Bíblia Viva (Etapa 5)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-3">Template YAML obrigatório. Carregar e atualizar a cada cena/episódio aprovado.</p>
+              <pre class="text-[10px] text-slate-300 bg-[#080b11] p-3 rounded overflow-x-auto whitespace-pre-wrap"><code>project:
+  title: "NOME DO PROJETO"
+  format: "[Curta / Longa / Série / Comercial]"
+  genre_tone: "Drama psicológico / Thriller / Comédia dramática"
+  logline: "Protagonista + objetivo + obstáculo + stakes"
+  theme: "Frase temática central"
+
+style_lock:
+  video_model: "seedance-2"
+  character_loras: [{name: "protagonista", path: "loras/char_v1.safetensors", weight: 0.8, trigger: "char_name"}]
+  color_grade_lut: "teal_amber_noir.cube"
+  color_palette_hex: ["#0f0f1a", "#1a1a2e", "#e8a87c", "#c0392b"]
+  aspect_ratio: "16:9"
+  default_duration: 6
+  camera_style: "static / slow push / handheld"
+  lighting_approach: "practical motivated / chiaroscuro"
+
+characters:
+  - id: "protagonist"
+    name: "Nome"
+    physical_anchors:
+      hair: "cor, corte, comprimento, textura"
+      eyes: "cor, formato"
+      face: "formato, marcas, cicatrizes"
+      distinguishing: "cicatriz, tatuagem, sinal"
+    wardrobe_base: [{item: "camiseta", description: "preta lisa", scenes: "Ep 1-3"}]
+    props_signature: [{prop: "anel", meaning: "ghost anchor", state: "clean → scratched → pocketed"}]
+    ghost_wound: "Evento passado"
+    lie_believed: "Crença limitante"
+    need_unconscious: "O que precisa curar"
+    secret: "Nunca revelado"
+    voice_profile: {vocabulary: "...", rhythm: "...", evasions: "...", irony: "...", tics: "..."}
+    current_state: {emotional: "...", physical: "...", knowledge: "...", objective: "..."}
+
+locations:
+  - id: "loc_1"
+    name: "Cenário Principal"
+    layout_fixed: "descrição espacial"
+    practical_lighting: "janela, lâmpada, TV"
+    scene_variations: [{scene: "Cena 1", time: "NIGHT", lighting: "streetlight through blinds"}]
+
+emotional_beats:
+  - episode_scene: "Ep 1 / Cena 1"
+    character: "protagonist"
+    entry_state: "controladora, isolada"
+    beat_event: "descobre segredo"
+    exit_state: "ilusão quebrada"
+    payoff_planted: "setup para Cena 5"
+
+props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code></pre>
+              <button type="button" onclick="goToMod(8); showToast('Abra o Módulo 08 → Continuity Manager para tabela interativa')" class="text-xs bg-amber-600 hover:bg-amber-500 text-white font-bold px-3 py-1.5 rounded-lg transition cursor-pointer mt-2">Ir para Continuity Manager (Módulo 08)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-[#263147]">
+          <span class="text-xs text-slate-400">Módulo 00 de 08 · Fundação teórica do método Doc Comparato (Da Criação ao Roteiro, Summus 2009)</span>
+          <button type="button" onclick="goToMod(1)" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+            Ir para 01 · Story Builder →
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- =========================================================
          MÓDULO 01: STORY BUILDER (COM AJUDA COM IA EM TODOS OS CAMPOS)
@@ -702,6 +1078,39 @@
                   ✨ Ajuda com IA
                 </button>
               </div>
+            </div>
+
+            <div>
+              <label for="edAudioDesign" class="block text-xs font-bold text-slate-400 uppercase mb-1">Desenho de Som e Ambiência (POP-CIN-001 · Camada 3)</label>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-start gap-2">
+                <textarea id="edAudioDesign" rows="2" onchange="saveSceneEdits()" placeholder="Ambiência, efeitos e cues deste take — sem música durante narração em off" class="flex-1 bg-[#0d121c] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none"></textarea>
+                <button type="button" onclick="aiAssistSceneField('edAudioDesign')" class="shrink-0 bg-purple-600/25 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/50 font-bold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
+                  ✨ Ajuda com IA
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[#263147] bg-[#0d121c] p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Controle de Qualidade do Take</span>
+                <span class="text-[10px] text-slate-500">POP-CIN-001 §4</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="edQcStatus" class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Classificação</label>
+                  <select id="edQcStatus" onchange="onQcStatusChange()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-emerald-500 text-slate-100 rounded-lg px-3 py-2 text-xs sm:text-sm outline-none">
+                    <option value="pending">⏳ Pendente</option>
+                    <option value="approved">🔒 Aprovado</option>
+                    <option value="retake">♻️ Refazer plano</option>
+                    <option value="rework_bible">📕 Revisar continuidade</option>
+                  </select>
+                </div>
+                <div id="edQcReasonWrap">
+                  <label for="edQcReason" class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Motivo (reason_code)</label>
+                  <select id="edQcReason" onchange="saveSceneEdits()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-emerald-500 text-slate-100 rounded-lg px-3 py-2 text-xs sm:text-sm outline-none"></select>
+                </div>
+              </div>
+              <input type="text" id="edQcNotes" onchange="saveSceneEdits()" placeholder="Nota de auditoria do take (opcional)" class="w-full bg-[#1a2234] border border-[#263147] focus:border-emerald-500 text-slate-100 rounded-lg px-3 py-2 text-xs sm:text-sm outline-none" />
             </div>
           </div>
         </div>
@@ -1115,11 +1524,27 @@
           </table>
         </div>
 
+        <div class="mt-5 rounded-xl border border-[#263147] bg-[#131926] p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#263147] pb-2.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">🛡️ Pré-execução · <span class="text-amber-400">POP-CIN-001</span></span>
+            <span id="popCinSummary" class="text-[11px] font-bold px-2 py-0.5 rounded-full border border-[#263147] bg-[#1a2234] text-slate-400">—</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">
+            Confere, antes de gerar, os conflitos que o padrão bloqueia: modo de fala sem personagem ativo,
+            fala sem texto, plano estático contra a regra do estúdio, duração fora de 4–10 s e narração competindo com música.
+            É a mesma checagem que o servidor faz em <code>mode: "validate"</code>.
+          </p>
+          <ul id="popCinIssues" aria-live="polite" class="mt-2 space-y-1 text-xs"></ul>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-[#263147]">
           <button type="button" onclick="goToMod(7)" class="bg-[#1a2234] hover:border-amber-500 text-slate-200 border border-[#263147] font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl transition cursor-pointer">
             ← Voltar para 07 · Scene Builder
           </button>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportPopCinJson()" title="Schema POP-CIN-001 em três camadas, pronto para o back-end" class="bg-[#1a2234] hover:border-purple-400 text-purple-200 border border-purple-500/40 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition cursor-pointer">
+              🛡️ POP-CIN-001 (JSON)
+            </button>
             <button type="button" onclick="exportFullProductionTxt()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-lg cursor-pointer">
               📥 Baixar Dossiê Completo (.TXT)
             </button>
@@ -1429,6 +1854,60 @@
       return "setup and conflict happen in late afternoon cool dusk shade with bluish-grey shadows; climax and resolution happen at dawn under a low golden sun with warm golden light and glowing air particles.";
     }
 
+    /* =========================================================
+       MÓDULO 00 — FUNÇÕES DO MÉTODO COMPARATO
+       ========================================================= */
+    function showComparatoTab(tabId) {
+      document.querySelectorAll('.cmp-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.cmp-tab').forEach(b => {
+        b.classList.remove('bg-amber-500/15', 'border-amber-500/30', 'text-amber-300');
+        b.classList.add('text-slate-300', 'hover:bg-[#1a2234]');
+      });
+      const activeBtn = document.querySelector('.cmp-tab[onclick*="' + tabId + '"]');
+      if (activeBtn) {
+        activeBtn.classList.add('bg-amber-500/15', 'border-amber-500/30', 'text-amber-300');
+        activeBtn.classList.remove('text-slate-300', 'hover:bg-[#1a2234]');
+      }
+    }
+
+    // Preencher Story Builder (Módulo 01) a partir do Método
+    function prefillStoryBuilderFromMethod(source) {
+      if (source === 'ideia') {
+        // Ideia → Premissa: usar título como ponto de partida
+        const title = document.getElementById('sbTitle').value;
+        if (title) {
+          document.getElementById('authorBrief').value = `A partir da ideia "${title}", quero um filme que explore a curiosidade infantil, a força da imaginação e o respeito às diferenças. A protagonista descobre que seu desenho ganha vida quando ela acredita nele. Tom: encantamento, não melodrama.`;
+          showToast('✨ Briefing do Autor preenchido com base na Ideia (Cap. 3)');
+        }
+      } else if (source === 'conflito') {
+        document.getElementById('qObstacle').value = 'A dúvida externa (o menino debocha) encontra a insegurança interna (medo de não ser levada a sério). O conflito é interpessoal + interno — irreconciliável sem transformação da protagonista.';
+        document.getElementById('qAction').value = 'Belinha mantém a calma, não revida o deboche, e usa sua flauta como extensão da imaginação. A ação nasce da necessidade (acreditar), não do defeito (provar).';
+        showToast('✨ Perguntas 2 e 3 preenchidas com base no Conflito (Cap. 4)');
+      }
+      refreshAll();
+    }
+
+    // Preencher Character Studio (Módulo 03) a partir do Método
+    function prefillCharacterStudioFromMethod() {
+      document.getElementById('csHero').value = 'Belinha: a Brazilian girl of about six years old, with voluminous reddish-brown curly hair, light freckles on cheeks and nose, thick sculpted eyebrows, large warm brown eyes; wearing a plain cream puff-sleeve blouse with a simple collar, a plain forest-green pinafore dress with no polka dots, no pattern and no print, plain cream socks and plain green Mary Jane shoes; natural warm skin; always the same plain green dress. Her voice, always the same: a six-year-old Brazilian girl\'s voice, light, clear, soft and calm; she never raises her voice. GHOST: aos 4 anos, viu o avô parar de desenhar porque "ninguém ligava". MENTIRA: "Meus desenhos não valem nada se ninguém ver." NECESSIDADE: Confiar na própria imaginação sem validação externa.';
+      document.getElementById('csRival').value = 'Menino: a Brazilian boy of about twelve years old, lean, short messy black hair, thick eyebrows, brown eyes, wearing a plain faded blue t-shirt with no print and no logo, plain dark shorts, and plain worn flip-flops; natural warm tan skin. His voice: a twelve-year-old boy\'s voice, slightly raspy, loud and mocking in the conflict, quiet and humble in the resolution. GHOST: irmão mais velho sempre "certo", ele aprendeu que duvidar = proteger. MENTIRA: "Imaginação é perda de tempo." NECESSIDADE: Aprender a respeitar o invisível.';
+      document.getElementById('csMagic').value = 'The sketchbook is an old worn brown leather notebook with blank pages inside and a rough pencil drawing of a small red bird, with no text, no letters and no numbers anywhere; the bamboo flute is plain with no markings; the Uirapuru bird is a small vibrant crimson-red Amazonian songbird emerging with a warm golden glow.';
+      showToast('✨ Character Studio preenchido com fichas baseadas no Método Comparato (Cap. 5)');
+      refreshAll();
+    }
+
+    // Preencher Script Builder (Módulo 02) a partir do Método
+    function prefillScriptBuilderFromMethod() {
+      showToast('✨ Estrutura de 3 Atos aplicada — abra Módulo 02 para ver os beats (Cap. 6)');
+      // A estrutura já está nas cenas BELINHA_SCENES
+    }
+
+    // Inicializar Módulo 00 ao carregar
+    document.addEventListener('DOMContentLoaded', function() {
+      showComparatoTab('panorama');
+    });
+
     function loadBelinhaPreset() {
       scenes = JSON.parse(JSON.stringify(BELINHA_SCENES)).map(ensureScenePlace);
       selectedSceneIdx = 0;
@@ -1532,10 +2011,14 @@
 
     function toggleSceneLock() {
       const idx = parseInt(document.getElementById('scSceneSelect').value, 10) || 0;
-      if (!scenes[idx]) return;
-      scenes[idx].locked = !scenes[idx].locked;
+      const sc = scenes[idx];
+      if (!sc) return;
+      sc.locked = !sc.locked;
+      // O QC é a fonte da verdade: travar = aprovar o take (§4 approved).
+      sc.qcStatus = sc.locked ? 'approved' : 'pending';
+      if (!sc.locked) { sc.qcReason = ''; sc.qcNotes = ''; }
       refreshAll();
-      showToast(scenes[idx].locked ? `🔒 ${scenes[idx].title} aprovada e travada!` : `🔓 ${scenes[idx].title} destravada.`);
+      showToast(sc.locked ? `🔒 ${sc.title} aprovada e travada!` : `🔓 ${sc.title} destravada.`);
     }
 
     /* ------------------------------------------------------------
@@ -2088,6 +2571,52 @@
       document.getElementById('edSpeechType').value = sc.speechType;
       document.getElementById('edDialogue').value = sc.dialogue;
       document.getElementById('edNextHook').value = sc.nextHook;
+      document.getElementById('edAudioDesign').value = sc.audioDesign || '';
+      syncQcFields(sc);
+    }
+
+    // O motivo só faz sentido quando o take foi reprovado: pendente/aprovado
+    // não têm reason_code, e mostrar o campo vazio confunde o autor.
+    function syncQcFields(sc) {
+      const statusEl = document.getElementById('edQcStatus');
+      const reasonEl = document.getElementById('edQcReason');
+      const notesEl = document.getElementById('edQcNotes');
+      const wrap = document.getElementById('edQcReasonWrap');
+      if (!statusEl || !reasonEl) return;
+
+      statusEl.value = qcStatusOf(sc);
+      if (!reasonEl.options.length) {
+        QC_REASONS.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.code;
+          opt.textContent = r.label;
+          reasonEl.appendChild(opt);
+        });
+      }
+      reasonEl.value = String((sc && sc.qcReason) || '');
+      if (notesEl) notesEl.value = (sc && sc.qcNotes) || '';
+      const needsReason = statusEl.value === 'retake' || statusEl.value === 'rework_bible';
+      if (wrap) wrap.style.display = needsReason ? '' : 'none';
+      notesEl && notesEl.parentElement && (notesEl.style.display = needsReason ? '' : 'none');
+    }
+
+    // Classificação de QC (§4): aprovado segue para montagem, retake refaz só
+    // este plano, rework_bible manda revisar a camada (luz, figurino, câmara).
+    function onQcStatusChange() {
+      const sc = scenes[selectedSceneIdx];
+      if (!sc) return;
+      const status = document.getElementById('edQcStatus').value;
+      const needsReason = status === 'retake' || status === 'rework_bible';
+      if (!needsReason) {
+        sc.qcReason = '';
+        if (document.getElementById('edQcNotes')) document.getElementById('edQcNotes').value = '';
+        sc.qcNotes = '';
+      }
+      // Aprovar pelo QC trava a cena (o 🔒 é o mesmo estado, não um segundo).
+      sc.locked = status === 'approved';
+      saveSceneEdits();
+      refreshAll();
+      showToast('QC do take: ' + (QC_STATUSES[status] || {}).label + '.');
     }
 
     function saveSceneEdits() {
@@ -2103,6 +2632,14 @@
       sc.speechType = document.getElementById('edSpeechType').value;
       sc.dialogue = document.getElementById('edDialogue').value;
       sc.nextHook = document.getElementById('edNextHook').value;
+      sc.audioDesign = document.getElementById('edAudioDesign').value;
+      sc.qcStatus = document.getElementById('edQcStatus').value;
+      // reason_code só existe em retake/rework_bible (§4). Aprovado ou
+      // pendente não carrega motivo — nem o que ficou no <select>.
+      const needsReason = sc.qcStatus === 'retake' || sc.qcStatus === 'rework_bible';
+      sc.qcReason = needsReason ? document.getElementById('edQcReason').value : '';
+      sc.qcNotes = needsReason ? document.getElementById('edQcNotes').value : '';
+      sc.locked = sc.qcStatus === 'approved';
       refreshAll();
     }
 
@@ -2114,7 +2651,8 @@
         prevContext: prevHook, action: "Descreva a ação física que justifica a próxima cena.",
         speaker: "Belinha", speechType: "Diálogo em cena", dialogue: "Escreva a fala aqui.",
         place: "", framing: "medium shot", cameraMove: "smooth cinematic camera movement",
-        emotion: "Atenção e continuidade", nextHook: "Gancho para a próxima cena.", locked: false
+        emotion: "Atenção e continuidade", nextHook: "Gancho para a próxima cena.",
+        audioDesign: "", qcStatus: "pending", qcReason: "", qcNotes: "", locked: false
       });
       selectedSceneIdx = scenes.length - 1;
       refreshAll();
@@ -2236,6 +2774,234 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
       const envRules = document.getElementById('envRules').value.trim();
 
       return `This film is ${styleDesc} Broad feature-animation acting: strong readable poses, big eyebrow moves, eye rolls, laughs, jaws dropping, a small anticipation before every gesture. Camera: every shot moves (push-in, tracking, circling or rise); no shot is static, and no take starts or ends on a static shot. Colour rule for the whole film: ${lightRule} Objects & Elements: ${csMagic} Characters, identical in every shot: ${csHero} ${csRival} Speech rule: the characters say only the words written in quotation marks, in Brazilian Portuguese with a Brazilian accent, never European Portuguese, exactly as written, every word clear, nothing added and nothing left out. No line starts after the twelfth second, and there is half a second of silence at the beginning and end of each take. A laugh is not a word, and nobody ever laughs and speaks at the same time. Only the character named in frame moves the mouth, in exact lip sync; everyone else keeps the mouth closed. Attached images: model sheets are identity references only and must never appear on screen (no sheet layout, panels, split screen or grey background); every shot is one full-frame picture inside the place of the take. Nothing violent happens: nobody is hit or pushed, no blood, no wounds. ${envRules}`;
+    }
+
+    /* ------------------------------------------------------------
+       POP-CIN-001 — CONTRATO DE DADOS PARA O BACK-END
+
+       O roteiro da tela vira o schema do padrão em três camadas. É o
+       mesmo objeto que o servidor valida (mode: "validate"), então o
+       que o autor vê no painel é exatamente o que o gerador recebe.
+       ------------------------------------------------------------ */
+    // A regra de luz do estúdio já está escrita em dois tempos (montagem e
+    // clímax). Se ela vier de campo livre, o mesmo texto vale para os três.
+    function lightingArcByAct() {
+      const rule = getLightingRuleText();
+      const parts = String(rule || '').split(/;\s*/).filter(Boolean);
+      const early = parts[0] || rule;
+      const late = parts.slice(1).join('; ') || early;
+      return { act_1: early, act_2: early, act_3: late };
+    }
+
+    function characterNames() {
+      const seen = [];
+      scenes.forEach(sc => {
+        const name = String(sc.speaker || '').trim();
+        if (!name || /sem fala|none/i.test(name)) return;
+        if (!seen.includes(name)) seen.push(name);
+      });
+      return seen;
+    }
+
+    function buildPopCinProject() {
+      const styleEl = document.getElementById('sbStyle');
+      const styleName = styleEl && styleEl.selectedOptions[0]
+        ? styleEl.selectedOptions[0].textContent.replace(/^\W+/, '').trim()
+        : '';
+      const names = characterNames();
+      const envMood = fieldVal('envMood');
+      const envRules = fieldVal('envRules');
+      const plan = filmPlan();
+
+      return {
+        sop_code: SOP_CODE,
+        sop_version: SOP_VERSION,
+        project: {
+          id: projectSlug(fieldVal('sbTitle')),
+          title: fieldVal('sbTitle'),
+          version: 'v1.0',
+          language: 'pt-BR',
+          default_duration_sec: plan.secondsPerScene,
+          layer_1_studio: {
+            visual_style: styleName,
+            camera_rule: 'Toda cena tem movimento de câmera declarado: nenhum plano é estático, e nenhum take começa ou termina parado.',
+            audio_lip_sync_rule: 'Só o personagem ativo move a boca. Fala em pt-BR, exatamente o texto escrito, terminando antes do segundo 12, com 0,5 s de silêncio no início e no fim. Narração em off não gera lip-sync e não compete com música.',
+            safety_and_no_text_rule: ['Nada de texto, letras, placas, legendas, marcas d\'água ou logos; model sheets são referência de identidade e nunca aparecem em quadro; nada de violência.', envRules].filter(Boolean).join(' ')
+          },
+          layer_2_show_bible: {
+            premise: [
+              fieldVal('qWhoDesire'),
+              fieldVal('qObstacle'),
+              fieldVal('qAction'),
+              fieldVal('qChange')
+            ].filter(Boolean).join(' '),
+            lighting_by_act: lightingArcByAct(),
+            characters: [
+              {
+                name: names[0] || 'Protagonista',
+                role: 'protagonista',
+                visual_identity: fieldVal('csHero'),
+                wardrobe_and_footwear: fieldVal('csHero'),
+                voice_profile: 'pt-BR, timbre natural e expressivo'
+              },
+              {
+                name: names[1] || 'Antagonista',
+                role: 'antagonista',
+                visual_identity: fieldVal('csRival'),
+                wardrobe_and_footwear: fieldVal('csRival'),
+                voice_profile: 'pt-BR, timbre próprio e distinto do protagonista'
+              }
+            ],
+            recurring_motifs: String(fieldVal('csMagic') || '')
+              .split(/[,;]/).map(s => s.trim()).filter(Boolean)
+          }
+        },
+        layer_3_shots: scenes.map((sc, i) => {
+          const mode = speechModeOf(sc);
+          return {
+            scene_code: sceneCode(i),
+            title: String(sc.title || '').replace(/^Cena \d+ — /, ''),
+            act: parseInt(String(sc.act || '').replace(/\D+/g, ''), 10) || 1,
+            timecode: sc.time,
+            duration_sec: sceneDurationSec(sc),
+            prev_frame_hook: sc.prevContext || '',
+            location_and_lighting: [scenePlacePrompt(sc), envMood].filter(Boolean).join(' · '),
+            camera_framing_and_movement: [sc.framing, sc.cameraMove].filter(Boolean).join(', '),
+            active_character: mode === 'NONE' ? null : (sc.speaker || null),
+            speech_mode: mode,
+            emotion_and_action: [sc.emotion, sc.action].filter(Boolean).join(' — '),
+            script_line_pt_br: mode === 'NONE' ? null : (sc.dialogue || null),
+            audio_design: sc.audioDesign || '',
+            next_frame_hook: sc.nextHook || '',
+            qc: {
+              status: qcStatusOf(sc),
+              reason_code: sc.qcReason || null,
+              notes: sc.qcNotes || ''
+            }
+          };
+        })
+      };
+    }
+
+    // Mesmas regras do servidor (ai.js). Roda aqui também para o autor ver o
+    // conflito na hora, sem chamar modelo e sem gastar cota.
+    const SOP_STATIC_CAMERA_RE = /\b(static|still|locked[\s-]*off|fixed|tripod\s*lock|sem movimento|est[aá]tic[oa])\b/i;
+    const SOP_MUSIC_RE = /\b(m[uú]sica|music|trilha|score)\b/i;
+
+    function validatePopCinProject(project) {
+      const p = project || {};
+      const studio = (p.project && p.project.layer_1_studio) || p.layer_1_studio || {};
+      const shots = Array.isArray(p.layer_3_shots) ? p.layer_3_shots : [];
+      const requiresMovement = /movement|move|movimento|nunca est[aá]tic|never static|no shot is static/i.test(String(studio.camera_rule || ''));
+      const issues = [];
+      const add = (shot, code, severity, message) => issues.push({
+        scene_code: shot ? shot.scene_code : null, reason_code: code, severity, message
+      });
+
+      if (!shots.length) {
+        add(null, 'empty_project', 'error', 'O roteiro ainda não tem planos para validar.');
+        return { valid: false, issues, counts: { total: 0, error: 1, warn: 0, info: 0 } };
+      }
+
+      shots.forEach((s, i) => {
+        const mode = s.speech_mode;
+        const active = String(s.active_character || '').trim();
+        const line = String(s.script_line_pt_br || '').trim();
+        const dur = Number(s.duration_sec) || 0;
+
+        if (mode === 'SPOKEN_DIALOGUE' && !active) {
+          add(s, 'lip_sync', 'error', 'Fala em cena sem personagem ativo — só um personagem pode mover os lábios.');
+        }
+        if (mode !== 'NONE' && (!line || /^\(sem fala\)$/i.test(line))) {
+          add(s, 'missing_line', 'error', 'Cena ' + (mode === 'VOICE_OVER' ? 'com narração' : 'com fala') + ' sem o texto literal em pt-BR.');
+        }
+        if (mode === 'NONE' && line && !/^\(sem fala\)$/i.test(line)) {
+          add(s, 'stray_line', 'warn', 'Cena marcada “Sem fala” ainda tem texto — escolha: muda o modo ou tira a fala.');
+        }
+        if (mode === 'VOICE_OVER' && SOP_MUSIC_RE.test(String(s.audio_design || ''))) {
+          add(s, 'audio_bleed', 'warn', 'Narração em off com música no desenho de som — a locução precisa vir limpa.');
+        }
+        if (requiresMovement && (!String(s.camera_framing_and_movement || '').trim() || SOP_STATIC_CAMERA_RE.test(String(s.camera_framing_and_movement || '')))) {
+          add(s, 'camera_static', 'error', 'A regra do estúdio exige movimento: este take está estático ou sem movimento declarado.');
+        }
+        if (dur && (dur < 4 || dur > 10)) {
+          add(s, 'duration_out_of_range', dur > 10 ? 'error' : 'warn', 'Take de ' + dur + 's — a decupagem para IA pede 4 a 10 segundos.');
+        }
+        if (!String(s.emotion_and_action || '').trim()) {
+          add(s, 'empty_action', 'warn', 'Take sem ação física declarada.');
+        }
+        if (i < shots.length - 1 && !String(s.next_frame_hook || '').trim()) {
+          add(s, 'missing_hook', 'info', 'Sem gancho final: a cena seguinte começa do nada.');
+        }
+      });
+
+      const counts = { total: shots.length, error: 0, warn: 0, info: 0 };
+      issues.forEach(it => { counts[it.severity] = (counts[it.severity] || 0) + 1; });
+      return { valid: counts.error === 0, issues, counts };
+    }
+
+    function sceneIndexFromCode(code) {
+      const n = parseInt(String(code || '').replace(/\D+/g, ''), 10);
+      return Number.isFinite(n) && n > 0 ? n - 1 : -1;
+    }
+
+    function renderPopCinValidation() {
+      const summary = document.getElementById('popCinSummary');
+      const list = document.getElementById('popCinIssues');
+      if (!summary || !list) return;
+
+      const result = validatePopCinProject(buildPopCinProject());
+      list.innerHTML = '';
+
+      if (result.valid && !result.issues.length) {
+        summary.textContent = '✅ Pronto para gerar';
+        summary.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+        const li = document.createElement('li');
+        li.className = 'px-1 py-1 text-slate-400';
+        li.textContent = 'Nenhum conflito entre modo de fala, personagem ativo, câmara, duração ou gancho de continuidade.';
+        list.appendChild(li);
+        return;
+      }
+
+      const { counts } = result;
+      summary.textContent = counts.error
+        ? counts.error + (counts.error === 1 ? ' bloqueio' : ' bloqueios')
+        : counts.warn + (counts.warn === 1 ? ' aviso' : ' avisos');
+      summary.className = counts.error
+        ? 'text-[11px] font-bold px-2 py-0.5 rounded-full border border-red-500/40 bg-red-500/15 text-red-300'
+        : 'text-[11px] font-bold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-300';
+
+      result.issues.slice(0, 12).forEach(issue => {
+        const li = document.createElement('li');
+        li.className = 'flex flex-wrap items-center gap-1.5 px-1 py-1';
+        const icon = issue.severity === 'error' ? '⛔' : issue.severity === 'warn' ? '⚠️' : 'ℹ️';
+        const code = issue.scene_code ? `<span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-[#1a2234] border border-[#263147] text-slate-300">${issue.scene_code}</span>` : '';
+        const reason = `<span class="font-mono-code text-[10px] text-slate-500">${issue.reason_code}</span>`;
+        li.innerHTML = `<span class="shrink-0">${icon}</span>${code}<span class="text-slate-200">${escapeHtml(issue.message)}</span>${reason}`;
+
+        const idx = sceneIndexFromCode(issue.scene_code);
+        if (idx >= 0 && idx < scenes.length) {
+          const go = document.createElement('button');
+          go.type = 'button';
+          go.className = 'shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] px-2 py-0.5 rounded-md transition cursor-pointer';
+          go.textContent = 'Ir para a cena';
+          go.onclick = () => { goToMod(2); gotoScene(idx); };
+          li.appendChild(go);
+        }
+        list.appendChild(li);
+      });
+    }
+
+    function exportPopCinJson() {
+      const data = buildPopCinProject();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = SOP_CODE.toLowerCase() + '-' + projectSlug(data.project.title) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('⬇️ Projeto exportado no schema ' + SOP_CODE + '!');
     }
 
     /* ------------------------------------------------------------
@@ -2518,32 +3284,38 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
       const envRules = document.getElementById('envRules').value.trim();
       const soundNote = document.getElementById('scSoundNote').value.trim();
 
-      const speechBlock = sc.speechType === 'Sem fala'
-        ? `NO SPOKEN DIALOGUE: only environmental sound and magical audio cues.`
-        : sc.speechType === 'Narração em 1ª pessoa'
-          ? `VOICE-OVER NARRATION (Brazilian Portuguese): "${sc.dialogue}" Calm, expressive first-person narration, natural pacing and emotion.`
-          : `SPOKEN DIALOGUE (Brazilian Portuguese): "${sc.dialogue}" Natural expressive acting, accurate lip synchronization, believable pauses and facial expressions. Only the active character speaks.`;
+      // Camada 3 do POP-CIN-001: o plano é declarado por modo de fala,
+      // personagem ativo, ação, câmara, lugar/luz, som e gancho. O enum vai
+      // explícito no prompt porque é ele que governa o lip-sync no gerador.
+      const speechMode = speechModeOf(sc);
+      const speechBlock = speechMode === 'NONE'
+        ? `SPEECH MODE: NONE — no spoken dialogue. Only ambience and the audio cues below. Nobody moves the mouth.`
+        : speechMode === 'VOICE_OVER'
+          ? `SPEECH MODE: VOICE_OVER — narration in Brazilian Portuguese, off-screen: "${sc.dialogue}" The character on screen does NOT move the mouth. No music under the narration.`
+          : `SPEECH MODE: SPOKEN_DIALOGUE — Brazilian Portuguese, in scene: "${sc.dialogue}" Only ${sc.speaker || 'the active character'} moves the mouth, in exact lip sync; everyone else keeps the mouth closed. The line finishes before the twelfth second, with half a second of silence at the start and end.`;
+
+      const audioDesign = String(sc.audioDesign || '').trim() || soundNote;
 
       return `${baseText}Create a ${sc.time} cinematic animated scene (${sc.title} — ${sc.act}).
 
-PREVIOUS SCENE CONTEXT: ${sc.prevContext}
+PREVIOUS SCENE CONTEXT (start from the last frame of the previous take): ${sc.prevContext}
+
+${speechBlock}
 
 ACTIVE CHARACTER: ${sc.speaker}
 EMOTIONAL STATE: ${sc.emotion}
 PHYSICAL ACTION: ${sc.action}
 
-${speechBlock}
-
 CAMERA: ${sc.framing}, ${sc.cameraMove}.
-SCENE PLACE (where THIS action happens — build the place from what the character is doing, never reuse a generic background): ${scenePlacePrompt(sc)}
-ENVIRONMENT LIGHTING: ${envMood}
-SOUND: ${soundNote}.
+LOCATION & LIGHTING (where THIS action happens — build the place from what the character is doing, never reuse a generic background): ${scenePlacePrompt(sc)}
+ATMOSPHERE LIGHT: ${envMood}
+AUDIO DESIGN (ambience, sound effects, cues): ${audioDesign}.
 
-REFERENCE IMAGES: Preserve the exact character model sheets, environment, clothing, proportions and visual style. Use the previous scene's final frame as the starting continuity reference.
+REFERENCE IMAGES: Preserve the exact character model sheets, environment, clothing, proportions and visual style. Use the previous scene's final frame as the starting continuity reference. Reference sheets are identity guides only and never appear in frame.
 
-FINAL FRAME: ${sc.nextHook}
+NEXT FRAME HOOK (the last frame of this take, and the first frame of the next): ${sc.nextHook}
 
-Maintain spatial and temporal continuity. ${envRules}`;
+Keep wardrobe, footwear and props identical to the base sheet unless the action shows the change. ${envRules}`;
     }
 
     function updateSceneBuilderOutput() {
@@ -2598,7 +3370,7 @@ Maintain spatial and temporal continuity. ${envRules}`;
         tr.innerHTML = `
           <td class="p-3 align-top"><strong class="text-white">${sc.title}</strong><br><span class="text-slate-400">${sc.act}</span></td>
           <td class="p-3 align-top whitespace-nowrap">${sc.time}</td>
-          <td class="p-3 align-top whitespace-nowrap">${sc.locked ? '<span class="text-emerald-400 font-bold">🔒 Aprovada</span>' : '<span class="text-amber-400">⏳ Pendente</span>'}</td>
+          <td class="p-3 align-top whitespace-nowrap">${qcStatusCell(sc)}</td>
           <td class="p-3 align-top min-w-[220px]">${placeBadge}<br><span class="text-slate-300">${scenePlacePrompt(sc)}</span></td>
           <td class="p-3 align-top">${initRef}<br><span class="text-slate-400">Contexto: ${sc.prevContext}</span></td>
           <td class="p-3 align-top">${sc.action}<br><span class="text-amber-200 italic">"${sc.dialogue}"</span></td>
@@ -2606,6 +3378,18 @@ Maintain spatial and temporal continuity. ${envRules}`;
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    // Status de QC do take (§4): o motivo aparece junto para o autor saber
+    // por que aquela cena volta para a fila.
+    function qcStatusCell(sc) {
+      const status = qcStatusOf(sc);
+      const meta = QC_STATUSES[status] || QC_STATUSES.pending;
+      const reason = status === 'retake' || status === 'rework_bible'
+        ? (QC_REASONS.find(r => r.code === (sc.qcReason || '')) || {}).label || ''
+        : '';
+      return `<span class="${meta.color} font-bold">${meta.label}</span>` +
+        (reason && reason !== '— sem motivo —' ? `<br><span class="text-slate-500">${reason}</span>` : '');
     }
 
     const PROGRESS_FIELDS = ['sbTitle', 'qWhoDesire', 'qObstacle', 'qAction', 'qChange', 'act1Summary', 'act2Summary', 'act3Summary', 'centralTheme', 'csHero', 'csRival', 'envMain'];
@@ -2664,6 +3448,7 @@ Maintain spatial and temporal continuity. ${envRules}`;
       renderVoiceStudio();
       updateSceneBuilderOutput();
       renderContinuityTable();
+      renderPopCinValidation();
       renderProjectProgress();
       updateFilmPlanHint();
       updateActRangeLabels();
@@ -2723,8 +3508,10 @@ Maintain spatial and temporal continuity. ${envRules}`;
       ];
 
       scenes.forEach(sc => {
-        lines.push(`\n--- ${sc.title} (${sc.act} · ${sc.time}) [${sc.locked ? 'APROVADA' : 'PENDENTE'}] ---`);
+        lines.push(`\n--- ${sc.title} (${sc.act} · ${sc.time}) [${qcStatusText(sc).toUpperCase()}] ---`);
+        lines.push(`MODO DE FALA: ${speechModeOf(sc)}`);
         lines.push(`LUGAR DA CENA (${scenePlaceLabel(sc)}): ${scenePlacePrompt(sc)}`);
+        lines.push(`DESENHO DE SOM: ${sc.audioDesign || '—'}`);
         lines.push(buildScenePrompt(sc));
       });
 
@@ -2795,12 +3582,13 @@ Maintain spatial and temporal continuity. ${envRules}`;
 
       const scenesHtml = scenes.map((sc, index) => {
         const heading = escapeHtml(sc.title || `Cena ${String(index + 1).padStart(2, '0')}`);
-        const meta = [sc.act, sc.time, sc.locked ? 'aprovada' : 'pendente']
+        const meta = [sc.act, sc.time, qcStatusText(sc)]
           .filter(Boolean).map(escapeHtml).join(' · ');
         const action = sc.action ? `<p><strong>Ação:</strong> ${text(sc.action)}</p>` : '';
         const dialogue = sc.dialogue ? `<p><strong>Fala:</strong> ${text(sc.dialogue)}</p>` : '';
+        const audio = sc.audioDesign ? `<p><strong>Desenho de som:</strong> ${text(sc.audioDesign)}</p>` : '';
         const place = `<p><strong>Lugar da cena</strong> <span class="d-tag">${escapeHtml(scenePlaceLabel(sc))}</span><br>${text(scenePlacePrompt(sc))}</p>`;
-        return `<article class="d-scene"><div class="d-scene-head"><h3>${heading} <span class="d-tag">${meta}</span></h3>${place}${action}${dialogue}</div><pre>${escapeHtml(buildScenePrompt(sc))}</pre></article>`;
+        return `<article class="d-scene"><div class="d-scene-head"><h3>${heading} <span class="d-tag">${meta}</span></h3>${place}${action}${dialogue}${audio}</div><pre>${escapeHtml(buildScenePrompt(sc))}</pre></article>`;
       }).join('');
 
       return `
@@ -2985,6 +3773,11 @@ Maintain spatial and temporal continuity. ${envRules}`;
         el.value = cur
           ? `${cur} (preparando o corte direto para a próxima cena).`
           : `O personagem olha em direção ao próximo acontecimento, criando expectativa para o corte.`;
+      } else if (fieldId === 'edAudioDesign') {
+        const ambience = scenePlacePrompt(sc).split(',')[0].trim();
+        el.value = cur
+          ? `${cur} · cue de corte preparando a próxima cena.`
+          : `Ambiência de ${ambience || 'rio e mata'} ao fundo, passos e respiração em primeiro plano${sc.speechType === 'Narração em 1ª pessoa' ? ', sem música sob a locução' : ''}.`;
       }
       saveSceneEdits();
       flashField(el);
@@ -3009,7 +3802,8 @@ Maintain spatial and temporal continuity. ${envRules}`;
     const SCENE_DEFAULTS = {
       act: 'Ato 2', time: '00:08 (8s)', title: 'Cena', prevContext: '', action: '',
       speaker: 'Belinha', speechType: 'Diálogo em cena', dialogue: '',
-      place: '', framing: 'medium shot', cameraMove: '', emotion: '', nextHook: '', locked: false
+      place: '', framing: 'medium shot', cameraMove: '', emotion: '', nextHook: '',
+      audioDesign: '', qcStatus: 'pending', qcReason: '', qcNotes: '', locked: false
     };
 
     let _saveTimer = null;
@@ -3051,6 +3845,17 @@ Maintain spatial and temporal continuity. ${envRules}`;
         scenes = JSON.parse(JSON.stringify(data.scenes)).map((s, i) => {
           const merged = Object.assign({}, SCENE_DEFAULTS, s, { locked: !!s.locked });
           if (!merged.title) merged.title = 'Cena ' + String(i + 1).padStart(2, '0');
+          // Projetos antigos não têm qcStatus (o merge traz o default
+          // 'pending'): o cadeado vira "aprovado" para o QC e a coluna de
+          // continuidade não se contradizerem.
+          if (!s || !QC_STATUSES[String(s.qcStatus || '')]) {
+            merged.qcStatus = merged.locked ? 'approved' : 'pending';
+          }
+          if (merged.qcStatus !== 'retake' && merged.qcStatus !== 'rework_bible') {
+            merged.qcReason = '';
+            merged.qcNotes = '';
+          }
+          if (!merged.audioDesign) merged.audioDesign = '';
           return merged;
         });
       }
@@ -3541,8 +4346,91 @@ Maintain spatial and temporal continuity. ${envRules}`;
        CONTINUIDADE — a história da IA desce para os módulos 02 a 08
        (roteiro de 15 cenas, fichas dos personagens e cenário)
        ------------------------------------------------------------ */
-    const AI_SCENE_KEYS = ['title', 'action', 'place', 'speaker', 'speechType', 'dialogue', 'framing', 'cameraMove', 'emotion', 'nextHook'];
+    const AI_SCENE_KEYS = ['title', 'action', 'place', 'speaker', 'speechType', 'dialogue', 'framing', 'cameraMove', 'emotion', 'nextHook', 'audioDesign'];
     const AI_SPEECH_TYPES = ['Diálogo em cena', 'Narração em 1ª pessoa', 'Sem fala'];
+
+    /* ------------------------------------------------------------
+       POP-CIN-001 — Padrão Operacional de Prompts e Continuidade
+       Audiovisual. A UI fala português; o padrão fala o enum técnico.
+       Toda troca passa por aqui, para o JSON de integração e o prompt
+       nunca divergirem da tela.
+       ------------------------------------------------------------ */
+    const SOP_CODE = 'POP-CIN-001';
+    const SOP_VERSION = '2.0';
+    const SPEECH_MODES = {
+      'Diálogo em cena': 'SPOKEN_DIALOGUE',
+      'Narração em 1ª pessoa': 'VOICE_OVER',
+      'Sem fala': 'NONE'
+    };
+    const SPEECH_MODE_LABELS = {
+      SPOKEN_DIALOGUE: 'Diálogo em cena',
+      VOICE_OVER: 'Narração em 1ª pessoa',
+      NONE: 'Sem fala'
+    };
+    const QC_STATUSES = {
+      pending:      { label: '⏳ Pendente',              color: 'text-amber-400' },
+      approved:     { label: '🔒 Aprovado',              color: 'text-emerald-400' },
+      retake:       { label: '♻️ Refazer plano',         color: 'text-orange-400' },
+      rework_bible: { label: '📕 Revisar continuidade',   color: 'text-red-400' }
+    };
+    const QC_REASONS = [
+      { code: '', label: '— sem motivo —' },
+      { code: 'lip_sync', label: 'Lip-sync / personagem ativo' },
+      { code: 'audio_bleed', label: 'Áudio: locução competindo' },
+      { code: 'continuity_wardrobe', label: 'Continuidade: figurino' },
+      { code: 'lighting_mismatch', label: 'Luz fora do ato/espaço' },
+      { code: 'camera_static', label: 'Câmara estática' },
+      { code: 'duration_out_of_range', label: 'Duração fora da faixa' },
+      { code: 'missing_line', label: 'Texto de fala faltando' },
+      { code: 'place_locked', label: 'Cenário travado' },
+      { code: 'other', label: 'Outro motivo' }
+    ];
+
+    function speechModeOf(sc) {
+      return SPEECH_MODES[(sc && sc.speechType) || ''] || 'NONE';
+    }
+
+    // Aceita o enum técnico (SPOKEN_DIALOGUE / VOICE_OVER / NONE), o rótulo
+    // em português ou texto solto vindo de um modelo criativo.
+    function speechTypeFromAny(raw) {
+      const value = String(raw || '').trim();
+      if (!value) return 'Diálogo em cena';
+      const upper = value.toUpperCase().replace(/[\s-]+/g, '_');
+      if (SPEECH_MODE_LABELS[upper]) return SPEECH_MODE_LABELS[upper];
+      const exact = AI_SPEECH_TYPES.find(t => t.toLowerCase() === value.toLowerCase());
+      if (exact) return exact;
+      if (/narra|voice|off/i.test(value)) return 'Narração em 1ª pessoa';
+      if (/sem (fala|di[aá]logo)|^none$/i.test(value)) return 'Sem fala';
+      return 'Diálogo em cena';
+    }
+
+    function qcStatusOf(sc) {
+      const raw = String((sc && sc.qcStatus) || '').trim();
+      if (QC_STATUSES[raw]) return raw;
+      return sc && sc.locked ? 'approved' : 'pending';
+    }
+
+    // Duração do take em segundos, lida do campo de tempo da cena.
+    function sceneDurationSec(sc) {
+      const t = String((sc && sc.time) || '');
+      const paren = t.match(/\((\d+)\s*s\)/i);
+      if (paren) return parseInt(paren[1], 10) || 0;
+      const range = t.match(/(\d{1,2}):(\d{2})\s*[–—\-]\s*(\d{1,2}):(\d{2})/);
+      if (range) return (parseInt(range[3], 10) * 60 + parseInt(range[4], 10)) - (parseInt(range[1], 10) * 60 + parseInt(range[2], 10));
+      return 0;
+    }
+
+    function sceneCode(index) {
+      return 'C' + String(index + 1).padStart(2, '0');
+    }
+
+    // Rótulo de QC sem emoji, para os dossiês de texto e impressão.
+    function qcStatusText(sc) {
+      const status = qcStatusOf(sc);
+      return status === 'approved' ? 'aprovado'
+        : status === 'retake' ? 'refazer plano'
+          : status === 'rework_bible' ? 'revisar continuidade' : 'pendente';
+    }
 
     function timecode(totalSeconds) {
       const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
@@ -3660,10 +4548,10 @@ Maintain spatial and temporal continuity. ${envRules}`;
         const v = raw && raw[key];
         return typeof v === 'string' && v.trim() ? v.trim() : fallback;
       };
-      const speechRaw = pick('speechType', 'Diálogo em cena');
-      const speechType = AI_SPEECH_TYPES.find(t => t.toLowerCase() === speechRaw.toLowerCase())
-        || (/narra/i.test(speechRaw) ? 'Narração em 1ª pessoa'
-          : /sem (fala|di[aá]logo)/i.test(speechRaw) ? 'Sem fala' : 'Diálogo em cena');
+      // O modelo pode devolver o rótulo em português (speechType) ou o enum
+      // técnico do POP-CIN-001 (speechMode). Os dois viram o rótulo da tela.
+      const speechRaw = pick('speechType', '') || pick('speechMode', '') || pick('speech_mode', '') || 'Diálogo em cena';
+      const speechType = speechTypeFromAny(speechRaw);
       let dialogue = pick('dialogue', '(sem fala)');
       if (speechType === 'Sem fala') dialogue = '(sem fala)';
       if (dialogue.length > 110) dialogue = dialogue.slice(0, 107).trim() + '...';
@@ -3682,6 +4570,10 @@ Maintain spatial and temporal continuity. ${envRules}`;
         cameraMove: pick('cameraMove', 'smooth cinematic camera movement'),
         emotion: pick('emotion', ''),
         nextHook: pick('nextHook', ''),
+        audioDesign: pick('audioDesign', '') || pick('audio_design', ''),
+        qcStatus: 'pending',
+        qcReason: '',
+        qcNotes: '',
         locked: false
       };
     }
@@ -3791,9 +4683,10 @@ Maintain spatial and temporal continuity. ${envRules}`;
           'Cada cena provoca ou justifica a próxima, com ação física visível em câmera, e traz uma ação DIFERENTE da anterior (nada de repetir andar, correr, quebrar galho ou olhar em volta).',
           'No máximo uma em cada quatro cenas com speechType "Sem fala", e só para reação, olhar ou virada visual — nunca para caminhada, deslocamento ou espera.',
           'Varie o gesto de cada cena: não repita "fechar os olhos", "respirar fundo" nem "sentar no chão" em cenas seguidas — troque por mãos, olhar, corpo ou objeto em uso.',
+          'Decupagem no padrão POP-CIN-001: uma ação física por take, de 4 a 10 segundos, e o gancho final de uma cena é o estado inicial da seguinte (mesmo figurino, mesma luz, mesmo lugar, a menos que a ação mostre a mudança).',
           'Responda APENAS um objeto JSON válido, sem markdown, no formato {"scenes":[...]}.',
           'Cada item de "scenes" tem exatamente estas chaves: ' + AI_SCENE_KEYS.join(', ') + '.',
-          'title: curto em português, sem numeração e sem a palavra Cena. action: uma frase filmável em português, com gesto e expressão visíveis. place: em INGLÊS, o lugar exato onde esta ação acontece (frase curta de 12 a 25 palavras, sem pessoas, sem texto e sem placas) — mude o lugar quando a cena mudar de lugar, e não use o mesmo lugar em todas as cenas. speaker: quem fala nesta cena (nome do personagem ou "Sem fala"). speechType: exatamente "Diálogo em cena", "Narração em 1ª pessoa" ou "Sem fala". dialogue: em português do Brasil, no máximo 90 caracteres, ou "(sem fala)". framing e cameraMove: em inglês, técnicos. emotion e nextHook: em português.'
+          'title: curto em português, sem numeração e sem a palavra Cena. action: uma frase filmável em português, com gesto e expressão visíveis. place: em INGLÊS, o lugar exato onde esta ação acontece (frase curta de 12 a 25 palavras, sem pessoas, sem texto e sem placas) — mude o lugar quando a cena mudar de lugar, e não use o mesmo lugar em todas as cenas. speaker: quem fala nesta cena (nome do personagem ou "Sem fala"). speechType: exatamente "Diálogo em cena", "Narração em 1ª pessoa" ou "Sem fala" — nunca os dois ao mesmo tempo. dialogue: em português do Brasil, no máximo 90 caracteres, ou "(sem fala)"; se for narração em off, ela não pode competir com música. audioDesign: em português, o desenho de som da cena (ambiência, efeitos, cues) em poucas palavras — nunca repetir igual na cena anterior. framing e cameraMove: em inglês, técnicos, e sempre com movimento (nada de static). emotion e nextHook: em português.'
         ].filter(Boolean).join('\n\n');
 
         // O provedor às vezes estoura o tempo no meio da cadeia: uma segunda
@@ -3933,7 +4826,8 @@ Maintain spatial and temporal continuity. ${envRules}`;
         edAction: 'Reescreva a AÇÃO FÍSICA desta cena em uma frase filmável, com gesto e expressão facial visíveis. Responda só a ação.',
         edDialogue: 'Reescreva a FALA desta cena em português do Brasil, no máximo 90 caracteres, soando natural na boca de ' + sc.speaker + '. Responda só a fala, sem aspas.',
         edNextHook: 'Reescreva o GANCHO FINAL desta cena em uma frase que prepare visualmente a próxima cena. Responda só o gancho.',
-        edPlace: 'Descreva em INGLÊS o lugar exato onde esta ação acontece, em uma frase curta e concreta de 12 a 25 palavras, sem pessoas, sem texto e sem placas. O lugar precisa corresponder ao que o personagem está fazendo — se a ação muda de lugar, o lugar muda. Responda só o lugar.'
+        edPlace: 'Descreva em INGLÊS o lugar exato onde esta ação acontece, em uma frase curta e concreta de 12 a 25 palavras, sem pessoas, sem texto e sem placas. O lugar precisa corresponder ao que o personagem está fazendo — se a ação muda de lugar, o lugar muda. Responda só o lugar.',
+        edAudioDesign: 'Descreva em PORTUGUÊS o desenho de som deste take em uma frase curta: ambiência do lugar, um ou dois efeitos concretos da ação e o cue que prepara a próxima cena. Se a cena tem narração em off, não inclua música. Não repita o desenho da cena anterior. Responda só o desenho de som.'
       };
       const task = tasks[fieldId];
       if (!task) { aiAssistSceneFieldLocal(fieldId); return; }

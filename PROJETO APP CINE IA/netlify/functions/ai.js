@@ -64,6 +64,48 @@ Quando o pedido trouxer gênero, emoção predominante, arquitetura, profundidad
 SAÍDA
 Português do Brasil, frases curtas, concretas e filmáveis. Responda apenas o formato pedido (texto puro ou JSON), sem comentários, sem markdown e sem aspas decorativas. Nada de violência gratuita.`;
 
+/* ------------------------------------------------------------------
+   POP-CIN-001 — Padrão Operacional de Engenharia de Prompts e
+   Continuidade Audiovisual (v2.0).
+
+   O prompt compilado tem TRÊS camadas independentes, e cada uma tem um
+   dono diferente:
+     L1 (estúdio)  → estética, câmara, áudio/lip-sync, segurança. Igual para
+                     o filme inteiro. Quem edita é o estúdio, não a cena.
+     L2 (obra)     → arco dramático, luz por ato, fichas fixas de personagem
+                     (figurino, calçado, voz) e motivos recorrentes.
+     L3 (plano)    → o take: timecode, gancho de continuidade, lugar e luz,
+                     escala/movimento, personagem ativo, modo de fala, ação,
+                     texto literal, desenho de som e gancho final.
+
+   O servidor entrega L1 e L2 como direção; o app entrega L3 no contrato de
+   JSON. Sem essa separação o modelo recebe "estilo" e "ação do take" no
+   mesmo saco e resolve os conflitos inventando.
+   ------------------------------------------------------------------ */
+const POP_LAYER_1 = `CAMADA 1 — BÍBLIA VISUAL E REGRAS DO ESTÚDIO (vale para todos os planos)
+- Estética e textura de superfície fixas do primeiro ao último take: a mesma paleta, o mesmo tratamento de luz e o mesmo acabamento.
+- Câmara: se a regra do estúdio exige plano em movimento, nenhum take pode ser estático, nem começar ou terminar parado — sempre há deslocamento ou variação de enquadramento (push-in, tracking, órbita, elevação).
+- Escala de plano e movimento de câmara são declarados de forma explícita em cada take (close-up, medium shot, wide shot + o movimento).
+- Áudio e lip-sync: só o personagem ativo move a boca. Fala em cena é em português do Brasil, com sotaque brasileiro, exatamente o texto escrito. Nada de fala depois do segundo 12, e meio segundo de silêncio no início e no fim de cada take.
+- Narração em off não gera movimento labial e não compete com a música.
+- Proibições absolutas: texto, letras, placas, legendas, marcas d'água, logos; model sheets visíveis como grade, painel ou split screen; violência (nada de golpe, empurrão, sangue ou ferimento).`;
+
+const POP_LAYER_2 = `CAMADA 2 — CONTINUIDADE DA OBRA (show bible)
+- O arco dramático é um só: o que cada cena revela já estava plantado antes; nada de reviravolta sem causa.
+- A iluminação acompanha o arco por ato e a física do espaço (interior, corredor, área externa noturna, margem de rio, salão). Descrição genérica de luz nunca sobrepõe a lógica do lugar.
+- Ficha fixa de personagem: aparência, figurino, calçado, adereços e timbre de voz não mudam entre planos. Peça nova só entra se a narrativa mostrar a troca em cena.
+- Motivos recorrentes (objeto, gesto, som) voltam com significado, não como enfeite.
+- Referência visual serve só como guia de identidade e estética; nunca é colagem, painel ou quadro visível no filme.`;
+
+const POP_LAYER_3 = `CAMADA 3 — DECUPAGEM E DIREÇÃO DO PLANO (o take)
+Cada cena é descrita por: código da cena, ato, timecode e duração, gancho de continuidade com o plano anterior, lugar e iluminação do espaço, escala e movimento de câmara, personagem ativo, modo de fala, ação e intenção dramática, texto literal em pt-BR, desenho de som/ambiência e gancho para o plano seguinte.
+- Modo de fala é um só por take e nunca ambíguo: SPOKEN_DIALOGUE (personagem ativo fala em cena, com lip-sync), VOICE_OVER (narração em off, sem lip-sync) ou NONE (só ambiência e efeitos).
+- SPOKEN_DIALOGUE exige personagem ativo identificado e texto literal; VOICE_OVER e NONE nunca têm movimento labial por causa da narração.
+- Uma ação física por take, que caiba em 4 a 10 segundos de imagem em movimento.
+- O gancho final de uma cena é o estado inicial da seguinte: mesmo figurino, mesma luz, mesmo espaço, a menos que a ação mostre a mudança.`;
+
+const POP_CIN_001 = POP_LAYER_1 + '\n\n' + POP_LAYER_2 + '\n\n' + POP_LAYER_3;
+
 const SCENE_TAKE_RULES = `DECUPAGEM PARA IA GENERATIVA
 - Uma ação física por take: nada de três acontecimentos na mesma cena, nada de personagem fazendo duas coisas ao mesmo tempo.
 - Toda cena tem função narrativa (abre, avança, complica, revela, paga) e provoca ou justifica a seguinte.
@@ -73,9 +115,148 @@ const SCENE_TAKE_RULES = `DECUPAGEM PARA IA GENERATIVA
 - Não repita gesto, ação ou lição já usados; se a cena não acrescenta, ela não existe.
 - A ação precisa caber em 4 a 10 segundos de imagem em movimento.`;
 
-const DOCTRINES = { story: STORY_ENGINE, scenes: STORY_ENGINE + '\n\n' + SCENE_TAKE_RULES };
-const DOCTRINE_ID = 'emotional-story-engine@1';
+// 'story' recebe as camadas 1 e 2 (estúdio + obra): a história e a leitura
+// narrativa já nascem compatíveis com a estética e a continuidade do filme.
+// 'scenes' recebe as três: é onde o plano é decupado.
+const DOCTRINES = {
+  story: STORY_ENGINE + '\n\n' + POP_LAYER_1 + '\n\n' + POP_LAYER_2,
+  scenes: STORY_ENGINE + '\n\n' + POP_CIN_001 + '\n\n' + SCENE_TAKE_RULES
+};
+const SOP_CODE = 'POP-CIN-001';
+const SOP_VERSION = '2.0';
+const DOCTRINE_ID = 'emotional-story-engine@2 + pop-cin-001@' + SOP_VERSION;
 const STORY_ENGINE_ON = String(process.env.AI_STORY_ENGINE || '1') !== '0';
+
+/* ------------------------------------------------------------------
+   VALIDAÇÃO PRÉ-EXECUÇÃO (POP-CIN-001 §5).
+
+   Roda antes de gastar uma geração: é determinística, sem modelo, então
+   responde em milissegundos e nunca "acha" que uma cena inválida está boa.
+   Recebe o projeto no schema padrão (layer_1_studio, layer_2_show_bible,
+   layer_3_shots) e devolve os conflitos com reason_code.
+   ------------------------------------------------------------------ */
+const REASON_CODES = {
+  lip_sync: 'Modo de fala e personagem ativo em conflito',
+  missing_line: 'Fala ou narração sem texto literal',
+  stray_line: 'Cena sem fala com texto de fala preenchido',
+  audio_bleed: 'Narração em off competindo com música',
+  camera_static: 'Plano estático contra a regra global de câmara',
+  duration_out_of_range: 'Duração do take fora da faixa de 4 a 10 s',
+  timecode_gap: 'Timecode não emenda com o plano anterior',
+  empty_action: 'Take sem ação física declarada',
+  missing_hook: 'Take sem gancho de continuidade para o próximo',
+  empty_project: 'Projeto sem planos para validar'
+};
+
+const STATIC_CAMERA_RE = /\b(static|still|locked[\s-]*off|fixed|tripod\s*lock|sem movimento|est[aá]tic[oa])\b/i;
+const MUSIC_RE = /\b(m[uú]sica|music|trilha|score)\b/i;
+
+function secondsFromTimecode(tc) {
+  const s = String(tc || '');
+  const end = s.match(/(\d{1,2}):(\d{2})\s*(?:\(|$)/);
+  if (end) return Number(end[1]) * 60 + Number(end[2]);
+  return 0;
+}
+
+function shotDuration(shot) {
+  const d = Number(shot && shot.duration_sec);
+  if (Number.isFinite(d) && d > 0) return d;
+  const tc = String((shot && shot.timecode) || '');
+  const m = tc.match(/(\d{1,2}):(\d{2})\s*[–—\-]\s*(\d{1,2}):(\d{2})/);
+  if (m) return (Number(m[3]) * 60 + Number(m[4])) - (Number(m[1]) * 60 + Number(m[2]));
+  return 0;
+}
+
+function normalizeSpeechMode(value) {
+  const raw = String(value || '').trim();
+  if (/^spoken|di[aá]logo/i.test(raw)) return 'SPOKEN_DIALOGUE';
+  if (/^voice|narra/i.test(raw)) return 'VOICE_OVER';
+  if (/^none|sem fala/i.test(raw)) return 'NONE';
+  return raw ? raw.toUpperCase() : 'NONE';
+}
+
+function validateProject(project) {
+  const p = project && typeof project === 'object' ? project : {};
+  const studio = (p.layer_1_studio || p.project && p.project.layer_1_studio) || {};
+  const shots = Array.isArray(p.layer_3_shots) ? p.layer_3_shots
+    : (Array.isArray(p.shots) ? p.shots : []);
+  const cameraRule = String(studio.camera_rule || '');
+  const requiresMovement = /movement|move|movimento|nunca est[aá]tic|never static|no shot is static/i.test(cameraRule);
+  const issues = [];
+
+  const add = (shot, code, severity, message) => issues.push({
+    scene_code: shot ? String(shot.scene_code || '') : null,
+    reason_code: code,
+    severity: severity,
+    message: message
+  });
+
+  if (!shots.length) {
+    add(null, 'empty_project', 'error', REASON_CODES.empty_project);
+    return { sop: { code: SOP_CODE, version: SOP_VERSION }, valid: false, issues: issues, counts: { total: 0, error: 1, warn: 0, info: 0 } };
+  }
+
+  shots.forEach((shot, i) => {
+    const s = shot || {};
+    const mode = normalizeSpeechMode(s.speech_mode || s.speechMode);
+    const active = String(s.active_character || '').trim();
+    const line = String(s.script_line_pt_br || s.script_line || '').trim();
+    const hasActive = !!active && !/^(sem fala|none|null|n\/a)$/i.test(active);
+    const dur = shotDuration(s);
+
+    // §5: conflito entre modo de fala e personagem ativo.
+    if (mode === 'SPOKEN_DIALOGUE' && !hasActive) {
+      add(s, 'lip_sync', 'error', 'Fala em cena sem personagem ativo identificado — apenas um personagem pode mover os lábios.');
+    }
+    if (mode !== 'SPOKEN_DIALOGUE' && hasActive && /lip[-\s]?sync|fala em cena/i.test(String(s.emotion_and_action || ''))) {
+      add(s, 'lip_sync', 'warn', 'Take ' + mode + ' não pode pedir lip-sync para o personagem ativo.');
+    }
+
+    // §5: fala/narração exigida sem texto.
+    if (mode !== 'NONE' && (!line || /^\(sem fala\)$/i.test(line))) {
+      add(s, 'missing_line', 'error', 'Take ' + mode + ' precisa do texto literal em pt-BR entre aspas.');
+    }
+    if (mode === 'NONE' && line && !/^\(sem fala\)$/i.test(line)) {
+      add(s, 'stray_line', 'warn', 'Cena marcada como NONE tem texto de fala — decida: muda o modo ou tira a fala.');
+    }
+
+    // §3: narração não compete com música.
+    if (mode === 'VOICE_OVER' && MUSIC_RE.test(String(s.audio_design || ''))) {
+      add(s, 'audio_bleed', 'warn', 'Narração em off com música no desenho de som — a locução precisa vir limpa por cima.');
+    }
+
+    // §3: nenhum take estático quando a regra global pede movimento.
+    const camera = String(s.camera_framing_and_movement || '');
+    if (requiresMovement && (!camera.trim() || STATIC_CAMERA_RE.test(camera))) {
+      add(s, 'camera_static', 'error', 'A regra global do estúdio exige plano em movimento, mas este take está estático ou sem movimento declarado.');
+    }
+
+    if (dur && (dur < 4 || dur > 10)) {
+      add(s, 'duration_out_of_range', dur > 10 ? 'error' : 'warn', 'Take de ' + dur + 's — a decupagem para IA pede 4 a 10 segundos.');
+    }
+    if (!String(s.emotion_and_action || s.action || '').trim()) {
+      add(s, 'empty_action', 'warn', REASON_CODES.empty_action);
+    }
+    if (i < shots.length - 1 && !String(s.next_frame_hook || '').trim()) {
+      add(s, 'missing_hook', 'info', 'Sem gancho final: a cena seguinte começa do nada.');
+    }
+
+    // Emenda de montagem: o fim de um plano é o começo do próximo.
+    if (i > 0) {
+      const prevEnd = secondsFromTimecode(shots[i - 1] && shots[i - 1].timecode);
+      const startMatch = String(s.timecode || '').match(/^\s*(\d{1,2}):(\d{2})/);
+      const start = startMatch ? Number(startMatch[1]) * 60 + Number(startMatch[2]) : 0;
+      if (prevEnd && start && prevEnd !== start) {
+        add(s, 'timecode_gap', 'warn', 'Este plano começa em ' + Math.floor(start / 60) + ':' + String(start % 60).padStart(2, '0') +
+          ' e o anterior termina em ' + Math.floor(prevEnd / 60) + ':' + String(prevEnd % 60).padStart(2, '0') + ' — a montagem fica com buraco ou sobreposição.');
+      }
+    }
+  });
+
+  const counts = { total: shots.length, error: 0, warn: 0, info: 0 };
+  issues.forEach(it => { counts[it.severity] = (counts[it.severity] || 0) + 1; });
+  return { sop: { code: SOP_CODE, version: SOP_VERSION }, valid: counts.error === 0, issues: issues, counts: counts };
+}
 
 const PROVIDERS = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-3.8-flash' },
@@ -230,9 +411,16 @@ exports.handler = async (event) => {
     return reply(400, { error: 'JSON inválido.' });
   }
 
+  // Validação pré-execução: não chama modelo nenhum, então responde na hora.
+  // Aceita o projeto no schema POP-CIN-001 (payload.project) ou os planos
+  // soltos em payload.layer_3_shots.
+  const mode = String(payload.mode || '').toLowerCase();
+  if (mode === 'validate') {
+    return reply(200, validateProject(payload.project || payload));
+  }
+
   // Doutrina narrativa por modo: o app manda a tarefa (contrato de JSON) e o
   // servidor manda a direção de história. Juntas, sem estourar o contexto.
-  const mode = String(payload.mode || '').toLowerCase();
   const doctrine = STORY_ENGINE_ON ? (DOCTRINES[mode] || '') : '';
   const system = [doctrine, String(payload.system || '').slice(0, 6000)]
     .filter(Boolean).join('\n\n---\n\n').slice(0, 18000);
@@ -323,7 +511,9 @@ exports.handler = async (event) => {
 
     const text = (result.text || '').trim();
     if (!text) return reply(502, { error: 'O provedor não retornou texto (possível bloqueio de conteúdo).' });
-    return reply(200, doctrine ? { text, engine: DOCTRINE_ID, mode } : { text });
+    return reply(200, doctrine
+      ? { text, engine: DOCTRINE_ID, mode, sop: { code: SOP_CODE, version: SOP_VERSION } }
+      : { text });
   } catch (err) {
     return reply(502, { error: 'Falha ao falar com o provedor: ' + (err && err.message ? err.message : String(err)) });
   }
