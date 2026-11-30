@@ -444,7 +444,7 @@ exports.handler = async (event) => {
 
   if (!user.trim()) return reply(400, { error: 'Pedido vazio.' });
 
-  const provider = String(process.env.GPT_KEY || process.env.OPENAI_API_KEY ? 'openai' : (process.env.AI_PROVIDER || 'gemini')).toLowerCase();
+  const provider = String(process.env.AI_PROVIDER || 'gemini').toLowerCase();
   const meta = PROVIDERS[provider];
   if (!meta) {
     return reply(500, { error: 'AI_PROVIDER inválido: "' + provider + '". Use gemini, openai, openrouter, zai, router9 ou compatible.' });
