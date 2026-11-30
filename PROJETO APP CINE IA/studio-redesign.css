@@ -1,0 +1,124 @@
+/* CINEIA Studio — visual layer. Existing production modules remain intact. */
+:root {
+  --studio-canvas: #f6f7fb;
+  --studio-panel: #ffffff;
+  --studio-input: #ffffff;
+  --studio-line: #dfe1eb;
+  --studio-ink: #303348;
+  --studio-accent: #d9cef4;
+  --studio-muted: #656a80;
+  --studio-lavender: #eee8fa;
+  --studio-peach: #f9e5d8;
+  --studio-mint: #e1f1e8;
+  --studio-blue: #e1eaf9;
+  --studio-rose: #f8e1e6;
+  --studio-focus: #8063b8;
+}
+
+@media screen {
+  body { background: var(--studio-canvas); color: var(--studio-ink); }
+  #appHeader { background: var(--studio-panel); border-color: var(--studio-line); box-shadow: none; padding-block: 12px; }
+  #appHeader h1 { display: flex; align-items: center; gap: 10px; font-size: 21px; letter-spacing: -.055em; line-height: 1.15; }
+  .cineia-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; color: #5e4a91; background: var(--studio-accent); border-radius: 9px; }
+  .cineia-mark svg { width: 22px; height: 22px; }
+  .cineia-brand-studio { font-weight: 500; color: var(--studio-muted); }
+  #appHeader button { border-radius: 7px; font-size: 11px; padding: 9px 10px; box-shadow: none; }
+  #appHeader button:not([class*="bg-amber-500"]) { background: var(--studio-panel); border-color: var(--studio-line); }
+  .studio-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .studio-menu { position: relative; }
+  .studio-menu summary { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; padding: 9px 12px; border-radius: 6px; color: var(--studio-ink); cursor: pointer; list-style: none; }
+  .studio-menu summary::-webkit-details-marker { display: none; }
+  .studio-menu summary::after { content: ''; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); margin-top: -3px; }
+  .studio-menu[open] summary, .studio-menu summary:hover { background: var(--studio-lavender); }
+  .studio-menu-content { position: absolute; right: 0; top: calc(100% + 7px); width: max-content; max-width: min(260px, 85vw); padding: 5px; background: var(--studio-panel); border: 1px solid var(--studio-line); border-radius: 8px; box-shadow: 0 10px 24px #45415b18; z-index: 55; }
+  #appHeader .studio-menu-content button { display: block; width: 100%; text-align: left; background: transparent; border: 0; font-size: 12px; color: var(--studio-ink); cursor: pointer; }
+  #appHeader .studio-menu-content button:hover { background: var(--studio-lavender); }
+  #appHeader button[onclick="saveProject(true)"] { background: var(--studio-accent); color: #48366c; border-color: transparent; }
+  #appHeader #aiSettingsBtn { background: transparent; color: var(--studio-ink); }
+  #projProgressBar { background: #a48bcf; }
+
+  #modulesNav { background: #f0f1f7; border-color: var(--studio-line); backdrop-filter: none; }
+  .cineia-nav-heading { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--studio-ink); font-weight: 700; padding: 6px 5px 12px; }
+  .cineia-nav-heading span { font-size: 10px; color: var(--studio-muted); font-weight: 500; }
+  #modulesTrack .mod-btn { border: 1px solid transparent; border-radius: 6px; background: transparent; position: relative; padding: 10px 12px; transition: background .15s, border-color .15s; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 5px; }
+  #modulesTrack .mod-btn > span:first-child { text-transform: none; font-size: 11px; color: var(--studio-muted); font-weight: 600; overflow: hidden; white-space: nowrap; max-width: 2ch; }
+  #modulesTrack .mod-btn > span:nth-child(2) { color: var(--studio-ink); font-size: 13px; font-weight: 650; }
+  #modulesTrack .mod-btn > span:last-child { display: none; }
+  #modulesTrack .mod-btn:hover { background: var(--studio-lavender); }
+  #modulesTrack .mod-btn.active { background: var(--studio-accent); border-color: transparent; }
+  #modulesTrack .mod-btn.active::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--studio-focus); }
+  #modulesTrack .mod-btn.active > span:first-child { color: #5d468e; }
+
+  body > main { min-width: 0; width: 100%; max-width: 1500px; }
+  .module-panel > div:first-child { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+  .module-panel :is(div, section, article)[class*="bg-[#131926]"], .module-panel :is(div, section, article)[class*="bg-[#1a2234]"], .module-panel :is(div, section, article)[class*="bg-[#0d121c]"] { background: var(--studio-panel); border-color: var(--studio-line); box-shadow: none; }
+  .module-panel > div:first-child[class*="bg-"] { background: transparent; }
+  .module-panel h2 { font-size: clamp(18px, 2vw, 25px); line-height: 1.3; font-weight: 700; letter-spacing: -.035em; color: var(--studio-ink); }
+  .module-panel label { text-transform: none; letter-spacing: .01em; font-size: 12px; font-weight: 650; }
+  .module-panel :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select) { background-color: var(--studio-input); border-color: var(--studio-line); border-radius: 7px; }
+  .module-panel :is(input, textarea, select):focus { border-color: var(--studio-focus); }
+  .module-panel textarea { line-height: 1.65; }
+  .module-panel button { border-radius: 7px; }
+  .module-panel button[onclick^="aiAssist"] { background: var(--studio-lavender); border-color: #e0d6f4; color: #574084; box-shadow: none; }
+  .module-panel button[onclick^="aiAssist"]:hover { background: var(--studio-accent); border-color: var(--studio-focus); color: #48366c; }
+  #mod-1 button[onclick="aiFillEntireStory()"] { background: var(--studio-accent); color: #48366c; box-shadow: none; }
+  #mod-1 button[onclick="aiFillEntireStory()"]:hover { background: #c8b7eb; }
+  #mod-1 #authorBrief { min-height: 118px; }
+  #mod-1 #sbTitle { min-width: 0; }
+  :focus-visible { outline-color: var(--studio-focus); }
+
+  /* Translate the legacy dark utility colors, including dynamically rendered scenes. */
+  body { color-scheme: light; }
+  body :is(.text-white, .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-950) { color: var(--studio-ink); }
+  body :is(.text-slate-400, .text-slate-500, .text-slate-700) { color: var(--studio-muted); }
+  body [class*="text-amber-"] { color: #84582d; }
+  body [class*="text-purple-"] { color: #634792; }
+  body [class*="text-emerald-"] { color: #306e50; }
+  body [class*="text-blue-"] { color: #3c608f; }
+  body [class*="text-red-"] { color: #9b4156; }
+  body :is([class~="bg-[#131926]"], [class~="bg-[#1a2234]"], [class~="bg-[#0d121c]"], [class~="bg-[#080b11]"], [class~="bg-[#0a0f19]"], [class~="bg-[#090d16]"], [class~="bg-slate-800"], [class~="bg-slate-700"]) { background-color: var(--studio-panel); }
+  body [class~="border-[#263147]"] { border-color: var(--studio-line); }
+  body [class*="bg-amber-"] { background-color: var(--studio-peach); }
+  body [class*="bg-purple-"] { background-color: var(--studio-lavender); }
+  body [class*="bg-emerald-"] { background-color: var(--studio-mint); }
+  body [class*="bg-blue-"] { background-color: var(--studio-blue); }
+  body [class*="bg-red-"] { background-color: var(--studio-rose); }
+  body [class*="border-amber-"] { border-color: #ead4bb; }
+  body [class*="border-purple-"] { border-color: #dcd0f2; }
+  body [class*="border-emerald-"] { border-color: #bcdfca; }
+  body [class*="border-blue-"] { border-color: #c8d9f1; }
+  body [class*="border-red-"] { border-color: #edc5ce; }
+  body :is(button, a)[class*="bg-gradient"] { background-image: none; background-color: var(--studio-accent); color: #48366c; }
+  body pre { background-color: #f0f2f8; color: var(--studio-ink); }
+  body :is(input, textarea, select) { color: var(--studio-ink); }
+  body :is(input, textarea)::placeholder { color: #777c91; }
+  .module-panel :is(button, div, section)[class*="shadow-"] { box-shadow: none; }
+  #aiPanel > div { background: var(--studio-panel); border-color: var(--studio-line); }
+  ::-webkit-scrollbar-track { background: #edf0f7; }
+  ::-webkit-scrollbar-thumb { background: #c7c9d8; }
+  ::-webkit-scrollbar-thumb:hover { background: #aa9bc8; }
+
+  @media (min-width: 1200px) {
+    body { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+    #appHeader { grid-column: 1 / -1; grid-row: 1; }
+    #appHeader > div:first-child { max-width: none; }
+    #modulesNav { grid-column: 1; grid-row: 2; position: sticky; align-self: start; height: calc(100vh - var(--studio-header-height, 90px)); overflow-y: auto; overscroll-behavior: contain; border-bottom: 0; border-right: 1px solid var(--studio-line); padding: 18px 12px; }
+    #modulesTrack { display: flex; flex-direction: column; gap: 3px; overflow: visible; }
+    #modulesTrack .mod-btn { min-width: 0; width: 100%; }
+    body > main { grid-column: 2; grid-row: 2; margin-top: 0; padding: 32px clamp(24px, 3vw, 48px); }
+  }
+
+  @media (max-width: 1199px) {
+    #modulesTrack { display: flex; overflow-x: auto; }
+    #modulesTrack .mod-btn { min-width: max-content; }
+    .cineia-nav-heading { padding-bottom: 4px; }
+  }
+  @media (max-width: 639px) {
+    #appHeader h1 { font-size: 19px; }
+    #appHeader button { min-height: 40px; }
+    .studio-toolbar { width: 100%; gap: 4px; }
+    .studio-menu:first-child .studio-menu-content { left: 0; right: auto; }
+    .module-panel > div:first-child { padding: 0; }
+    .module-panel h2 { font-size: 19px; }
+  }
+}

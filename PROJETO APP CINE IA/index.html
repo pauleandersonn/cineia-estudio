@@ -212,6 +212,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="studio-redesign.css" />
 </head>
 <body class="min-h-screen pb-24 antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
@@ -221,15 +222,9 @@
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 min-w-0">
           <h1 class="text-sm sm:text-lg font-extrabold text-white tracking-tight truncate">
-            🎬 Studio de Produção Cinematográfica com IA
+            <span class="cineia-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="12" width="24" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M4 12 27 5 25 0 2 7 4 12ZM10 5l5 4M20 2l5 4M13 17l8 4-8 4v-8Z" fill="currentColor"/></svg></span><span>CINEIA <span class="cineia-brand-studio">Studio</span></span>
           </h1>
-          <span class="hidden sm:inline-block shrink-0 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-            8 Módulos
-          </span>
         </div>
-        <p class="hidden sm:block text-xs text-slate-400 mt-0.5">
-          Story Builder → Roteiro → Personagens → Cenários → Storyboard → Vozes → Prévio &amp; Base → Continuidade
-        </p>
         <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
           <span id="projProgressText" class="text-slate-300 font-semibold">0% concluído</span>
           <span class="mx-1 text-slate-700">·</span>
@@ -237,31 +232,29 @@
         </p>
       </div>
 
-      <div class="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar md:w-auto md:justify-end md:overflow-visible">
-        <button type="button" onclick="loadBelinhaPreset()" class="shrink-0 bg-[#1a2234] hover:border-amber-500 text-slate-100 border border-[#263147] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
-          🐦 <span class="hidden md:inline">Belinha: Uirapuru (15 Cenas)</span><span class="md:hidden">Belinha</span>
-        </button>
-        <button type="button" onclick="loadSalaoPreset()" class="shrink-0 bg-[#1a2234] hover:border-purple-400 text-purple-200 border border-purple-500/40 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
-          💇‍♀️ <span class="hidden md:inline">Salão de Beleza (4 Tomadas 15s)</span><span class="md:hidden">Salão</span>
-        </button>
+      <div class="studio-toolbar">
+        <details class="studio-menu">
+          <summary>Exemplos</summary>
+          <div class="studio-menu-content">
+            <button type="button" onclick="loadBelinhaPreset(); this.closest('details').open = false">Belinha: Uirapuru (15 cenas)</button>
+            <button type="button" onclick="loadSalaoPreset(); this.closest('details').open = false">Salão de beleza (4 tomadas)</button>
+          </div>
+        </details>
         <button type="button" onclick="saveProject(true)" title="Salvar o projeto neste navegador" aria-label="Salvar projeto" class="shrink-0 bg-[#1a2234] hover:border-amber-500 text-slate-200 border border-[#263147] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
-          💾 Salvar
+          Salvar
         </button>
-        <button type="button" onclick="exportProjectJson()" title="Baixar o projeto completo em .json" aria-label="Exportar projeto em JSON" class="shrink-0 bg-[#1a2234] hover:border-amber-500 text-slate-200 border border-[#263147] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
-          ⬇️ JSON
-        </button>
-        <button type="button" onclick="document.getElementById('importProjectInput').click()" title="Restaurar um projeto de um arquivo .json" aria-label="Importar projeto de JSON" class="shrink-0 bg-[#1a2234] hover:border-amber-500 text-slate-200 border border-[#263147] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
-          ⬆️ JSON
-        </button>
+        <details class="studio-menu">
+          <summary>Arquivos</summary>
+          <div class="studio-menu-content">
+            <button type="button" onclick="exportProjectJson(); this.closest('details').open = false">Exportar projeto (.JSON)</button>
+            <button type="button" onclick="document.getElementById('importProjectInput').click(); this.closest('details').open = false">Importar projeto (.JSON)</button>
+            <button type="button" onclick="exportFullProductionTxt(); this.closest('details').open = false">Dossiê (.TXT)</button>
+            <button type="button" onclick="this.closest('details').open = false; printDossier()">Dossiê (.PDF)</button>
+          </div>
+        </details>
         <input type="file" id="importProjectInput" accept="application/json,.json" class="hidden" onchange="importProjectJson(this)" />
         <button type="button" id="aiSettingsBtn" onclick="openAIPanel()" class="shrink-0 bg-[#1a2234] hover:border-purple-400 text-purple-200 border border-purple-500/40 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
-          ⚙️ IA
-        </button>
-        <button type="button" onclick="exportFullProductionTxt()" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-md shadow-amber-500/20 cursor-pointer whitespace-nowrap">
-          📥 Dossiê (.TXT)
-        </button>
-        <button type="button" onclick="printDossier()" title="Abrir o dossiê formatado para imprimir ou salvar em PDF" aria-label="Gerar dossiê em PDF" class="shrink-0 bg-[#1a2234] hover:border-emerald-400 text-emerald-200 border border-emerald-500/40 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
-          🖨️ Dossiê (PDF)
+          Configurar IA
         </button>
       </div>
     </div>
@@ -274,7 +267,8 @@
   </header>
 
   <!-- Barra de Navegação dos 8 Módulos -->
-  <nav id="modulesNav" class="md:sticky z-40 bg-[#0f1522]/95 backdrop-blur-md border-b border-[#263147] px-3 sm:px-5 py-2.5">
+  <nav id="modulesNav" aria-label="Etapas de produção" class="md:sticky z-40 bg-[#0f1522]/95 backdrop-blur-md border-b border-[#263147] px-3 sm:px-5 py-2.5">
+    <div class="cineia-nav-heading">Estação de produção <span>00–08</span></div>
     <div class="max-w-[1440px] mx-auto flex gap-2 overflow-x-auto no-scrollbar md:grid md:grid-cols-4 lg:grid-cols-9" id="modulesTrack">
       <button type="button" data-mod="0" onclick="goToMod(0)" class="mod-btn shrink-0 min-w-[172px] md:min-w-0 flex flex-col items-start text-left rounded-xl p-2.5 border-2 border-purple-500 bg-purple-500/15 text-white transition cursor-pointer">
         <span class="text-[10px] font-extrabold text-purple-400 uppercase">00 · Método Comparato</span>
@@ -282,7 +276,7 @@
         <span class="text-[11px] text-slate-400 truncate w-full">Da Criação ao Roteiro</span>
       </button>
 
-      <button type="button" data-mod="1" onclick="goToMod(1)" class="mod-btn shrink-0 min-w-[172px] md:min-w-0 active flex flex-col items-start text-left rounded-xl p-2.5 border-2 border-amber-500 bg-amber-500/15 text-white transition cursor-pointer">
+      <button type="button" data-mod="1" aria-current="step" onclick="goToMod(1)" class="mod-btn shrink-0 min-w-[172px] md:min-w-0 active flex flex-col items-start text-left rounded-xl p-2.5 border-2 border-amber-500 bg-amber-500/15 text-white transition cursor-pointer">
         <span class="text-[10px] font-extrabold text-amber-400 uppercase">01 · Story Builder</span>
         <span class="text-xs font-bold text-white">Premissa &amp; 3 Atos</span>
         <span class="text-[11px] text-slate-400 truncate w-full">Desejo, estilo e luz</span>
@@ -701,11 +695,11 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
       <div class="bg-[#131926] border border-[#263147] rounded-2xl p-5 sm:p-6 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#263147] pb-3.5 mb-3">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-white">01 · Story Builder — Premissa, Estilo Visual &amp; Escritura Guiada</h2>
-            <p class="text-xs text-slate-400">Escreva uma ideia curta em qualquer caixa e clique em <span class="text-purple-300 font-semibold">✨ Ajuda com IA</span> ao lado para transformar em texto cinematográfico.</p>
+            <h2 class="text-base sm:text-lg font-bold text-white">Premissa e história</h2>
+            <p class="text-xs text-slate-400">Defina sua ideia, o estilo visual e os três atos do filme.</p>
           </div>
           <button type="button" onclick="aiFillEntireStory()" class="bg-gradient-to-r from-purple-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-purple-500/20 transition cursor-pointer">
-            🪄 Preencher Toda a História com IA a partir da Ideia
+            Criar história com IA
           </button>
         </div>
 
@@ -1820,8 +1814,10 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
         const isCurrent = parseInt(b.dataset.mod, 10) === modNum;
         b.classList.remove('active', 'border-amber-500', 'bg-amber-500/15', 'text-white', 'border-[#263147]', 'bg-[#1a2234]', 'text-slate-400');
         if (isCurrent) {
+          b.setAttribute('aria-current', 'step');
           b.classList.add('active', 'border-amber-500', 'bg-amber-500/15', 'text-white');
         } else {
+          b.removeAttribute('aria-current');
           b.classList.add('border-[#263147]', 'bg-[#1a2234]', 'text-slate-400');
         }
       });
@@ -1836,7 +1832,10 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
     function syncStickyOffsets() {
       const header = document.getElementById('appHeader');
       const nav = document.getElementById('modulesNav');
-      if (header && nav) nav.style.top = header.offsetHeight + 'px';
+      if (header && nav) {
+        nav.style.top = header.offsetHeight + 'px';
+        document.documentElement.style.setProperty('--studio-header-height', header.offsetHeight + 'px');
+      }
     }
 
     function onLightingModeChange() {

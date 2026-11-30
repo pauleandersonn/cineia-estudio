@@ -46,14 +46,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install Netlify CLI
         run: npm install -g netlify-cli
 
       - name: Deploy Studio IA to Netlify
         run: |
-          cd "CINEIA - CINEMA IA NA ESCOLA/PROJETO APP CINE IA"
+          cd "PROJETO APP CINE IA"
           netlify deploy --prod --dir=. --site=$NETLIFY_SITE_ID_STUDIO --auth=$NETLIFY_AUTH_TOKEN
 
   deploy-preview:
