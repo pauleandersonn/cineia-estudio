@@ -268,9 +268,8 @@ const PROVIDERS = {
 };
 
 const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Cache-Control': 'private, no-store',
+  'Vary': 'Authorization',
   'Content-Type': 'application/json; charset=utf-8'
 };
 
@@ -394,7 +393,22 @@ async function callOpenAiCompatible({ base, key, model, system, user, temperatur
   return { text: content ? content.content : '' };
 }
 
+// The API also verifies the login itself, independently of the edge function.
+const { createHash, timingSafeEqual } = require('node:crypto');
+function studioAuthorized(event) {
+  const password = process.env.CINEIA_SITE_PASSWORD;
+  if (!password) return false;
+  const header = Object.entries(event.headers || {}).find(([name]) => name.toLowerCase() === 'authorization');
+  const provided = header && header[1];
+  if (typeof provided !== 'string' || provided.length > 4096) return false;
+  const expected = 'Basic ' + Buffer.from('cineia:' + password, 'utf8').toString('base64');
+  const digest = value => createHash('sha256').update(value).digest();
+  return timingSafeEqual(digest(provided), digest(expected));
+}
+
 exports.handler = async (event) => {
+  if (!process.env.CINEIA_SITE_PASSWORD) return reply(503, { error: 'Proteção do Studio indisponível.' });
+  if (!studioAuthorized(event)) return { ...reply(401, { error: 'Acesso restrito ao CINEIA Studio.' }), headers: { ...CORS, 'WWW-Authenticate': 'Basic realm="CINEIA Studio", charset="UTF-8"' } };
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: CORS, body: '' };
   if (event.httpMethod !== 'POST') return reply(405, { error: 'Método não permitido. Use POST.' });
 
@@ -430,7 +444,7 @@ exports.handler = async (event) => {
 
   if (!user.trim()) return reply(400, { error: 'Pedido vazio.' });
 
-  const provider = String(process.env.AI_PROVIDER || 'gemini').toLowerCase();
+  const provider = String(process.env.GPT_KEY || process.env.OPENAI_API_KEY ? 'openai' : (process.env.AI_PROVIDER || 'gemini')).toLowerCase();
   const meta = PROVIDERS[provider];
   if (!meta) {
     return reply(500, { error: 'AI_PROVIDER inválido: "' + provider + '". Use gemini, openai, openrouter, zai, router9 ou compatible.' });
@@ -438,17 +452,15 @@ exports.handler = async (event) => {
 
   const isRouter9 = provider === 'router9';
 
-  const key = isRouter9 ? '' : (process.env.AI_API_KEY
-    || process.env.GEMINI_API_KEY
-    || process.env.OPENAI_API_KEY
-    || process.env.OPENROUTER_API_KEY
-    || '');
+  const key = isRouter9 ? '' : (provider === 'openai'
+    ? (process.env.GPT_KEY || process.env.OPENAI_API_KEY || process.env.AI_API_KEY || '')
+    : (process.env.AI_API_KEY || (provider === 'gemini' ? process.env.GEMINI_API_KEY : provider === 'openrouter' ? process.env.OPENROUTER_API_KEY : '') || ''));
   if (!isRouter9 && !key) {
     return reply(503, { error: 'IA do servidor ainda não configurada. Defina GEMINI_API_KEY (ou AI_API_KEY) nas variáveis de ambiente do Netlify e faça um novo deploy.' });
   }
 
-  const base = process.env.AI_BASE_URL || meta.base;
-  const model = process.env.AI_MODEL || meta.model;
+  const base = provider === 'openai' ? meta.base : (process.env.AI_BASE_URL || meta.base);
+  const model = provider === 'openai' ? (process.env.GPT_MODEL || meta.model) : (process.env.AI_MODEL || meta.model);
   if (!base || !model) {
     return reply(500, { error: 'Configure AI_BASE_URL e AI_MODEL para este provedor.' });
   }
@@ -457,7 +469,7 @@ exports.handler = async (event) => {
   // tenta o fallback leve antes de devolver erro ao visitante.
   const models = [model];
   // AI_MODEL_FALLBACK aceita uma lista separada por vírgula.
-  String(process.env.AI_MODEL_FALLBACK || (provider === 'gemini' ? 'gemini-3.1-flash-lite' : ''))
+  String(provider === 'openai' ? (process.env.GPT_MODEL_FALLBACK || '') : (process.env.AI_MODEL_FALLBACK || (provider === 'gemini' ? 'gemini-3.1-flash-lite' : '')))
     .split(',').map(m => m.trim()).filter(m => m && m !== model)
     .forEach(m => models.push(m));
 
