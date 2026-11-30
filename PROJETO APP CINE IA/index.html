@@ -701,6 +701,7 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
           <button type="button" onclick="aiFillEntireStory()" class="bg-gradient-to-r from-purple-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-purple-500/20 transition cursor-pointer">
             Criar história com IA
           </button>
+          <button type="button" onclick="syncStoryModules()" class="bg-[#1a2234] border border-[#263147] text-slate-200 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg cursor-pointer">Sincronizar todos os módulos</button>
         </div>
 
         <div id="aiFeedbackBanner" class="hidden text-xs sm:text-sm text-purple-200 bg-purple-500/15 border-l-4 border-purple-500 px-3.5 py-2.5 rounded-r-lg mb-5 flex items-center justify-between gap-2">
@@ -1154,15 +1155,15 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="space-y-4">
             <div>
-              <label for="csHero" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Protagonista (Belinha) — Ficha Técnica</label>
+              <label for="csHero" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Protagonista — Ficha Técnica</label>
               <textarea id="csHero" rows="4" oninput="refreshAll()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none">Belinha: a Brazilian girl of about six years old, with voluminous reddish-brown curly hair, light freckles on cheeks and nose, thick sculpted eyebrows, large warm brown eyes; wearing a plain cream puff-sleeve blouse with a simple collar, a plain forest-green pinafore dress with no polka dots, no pattern and no print, plain cream socks and plain green Mary Jane shoes; natural warm skin; always the same plain green dress. Her voice, always the same: a six-year-old Brazilian girl's voice, light, clear, soft and calm; she never raises her voice.</textarea>
             </div>
             <div>
-              <label for="csRival" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Rival (Menino) — Ficha Técnica</label>
+              <label for="csRival" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Outro personagem — Ficha Técnica</label>
               <textarea id="csRival" rows="3" oninput="refreshAll()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none">Menino: a Brazilian boy of about twelve years old, lean, short messy black hair, thick eyebrows, brown eyes, wearing a plain faded blue t-shirt with no print and no logo, plain dark shorts, and plain worn flip-flops; natural warm tan skin. His voice: a twelve-year-old boy's voice, slightly raspy, loud and mocking in the conflict, quiet and humble in the resolution.</textarea>
             </div>
             <div>
-              <label for="csMagic" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Elemento Mágico (Caderno, Flauta e Uirapuru)</label>
+              <label for="csMagic" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Objetos e elementos da história</label>
               <textarea id="csMagic" rows="3" oninput="refreshAll()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none">The sketchbook is an old worn brown leather notebook with blank pages inside and a rough pencil drawing of a small red bird, with no text, no letters and no numbers anywhere; the bamboo flute is plain with no markings; the Uirapuru bird is a small vibrant crimson-red Amazonian songbird emerging with a warm golden glow.</textarea>
             </div>
           </div>
@@ -1180,7 +1181,7 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
 
             <div class="bg-[#080b11] border border-[#263147] rounded-xl p-4">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <h3 class="text-sm font-bold text-amber-400">Imagem 2 · Folha do Rival (3 Corpos + 3 Closes)</h3>
+                <h3 class="text-sm font-bold text-amber-400">Imagem 2 · Folha do Outro Personagem (3 Corpos + 3 Closes)</h3>
                 <button type="button" onclick="copyById('img2SheetOut')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer">
                   📋 Copiar
                 </button>
@@ -1218,7 +1219,7 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
           <h4 class="text-sm font-bold text-purple-200 mb-1">🤖 Assistente de IA — Descreva o Cenário em Português</h4>
           <div class="mb-3">
             <label for="aiEnvPt" class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Onde acontece a história?</label>
-            <input type="text" id="aiEnvPt" placeholder="Ex: píer rústico de madeira sobre as águas escuras do Rio Negro na Amazônia com névoa suave" class="w-full bg-[#0d121c] border border-purple-500/40 focus:border-amber-500 text-slate-100 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none" />
+            <input type="text" id="aiEnvPt" placeholder="Ex: quarto moderno, escola, cidade futurista ou qualquer lugar da história" class="w-full bg-[#0d121c] border border-purple-500/40 focus:border-amber-500 text-slate-100 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none" />
           </div>
           <button type="button" onclick="aiBuildEnvironment()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
             ✨ Gerar Descrição Técnica do Cenário
@@ -1233,7 +1234,7 @@ props_tracking, wardrobe_continuity, secrets_revealed, knowledge_state...</code>
             </div>
             <div>
               <label for="envMood" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Iluminação e Clima Emocional</label>
-              <input type="text" id="envMood" value="Atmospheric twilight lighting with soft mist over the water and localized warm golden glow during the magical reveal." oninput="refreshAll()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none" />
+              <input type="text" id="envMood" value="Lighting and atmosphere appropriate to the current story and each scene." oninput="refreshAll()" class="w-full bg-[#1a2234] border border-[#263147] focus:border-amber-500 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none" />
             </div>
             <div>
               <label for="envRules" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Restrições Visuais (Sem texto, placas ou logos)</label>
@@ -3012,20 +3013,22 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
     // Só entram palavras que apontam um LUGAR de verdade: objeto solto
     // (caderno, cabelo) não muda cenário, senão a cena muda sem motivo.
     const PLACE_HINTS = [
-      { re: /canoa|barco|remo\b|remando|remar|igarap[eé]|voadeira|pescaria|pescando/i, en: 'inside a small hand-carved wooden canoe drifting on the dark river water, rail and paddle in frame, seen close to the water line' },
-      { re: /p[íi]er|trapiche|atracadouro|doca\b|mastro|estacas/i, en: 'on the weathered wooden pier over the dark river, mooring posts and rope along the edge, river mist around the planks' },
-      { re: /cozinha|panelas?|fog[ãa]o|fogueira|cozinh|farinha|peixe assado|fuma[çc]a/i, en: 'inside a small rustic riverside kitchen with a clay stove, hanging clay pots, woven baskets and warm firelight on the wooden walls' },
-      { re: /feira|mercado|banca\b|barracas?|regat[ãa]o|vendedor|vende\b/i, en: 'in an open-air riverside market among wooden stalls, woven baskets, hanging fishing nets and crates of fruit' },
-      { re: /escola|sala de aula|lousa|quadro-negro|professor/i, en: 'inside a small wooden riverside schoolroom with a dark chalkboard, rows of simple desks and open notebooks' },
-      { re: /sal[ãa]o de beleza|cabeleireir|cabelo|espelho grande|lavat[óo]rio/i, en: 'inside a bright modern beauty salon with a large illuminated vanity mirror, a hydraulic styling chair, a clean wooden counter with plain unlabelled jars and folded towels' },
-      { re: /floresta|mata\b|trilha|árvores|arvores|raízes|raizes|galhos?|vegeta[çc][ãa]o|selva/i, en: 'on a narrow forest trail between giant trees, buttress roots and hanging vines, dappled light filtering through the canopy' },
-      { re: /ro[çc]a|quintal|horta|canteiro|plantar|plantio|colheita|terra batida/i, en: 'in a small backyard garden behind a wooden house, with rows of cassava, leafy greens, a watering can and turned soil' },
-      { re: /praia|areia|margem|beira do rio|barranco|enseada/i, en: 'on a sandy riverbank at the water line, smooth wet sand, scattered pebbles and roots at the edge of the forest' },
-      { re: /ponte\b|passarela|pinguela/i, en: 'on a narrow wooden footbridge over a dark creek, plank railings and vines hanging from both sides' },
-      { re: /vila\b|rua\b|pra[çc]a|beco|casinhas|comunidade/i, en: 'on a dirt street in a small riverside village, low wooden houses on stilts, clotheslines and potted plants along the way' },
-      { re: /igreja|capela|altar|rezar|ora[çc][ãa]o/i, en: 'inside a small whitewashed riverside chapel with a plain wooden altar, candles and simple benches' },
-      { re: /palco|apresenta[çc][ãa]o|plateia|audit[óo]rio/i, en: 'on a small wooden stage with a worn curtain, warm stage lights and a few rows of folding chairs' },
-      { re: /casa\b|porta\b|janela|quarto|sala\b|varanda|rede\b|telhado/i, en: 'inside a simple wooden riverside house, plank walls, an open window onto the forest and a woven hammock in the corner' }
+      { re: /canoa|barco|remo\b|remando|remar|igarap[eé]|voadeira|pescaria|pescando/i, en: 'aboard a boat, with its actual surroundings defined by the story and action' },
+      { re: /p[íi]er|trapiche|atracadouro|doca\b|mastro|estacas/i, en: 'on a dock or pier appropriate to the story, with the visible materials and surrounding water' },
+      { re: /cozinha|panelas?|fog[ãa]o|cozinh/i, en: 'inside the kitchen appropriate to the story, with counters, cooking equipment and lighting matching the setting' },
+      { re: /feira|mercado|banca\b|barracas?/i, en: 'in the market appropriate to the story, with stalls and goods matching the place and period' },
+      { re: /escola|sala de aula|lousa|quadro-negro|professor/i, en: 'inside a classroom appropriate to the story, with desks and educational materials' },
+      { re: /sal[ãa]o de beleza|cabeleireir|lavat[óo]rio/i, en: 'inside a beauty salon with a styling chair, mirror and hairdressing tools' },
+      { re: /computador|monitor|teclado|escrit[óo]rio/i, en: 'inside the computer workspace described by the story, with a desk, equipment and appropriate lighting' },
+      { re: /floresta|mata\b|trilha|árvores|arvores|raízes|raizes|galhos?|vegeta[çc][ãa]o|selva/i, en: 'in the forest or wooded area specified in the story, with vegetation appropriate to its region and season' },
+      { re: /quintal|horta|canteiro|plantar|plantio|colheita/i, en: 'in the garden or outdoor space described by the story' },
+      { re: /praia|areia|margem|beira do rio|barranco|enseada/i, en: 'at the shore specified by the story, with terrain and surroundings appropriate to the actual location' },
+      { re: /ponte\b|passarela|pinguela/i, en: 'on the bridge or walkway appropriate to the actual setting' },
+      { re: /vila\b|rua\b|pra[çc]a|beco|casinhas|comunidade/i, en: 'on the street or public space described by this story, matching its architecture and era' },
+      { re: /igreja|capela|altar/i, en: 'inside the place of worship specified by the story' },
+      { re: /palco|apresenta[çc][ãa]o|plateia|audit[óo]rio/i, en: 'on the stage or performance space specified by the story' },
+      { re: /quarto|cama\b/i, en: 'inside the bedroom described by the story, with relevant furniture and lighting' },
+      { re: /casa\b|porta\b|janela|sala\b|varanda|telhado/i, en: 'inside the home or room specified by the story, with architecture and furnishings appropriate to that location' }
     ];
 
     function deriveScenePlace(action) {
@@ -3042,7 +3045,8 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
     function scenePlacePrompt(sc) {
       const envMain = (document.getElementById('envMain') || {}).value || '';
       if (!sc) return envMain.trim();
-      return String(sc.place || '').trim() || deriveScenePlace(sc.action) || envMain.trim();
+      const action = String(sc.action || '').trim();
+      return String(sc.place || '').trim() || deriveScenePlace(action) || (action ? 'Setting required by this action: ' + action + '. Use the film world only if consistent: ' + envMain.trim() : envMain.trim());
     }
 
     // De onde veio o lugar da cena: escrito, deduzido da ação ou herdado do
@@ -3066,13 +3070,20 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
     // da cena seguinte não pode continuar idêntico.
     const PLACE_MOVE_RE = /\b(sai|saiu|deixa|deixou|abandona|abandonou|parte|partiu|segue para|vai para|vai até|vai pra|caminha até|corre para|atravessa|atravessam|volta para|retorna|retornou|sobe para|desce para|muda de lugar|entra em casa|entra na casa|mergulha)\b/i;
 
+    function currentEnvironmentMood() {
+      const input = document.getElementById('envMood');
+      const value = (input && input.value || '').trim();
+      const legacy = 'Atmospheric twilight lighting with soft mist over the water and localized warm golden glow during the magical reveal.';
+      return !value || value === legacy ? getLightingRuleText() : value;
+    }
+
     function buildEnvScenePrompt(sc) {
       if (!sc) return '';
       const styleKey = document.getElementById('sbStyle').value;
       const styleDesc = STYLES[styleKey] || STYLES.papercraft;
-      const envMood = document.getElementById('envMood').value.trim();
+      const envMood = currentEnvironmentMood();
       const envRules = document.getElementById('envRules').value.trim();
-      return `Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the place, a full-frame picture with no panels and no people. Atmospheric lighting matching the setting: ${scenePlacePrompt(sc)} ${envMood} This place is dressed for what happens in the scene: ${sc.action} ${envRules}`;
+      return `Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the place, a full-frame picture with no panels and no people. Location for this specific scene: ${scenePlacePrompt(sc)} Lighting: ${envMood} This place is dressed for what happens in the scene: ${sc.action} Include only the objects and architecture required by this story; do not add unrelated locations or regional elements. ${envRules}`;
     }
 
     function renderEnvScenePanel() {
@@ -3279,7 +3290,7 @@ GANCHO FINAL (PRÓXIMA CENA): ${sc.nextHook}`;
     function buildScenePrompt(sc) {
       const attachBase = document.getElementById('attachMasterBaseToggle').checked;
       const baseText = attachBase ? `${buildMasterBasePrompt()}\n\n` : "";
-      const envMood = document.getElementById('envMood').value.trim();
+      const envMood = currentEnvironmentMood();
       const envRules = document.getElementById('envRules').value.trim();
       const soundNote = document.getElementById('scSoundNote').value.trim();
 
@@ -3424,17 +3435,17 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
       const csHero = document.getElementById('csHero').value.trim();
       const csRival = document.getElementById('csRival').value.trim();
       const envMain = document.getElementById('envMain').value.trim();
-      const envMood = document.getElementById('envMood').value.trim();
+      const envMood = currentEnvironmentMood();
       const envRules = document.getElementById('envRules').value.trim();
 
       document.getElementById('img1SheetOut').textContent =
 `Single vertical still image in the look of ${styleDesc} Model sheets: one character only, standing on a plain light-grey studio background with soft even neutral studio light, no scenery, no props. Top half of the picture: three full-body views of the same character side by side, from head to shoes, each fully inside the frame: front view, three-quarter view and side profile. Bottom half of the picture: three close-ups of the same head side by side, in the same three angles, with a calm neutral expression. Exactly the same design in all six drawings. Designs: ${csHero} In the full-body views hands are empty. ${envRules}`;
 
-      document.getElementById('img2SheetOut').textContent =
-`Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and the main protagonist does not appear in this picture. Model sheets: one character only, standing on a plain light-grey studio background with soft even neutral studio light, no scenery, no props. Top half of the picture: three full-body views of the same character side by side, from head to shoes, each fully inside the frame: front view, three-quarter view and side profile. Bottom half of the picture: three close-ups of the same head side by side, in the same three angles, with a smug mocking half-smile, mouth closed. Exactly the same design in all six drawings. Designs: ${csRival} In the full-body views hands are empty. ${envRules}`;
+      document.getElementById('img2SheetOut').textContent = !csRival ? 'Esta história não possui um segundo personagem definido.' :
+`Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and the main protagonist does not appear in this picture. Model sheets: one character only, standing on a plain light-grey studio background with soft even neutral studio light, no scenery, no props. Top half of the picture: three full-body views of the same character side by side, from head to shoes, each fully inside the frame: front view, three-quarter view and side profile. Bottom half of the picture: three close-ups of the same head side by side, in the same three angles, with an expression appropriate to this character's role in the current story, mouth closed. Exactly the same design in all six drawings. Designs: ${csRival} In the full-body views hands are empty. ${envRules}`;
 
       document.getElementById('envPromptOut').textContent =
-`Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the world of the film, a full-frame picture with no panels and no people. Atmospheric lighting matching the setting: ${envMain} ${envMood} ${envRules}`;
+`Single vertical still image in the look of ${styleDesc} Attached: image 1 gives only the rendering style; copy its look and never its face, and no characters appear in this picture. This item is not a model sheet: it is one single key frame of the world of the film, a full-frame picture with no panels and no people. Main setting of the current story: ${envMain} Lighting and atmosphere: ${envMood} Do not invent a different region, biome, period or place. ${envRules}`;
 
       renderEnvScenePanel();
 
@@ -3729,7 +3740,7 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
 
     function aiFillEntireStoryLocal() {
       const titleEl = document.getElementById('sbTitle');
-      const baseIdea = titleEl.value.trim() || "A Lenda do Uirapuru";
+      const baseIdea = titleEl.value.trim() || "Uma nova história";
       if (!baseIdea.includes("—")) {
         titleEl.value = `${baseIdea.charAt(0).toUpperCase() + baseIdea.slice(1)} — Uma Jornada de Imaginação e Superação`;
       }
@@ -3776,7 +3787,7 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
         const ambience = scenePlacePrompt(sc).split(',')[0].trim();
         el.value = cur
           ? `${cur} · cue de corte preparando a próxima cena.`
-          : `Ambiência de ${ambience || 'rio e mata'} ao fundo, passos e respiração em primeiro plano${sc.speechType === 'Narração em 1ª pessoa' ? ', sem música sob a locução' : ''}.`;
+          : `Ambiência de ${ambience || 'local da cena'} ao fundo, passos e respiração em primeiro plano${sc.speechType === 'Narração em 1ª pessoa' ? ', sem música sob a locução' : ''}.`;
       }
       saveSceneEdits();
       flashField(el);
@@ -3800,7 +3811,7 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
 
     const SCENE_DEFAULTS = {
       act: 'Ato 2', time: '00:08 (8s)', title: 'Cena', prevContext: '', action: '',
-      speaker: 'Belinha', speechType: 'Diálogo em cena', dialogue: '',
+      speaker: '', speechType: 'Diálogo em cena', dialogue: '',
       place: '', framing: 'medium shot', cameraMove: '', emotion: '', nextHook: '',
       audioDesign: '', qcStatus: 'pending', qcReason: '', qcNotes: '', locked: false
     };
@@ -4011,7 +4022,7 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
       custom:     { label: 'OpenAI-compatível', model: '',                        base: '', hint: 'Informe a URL base do endpoint, ex: https://sua-api/v1' }
     };
 
-    const AI_SYSTEM = 'Você é roteirista e diretor de animação do projeto CineIA na Escola e da série "Belinha: A Espilicute" (lendas amazônicas). Escreva em português do Brasil, com frases curtas, concretas e filmáveis: ação visível, emoção clara, nada de clichê vazio, jargão corporativo ou metáfora abstrata. Nada de violência. Responda apenas com o texto pedido, sem comentários, sem aspas e sem markdown.';
+    const AI_SYSTEM = 'Você é roteirista e diretor de animação do projeto CineIA na Escola. Cada filme pode ter qualquer gênero, época, país e ambiente. O briefing e a premissa atuais governam personagens, lugares, objetos e atmosfera; não introduza Amazônia, rios, florestas, magia ou referências de outro projeto sem pedido explícito. Escreva em português do Brasil, com frases curtas, concretas e filmáveis: ação visível, emoção clara, nada de clichê vazio, jargão corporativo ou metáfora abstrata. Nada de violência. Responda apenas com o texto pedido, sem comentários, sem aspas e sem markdown.';
 
     const AI_FIELD_PROMPTS = {
       sbTitle: 'Crie um título cinematográfico de episódio com no máximo 70 caracteres, no formato "Protagonista: Série — Episódio: Título". Responda só o título.',
@@ -4275,7 +4286,7 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
       return (typeof event !== 'undefined' && event && event.currentTarget) ? event.currentTarget : null;
     }
 
-    function projectContext(excludeFieldId) {
+    function projectContext(excludeFieldId, omitVisuals = false) {
       const v = id => {
         if (id === excludeFieldId) return '(sendo editado — não envie o valor atual)';
         const el = document.getElementById(id);
@@ -4284,7 +4295,7 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
       const styleEl = document.getElementById('sbStyle');
       const style = styleEl && styleEl.selectedOptions[0] ? styleEl.selectedOptions[0].textContent.trim() : '';
       return [
-        'PROJETO ATUAL',
+        'PROJETO ATUAL — todas as seções devem seguir esta ideia e mensagem central; não aproveite elementos de projetos anteriores. Se houver exemplos ou trechos de outras histórias no briefing, ignore os que não pertencem à premissa atual.',
         'Título/ideia: ' + (v('sbTitle') || '(vazio)'),
         'BRIEFING DO AUTOR (intenção principal — o que ele quer ver na tela, nas palavras dele): ' +
           (v('authorBrief') || '(vazio — siga só a ideia inicial)'),
@@ -4299,7 +4310,11 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
         'Ato 2: ' + (v('act2Summary') || '(vazio)'),
         'Ato 3: ' + (v('act3Summary') || '(vazio)'),
         'Mensagem central: ' + (v('centralTheme') || '(vazio)'),
-        'Cenário: ' + (v('envMain') || '(vazio)'),
+        ...(omitVisuals ? [] : [
+          'Cenário principal: ' + (v('envMain') || '(a definir pela história)'),
+          'Atmosfera: ' + (v('envMood') || getLightingRuleText()),
+          'Protagonista: ' + v('csHero'), 'Outro personagem: ' + v('csRival'), 'Objetos: ' + v('csMagic')
+        ]),
         'Duração-alvo do filme: ' + fmtMinutes(filmMinutesValue()) + ' min (' + filmPlan().count + ' cenas)',
         'Total de cenas: ' + scenes.length
       ].join('\n');
@@ -4589,12 +4604,12 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
 
     async function aiBuildCastFromStory() {
       const user = [
-        projectContext(),
+        projectContext(null, true),
         narrativeContext(),
         'TAREFA: com base na história acima, escreva as fichas de geração de imagem, EM INGLÊS, com identidade fixa em todas as cenas.',
-        'Responda APENAS um objeto JSON válido, sem markdown, com quatro chaves de texto: "hero", "rival", "magicProp", "environment".',
-        'hero: o protagonista desta história. rival: o antagonista ou quem duvida dele. magicProp: o objeto ou elemento mágico desta história. environment: o cenário principal.',
-        'Cada ficha traz idade aparente, etnia/contexto amazônico, cabelo, olhos, sobrancelhas, tom de pele, roupa LISA sem estampa, sem logo e sem print, calçado, e a voz em PT-BR (timbre e intenção). O environment descreve o lugar vazio, sem pessoas, sem placas, sem letras e sem logos.',
+        'Responda APENAS um objeto JSON válido, sem markdown, com estas chaves de texto: "hero", "rival", "magicProp", "environment", "environmentMood", "environmentPt", "heroPt", "rivalPt".',
+        'hero: o protagonista; rival: o outro personagem relevante (se não existir, retorne string vazia; não force rivalidade); magicProp: objetos que a história exige, sem inventar magia (se não existir, retorne string vazia); environment: cenário principal vazio, preciso e em inglês; environmentMood: luz e atmosfera em inglês compatíveis com o local e com o arco atual; environmentPt, heroPt e rivalPt: descrições curtas em português. Todos devem nascer exclusivamente do briefing e da narrativa atual, sem herdar outra produção.',
+        'Cada ficha traz idade aparente, origem e características coerentes com a história atual, sem impor etnia ou região, cabelo, olhos, sobrancelhas, tom de pele, roupa LISA sem estampa, sem logo e sem print, calçado, e a voz em PT-BR (timbre e intenção). O environment descreve o lugar vazio, sem pessoas, sem placas, sem letras e sem logos.',
         'Nada de violência, nada de marcas reais, nada de personagens existentes. Não reaproveite personagens de outra história.'
       ].join('\n\n');
 
@@ -4604,12 +4619,17 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
       const magicProp = asFichaText(data.magicProp) || asFichaText(data.magic);
       const environment = asFichaText(data.environment) || asFichaText(data.envMain);
 
-      let applied = 0;
-      if (hero) { document.getElementById('csHero').value = hero; applied++; }
-      if (rival) { document.getElementById('csRival').value = rival; applied++; }
-      if (magicProp) { document.getElementById('csMagic').value = magicProp; applied++; }
-      if (environment) { document.getElementById('envMain').value = environment; applied++; }
-      if (!applied) throw new Error('A IA respondeu em formato inesperado nas fichas. Tente novamente.');
+      if (!hero || !environment) throw new Error('A IA não devolveu o protagonista e o cenário. Tente sincronizar novamente.');
+      const applied = 4;
+      document.getElementById('csHero').value = hero;
+      document.getElementById('csRival').value = rival || '';
+      document.getElementById('csMagic').value = magicProp || '';
+      document.getElementById('envMain').value = environment;
+      document.getElementById('envMood').value = asFichaText(data.environmentMood) || getLightingRuleText();
+      document.getElementById('aiEnvPt').value = asFichaText(data.environmentPt) || '';
+      document.getElementById('aiHeroPt').value = asFichaText(data.heroPt) || '';
+      document.getElementById('aiRivalPt').value = asFichaText(data.rivalPt) || '';
+      document.getElementById('scSoundNote').value = 'Ambiência e efeitos próprios de cada cena.';
       return applied;
     }
 
@@ -4678,7 +4698,7 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
           already.length ? 'JÁ ESCRITO ANTES (não repita estas ações, este gesto nem esta mesma lição): ' + already.join(' / ') : '',
           b.chunk > 0 ? 'Continue exatamente de onde a última cena parou. Não reapresente o personagem, o cenário nem a lição já mostrados.' : '',
           b.chunk === b.chunks - 1 && b.lastAct ? 'Este bloco fecha o filme: a última cena encerra a história, sem gancho para uma cena que não existe.' : '',
-          'Mantenha rigorosamente a mesma história, os mesmos personagens, o mesmo cenário e o mesmo problema descritos no PROJETO ATUAL. Não invente outra trama nem traga personagens de fora.',
+          'Mantenha a história, o elenco e o problema do PROJETO ATUAL. O local muda quando a ação exige outro espaço; não repita o cenário-base como cenário obrigatório. Não importe personagens, lugares, objetos ou biomas de outro projeto.',
           'Cada cena provoca ou justifica a próxima, com ação física visível em câmera, e traz uma ação DIFERENTE da anterior (nada de repetir andar, correr, quebrar galho ou olhar em volta).',
           'No máximo uma em cada quatro cenas com speechType "Sem fala", e só para reação, olhar ou virada visual — nunca para caminhada, deslocamento ou espera.',
           'Varie o gesto de cada cena: não repita "fechar os olhos", "respirar fundo" nem "sentar no chão" em cenas seguidas — troque por mãos, olhar, corpo ou objeto em uso.',
@@ -4707,6 +4727,24 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
       return finishAIScenes(collected);
     }
 
+    async function syncStoryModules() {
+      const btn = aiButtonFromEvent();
+      if (!aiConfigured()) { showToast('Conecte a IA para sincronizar as seções.'); openAIPanel(); return; }
+      if (scenes.some(s => s.locked) && !window.confirm('Sincronizar a história irá recriar personagens, cenário e cenas, inclusive cenas aprovadas. Continuar?')) return;
+      setBusy(btn, true, 'Sincronizando módulos...');
+      try {
+        await aiBuildCastFromStory();
+        refreshAll();
+        const updated = await aiGenerateScenesForStory((stage, total) => setBusy(btn, true, 'Atualizando cenas (' + stage + '/' + total + ')...'));
+        scenes = updated;
+        selectedSceneIdx = 0;
+        refreshAll();
+        saveProject(false);
+        showToast('Personagens, cenários, roteiro, storyboard e prompts sincronizados com a história atual.');
+      } catch (err) { showToast('Não foi possível sincronizar: ' + err.message); }
+      finally { setBusy(btn, false); }
+    }
+
     async function aiFillEntireStory() {
       const btn = aiButtonFromEvent();
       if (!aiConfigured()) {
@@ -4724,14 +4762,15 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
         const idea = document.getElementById('sbTitle').value.trim();
         const styleEl = document.getElementById('sbStyle');
         const style = styleEl && styleEl.selectedOptions[0] ? styleEl.selectedOptions[0].textContent.trim() : '';
-        const seedText = idea || '(vazia — invente qualquer história original com a Belinha)';
+        const seedText = idea || '(vazia — invente uma história original sem personagens ou lugares obrigatórios)';
         const emotionChoice = (document.getElementById('storyEmotion') || {}).value || '';
         const structureChoice = (document.getElementById('storyStructure') || {}).value || '';
         const plan = filmPlan();
         const brief = (document.getElementById('authorBrief') || {}).value || '';
         const briefText = brief.trim();
         const user = [
-          'IDEIA INICIAL: ' + seedText,
+          'IDEIA INICIAL (identidade desta produção): ' + seedText,
+          'Use apenas trechos do briefing que pertencem a esta ideia. Desconsidere exemplos, nomes, regiões e cenas de outros projetos quando forem incompatíveis com o conceito atual.',
           briefText
             ? 'BRIEFING DO AUTOR (o filme que ele quer, nas palavras dele — esta é a intenção principal, pode ter vindo de outra IA):\n' + briefText
             : '',
@@ -4872,11 +4911,12 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
       setBusy(btn, true, '⏳ Escrevendo fichas...');
       try {
         const user = [
+          projectContext(null, true),
           'PROTAGONISTA (descrição do autor, em português): ' + (heroPt || '(não informado)'),
           'RIVAL (descrição do autor, em português): ' + (rivalPt || '(não informado)'),
           'ESTILO DO FILME: ' + (document.getElementById('sbStyle').selectedOptions[0] || {}).textContent,
           'TAREFA: escreva duas fichas técnicas em INGLÊS para geração de imagem, mantendo a identidade fixa em todas as cenas.',
-          'Cada ficha deve trazer: idade aparente, etnia/contexto amazônico, cabelo, olhos, sobrancelhas, tom de pele, roupa LISA sem estampa, sem logo e sem print, calçado, e a voz em PT-BR (timbre e intenção).',
+          'Cada ficha deve trazer: idade aparente, origem e características coerentes com a história atual, sem impor etnia ou região, cabelo, olhos, sobrancelhas, tom de pele, roupa LISA sem estampa, sem logo e sem print, calçado, e a voz em PT-BR (timbre e intenção).',
           'Nada de violência, nada de marcas reais, nada de personagens existentes.',
           'Responda APENAS um objeto JSON válido com as chaves "hero" e "rival", cada valor sendo UMA string em inglês (texto corrido, sem objetos aninhados).'
         ].join('\n');
@@ -4912,19 +4952,24 @@ Keep wardrobe, footwear and props identical to the base sheet unless the action 
         openAIPanel();
         return;
       }
-      if (!envPt) { showToast('Descreva o lugar da história.'); return; }
+      if (!envPt && !document.getElementById('sbTitle').value.trim()) { showToast('Defina a ideia da história primeiro.'); return; }
 
       setBusy(btn, true, '⏳ Montando cenário...');
       try {
         const user = [
-          'LUGAR DESCRITO PELO AUTOR (português): ' + envPt,
+          projectContext(null, true),
+          narrativeContext(),
+          'LUGAR DESCRITO PELO AUTOR (prioridade quando informado): ' + (envPt || '(deduza da história atual)'),
           'ESTILO DO FILME: ' + (document.getElementById('sbStyle').selectedOptions[0] || {}).textContent,
-          'TAREFA: escreva em INGLÊS um parágrafo técnico de cenário para geração de imagem: lugar vazio, sem pessoas, escala real, texturas naturais, atmosfera e luz coerentes com o estilo.',
-          'Sem texto, letras, números, placas, logos, marcas d\'água ou pessoas reconhecíveis. Responda só o parágrafo.'
+          'TAREFA: gere o cenário vazio e a iluminação do filme atual, sem herdar outra história. Responda somente JSON com environment (descrição técnica em inglês), mood (luz e atmosfera em inglês) e environmentPt (descrição em português). Cada local deve corresponder à nova ideia.',
+          'Sem texto, letras, números, placas, logos, marcas d\'água ou pessoas reconhecíveis. Sem markdown.'
         ].join('\n');
-        let out = (await callAI(AI_SYSTEM, user, { temperature: 0.85 })).trim();
-        out = out.replace(/^["“”']+|["“”']+$/g, '').trim();
-        document.getElementById('envMain').value = out;
+        const data = parseAIJson(await callAI(AI_SYSTEM, user, { json: true, temperature: 0.55 }));
+        const environment = asFichaText(data.environment);
+        if (!environment) throw new Error('A IA não devolveu um cenário.');
+        document.getElementById('envMain').value = environment;
+        document.getElementById('envMood').value = asFichaText(data.mood) || getLightingRuleText();
+        document.getElementById('aiEnvPt').value = asFichaText(data.environmentPt) || envPt;
         refreshAll();
         flashField(document.getElementById('envMain'), '✨ Cenário escrito pela IA.');
         showToast('✨ Cenário atualizado sem textos ou placas!');
